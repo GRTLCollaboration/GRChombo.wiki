@@ -1,0 +1,21 @@
+## Load balancing
+GRChombo’s efficiency when running on a large number of distributed-memory nodes is highly dependent on good load balancing of the available computational work across those nodes. Load balancing seeks to avoid the situation where most of the nodes are waiting for some small subset of nodes to finish their computational work, and it does this by seeking to distribute the amount of work to be done per time step evenly among all of the nodes.
+
+Most of the load balancing work is done by Chombo automatically. However, adjusting the input parameters will change how the main grids are split into boxes to be shared between processors, and this can aid the load balancing process. 
+
+For example, if the coarsest level is divided into grid cells of 64^3, and you set the maximum box size (max_grid_size) to 64, then GRChombo *will not subdivide the coarsest grid*, but will just allow one box to cover the entire area. Thus only one process can work on this level, even if you run the code with 64 cores. If instead you set the maximum box size to 16, then the grid will be divided into (64/16)^3 = 64 boxes. Then running it on 64 cores, every process should get one box, and the problem will efficiently use the resources.
+
+Consider also that running on 63 cores will mean that one process will act on two boxes, possibly taking twice as long to complete as the others. Since the processes must synchronise after each step, most will be waiting idly for this one to finish. So there is in principle no gain from using 63 cores rather than just 32. 
+
+(Note that you might run on more cores because you need the additional memory, but you should still adjust the number of processes to match the load.)
+
+Of course this calculation is much more complicated on the more refined levels where the number of boxes cannot necessarily be predicted ahead of time, but a bit of trial and error can still result in a big improvement. Note that the number of boxes on each process at leach level is output in the pout.x files, and so it is relatively easy to see how well load balanced you are by just running a few steps.
+
+There is also a minimum box size (block_factor), which we usually set to be equal (at least roughly) to the max box size, since this means that all the boxes are roughly the same size. Then having one box per process should mean roughly equal amounts of work. Below about block_factor=8, the costs of subdividing the grid start to outweigh the benefits of sharing the work (each box has +3 ghost cells on each edge, so the ghost cell load becomes comparable to the main calculation load). 
+
+## Other tips for optimisation
+
+- Compile with DEBUG=FALSE
+- Adjust fill_ratio to make regridding more or less aggressive - A high fill ratio will try to exactly fit tagged regions, a low fill ratio will allow boxes to be larger and contain untagged cells.
+- Minimise input/output - only write chceckpoint files as often as you need them, and consider using plot files if you only need to view several quantities.
+- Get advice from your cluster administrator on compile flags for this type of program

@@ -1,0 +1,11 @@
+Various essential NR tools are included as part of the code, including those required for a stable simulation - checking constraints, checking for Nans, removing the trace of A_{ij} at each step. 
+
+Additional tools provided will be listed here. Currently the main tool is the routine for extracting and interpolating data during the simulation, but we expect to add other features shortly.
+
+## Extraction routine
+
+This extracts data at a given set of points, using 4th order (or other specified) interpolation on the AMR grid.
+
+One can look at the BasicAMRInterpolatorTest to see how it works in principle. However, since one generally wishes to use it during a simulation, each AMRLevel object also knows about its parent GRAMR object, in which a pointer to the extractor is stored. 
+
+Again it is probably easiest to look at an example to see how it is used.

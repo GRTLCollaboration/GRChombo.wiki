@@ -1,0 +1,35 @@
+# Contents
+
+* [[Home|Home]]
+
+* [[About GRChombo | About GRChombo]]
+  * [[License | License]]
+  * [[Citation | Citation]]
+
+* [[Getting started|Getting started]]
+  * [[Prerequisites | Prerequisites]]
+  * [[Compiling Chombo | Compiling Chombo]]
+  * [[Compiling GRChombo | Compiling GRChombo]]
+  * [[Running an example | Running an example]]
+  * [[Visualising outputs|Visualising outputs]]
+
+* [[Doing physics with GRChombo | Doing physics with GRChombo]]
+  * [[Existing examples | Existing examples]]
+  * [[Existing tools | Existing tools]]
+  * [[Adding components|Adding components]]
+  * [[Performance optimisation | Performance optimisation]]
+
+* [[Tips and tricks|Tips and tricks]]
+  * [[Compilation FAQ|Compilation FAQ]]
+  * [[Debugging tools|Debugging tools]]
+  * [[Visualisation tips|Visualisation tips]]
+  * [[Useful resources|Useful resources]]
+
+* [[Contributing to GRChombo | Contributing to GRChombo]]
+  * [[Updating the code | Updating the code]]
+  * [[Updating the wiki | Updating the wiki]]
+  * [[Coding conventions | Coding conventions]]
+
+* [[Contact us | Contact us]]
+
+

@@ -1,0 +1,27 @@
+Having run the limited set of example which we have made public, it is anticipated that new users will wish to update existing examples in order to create their own simulations.
+
+This may just mean updating initial conditions, or writing a new matter class or tool, but it is a very good way of learning your way around the code. 
+
+General points:
+
+1. You will need to work in your own fork of the code, since we have locked the code to prevent accidental changes that could introduce bugs.
+
+2. Even though you work in your own fork, please follow our [[conventions | Coding conventions]] for coding. Not only is this good practise, but it means that it will be much easier to merge your code into the main one should you wish to do so in the future.
+
+3. The code is designed to be readable, so that you can create new features just by copying the existing physics classes and making a few changes to formulae. However, it will help you a lot if you know at least a bit about classes and templating in C++. References to good first sources are in [[Useful resources | Useful resources]].
+
+4. Top tip: don't duplicate code but don't amend existing classes. If you are using copy and paste for more than 4 lines of code, you should consider whether you can instead reuse the existing source code. *However, this does not mean hacking the existing classes*! Consider whether you can write a new class which inherits from an existing class and add the features you need to that.
+
+5. Running the command
+
+        make all
+
+    in the GRChombo directory will make and run all the tests and compile the examples. This is a good check that any coding you have done has not broken other features of the code, and you should do it whenever you add a new feature.
+
+As a comprehensive introduction to adding components to the code, here we describe how the BinaryBH example was copied and extended to create the ScalarField example, which is the example of a scalar field matter source minimally coupled to gravity.
+
+* [[ Naming of files| Naming of files]]
+* [[ Matter classes| Matter classes]]
+* [[ Initial conditions| Initial conditions]]
+
+This is intended to give new users an idea of the key elements they need to consider updating. It is not an exhaustive description, but should enable the user to get a feel for how the different elements of the code interact.
