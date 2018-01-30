@@ -1,6 +1,6 @@
 GRChombo is a code for doing numerical relativity simulations. This means that it solves the Einstein equation of general relativity, to give the time evolution of the metric components for given initial conditions.
 
-GRChombo evolves the Einstein equation with the standard BSSN formalism, with an option to turn on CCZ4 constraint damping if required. It can stably and accurately evolve vacuum black hole spacetimes such as binary black hole mergers, and non-vacuum spacetimes such as those containing a scalar field. 
+GRChombo evolves the Einstein equation with the standard BSSN formalism, with an option to turn on CCZ4 constraint damping if required. It can stably evolve vacuum black hole spacetimes such as binary black hole mergers, and non-vacuum spacetimes such as those containing a scalar field. It uses the method of lines, with fourth order stencils in space and 4th order Runge-Kutta update in time.
 
 The current public release includes only a scalar field matter component, minimally coupled to gravity. However, it is straightforward in principle to adapt this to simulate other types of matter, provided that they can be described by fields with a value at each point on the grid, and a well defined evolution equation.
 
