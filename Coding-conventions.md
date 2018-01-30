@@ -8,7 +8,7 @@ In general we follow the conventions found in the style guide for C++ at https:/
 
 One of our key rules is that **variable names should not be abbreviated**. Everything should be called something recognisable, even if it takes longer to type. 
 
-All code should be commented frequently but concisely. Please provide references to a specific arXiv paper where you use a formula that is not generally know or have several variants.  
+All code should be commented frequently but concisely. Please provide references to a specific arXiv paper where you use a formula that is not generally know or which has several variants.  
 
 ## Specific additions or differences to the standard C++ conventions
 
