@@ -5,7 +5,7 @@ This is an informal collection of common compilation problems and their solution
 2. undefined reference to \`dgemm_` etc. This is a very common error and usually means that blas and lapack aren't included correctly. Usually, adding `-lblas` and `-llapack` to syslibflags in $CHOMBO_HOME/mk/Make.defs.local does the trick.
 3. undefined reference to \`for_write_seq_lis\` etc. This has previously arisen with intel compilers and has been solved by adding `-lifcore` to the syslibflags in $CHOMBO_HOME/mk/Make.defs.local.
 4. When compiling with GNU compilers, sometimes we see errors complaining about "template instantiation depth exceeds maximum of 25", which is solved by changing the line in the file mk/compiler/Make.defs.GNU from
-        _cxxbaseflags := -Wno-long-long -Wno-sign-compare -Wno-deprecated -ftemplate-depth-25 
+    _cxxbaseflags := -Wno-long-long -Wno-sign-compare -Wno-deprecated -ftemplate-depth-25 
     to
         _cxxbaseflags := -Wno-long-long -Wno-sign-compare -Wno-deprecated -lm -lc
     and adding -ftemplate-depth-50 to the compiler, as in
