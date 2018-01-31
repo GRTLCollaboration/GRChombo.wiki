@@ -12,7 +12,7 @@ This is an informal collection of common compilation problems and their solution
 
         _cxxbaseflags := -Wno-long-long -Wno-sign-compare -Wno-deprecated -lm -lc
 
-    and adding -ftemplate-depth-50 to the compiler, as in
+    and adding -ftemplate-depth-50 to the compilers, as in
 
         CXX = g++ -std=c++14 -ftemplate-depth-50 -I${MKLROOT}/include
     See the example Make.defs.local file for the finesterrae system for an example of this.
