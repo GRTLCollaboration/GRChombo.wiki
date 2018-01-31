@@ -43,4 +43,4 @@ One can also run the tests and make and run the examples, using grep to test the
     make all
     make run | grep "finished with"
 
-All this should compile and run without errors. See [[Compilation FAQ|Compilation FAQ]] for advice on common problems.
+All this should compile and run without errors. See [[Compilation FAQ|Compilation FAQ]] for advice on common problems. The Chombo README file also provides some hints for compilation.
