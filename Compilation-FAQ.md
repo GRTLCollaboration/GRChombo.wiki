@@ -15,4 +15,4 @@ This is an informal collection of common compilation problems and their solution
     and adding `-ftemplate-depth-50` to the compilers, as in
 
         CXX = g++ -std=c++14 -ftemplate-depth-50 -I${MKLROOT}/include
-    See the example Make.defs.local file for the finesterrae system for a model of this.
+    See the Make.defs.local file for the finesterrae system for an example of this.
