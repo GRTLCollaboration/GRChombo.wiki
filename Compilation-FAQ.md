@@ -6,7 +6,7 @@ This is an informal collection of common compilation problems and their solution
 3. undefined reference to \`for_write_seq_lis\` etc. This has previously arisen with intel compilers and has been solved by adding `-lifcore` to the syslibflags in $CHOMBO_HOME/mk/Make.defs.local.
 4. When compiling with GNU compilers, sometimes we see errors complaining about \`template instantiation depth exceeds maximum of 25`, which is solved by changing the line in the file mk/compiler/Make.defs.GNU from
 
-    _cxxbaseflags := -Wno-long-long -Wno-sign-compare -Wno-deprecated -ftemplate-depth-25 
+        _cxxbaseflags := -Wno-long-long -Wno-sign-compare -Wno-deprecated -ftemplate-depth-25 
 
     to
 
@@ -15,3 +15,4 @@ This is an informal collection of common compilation problems and their solution
     and adding -ftemplate-depth-50 to the compiler, as in
 
         CXX = g++ -std=c++14 -ftemplate-depth-50 -I${MKLROOT}/include
+    See the example Make.defs.local file for the finesterrae system for an example of this.
