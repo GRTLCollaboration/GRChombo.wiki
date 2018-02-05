@@ -16,3 +16,5 @@ This is an informal collection of common compilation problems and their solution
 
         CXX = g++ -std=c++14 -ftemplate-depth-50 -I${MKLROOT}/include
     See the Make.defs.local file for the finesterrae system for an example of this.
+
+5. If running make all in the GRChombo base dircetory gives you `GRChombo/Source/AMRInterpolator/AMRInterpolator.impl.hpp:426: Assertion `points_found == query.m_num_points' failed. !!!` this has previously been found to be related to the setting for the flibflags. It seems that `-lifport -lifcore` are ok but that some others can cause this bug.
