@@ -61,4 +61,4 @@ or
 
     make realclean
 
-in the lib drectory, to start the compilation from a clean slate.
+in the lib directory, to start the compilation from a clean slate.
