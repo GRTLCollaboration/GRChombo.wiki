@@ -16,3 +16,19 @@ Go to Examples/BinaryBH and type
     make all
 
 This should compile without errors. See [[Compilation FAQ|Compilation FAQ]] for advice on common errors.
+
+If this example works, got to the base GRChombo directory and type
+
+    make all
+
+This will make all the examples and make and run the tests. It should generate a lot of text and exit without errors.
+
+If you subsequently change compiler options, use the command
+
+    make clean
+
+or
+
+    make realclean
+
+To start the compilation from a clean slate.
