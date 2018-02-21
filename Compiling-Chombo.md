@@ -52,3 +52,13 @@ One can also run the tests and make and run the examples, using grep to test the
     make run | grep "finished with"
 
 All this should compile and run without errors. See [[Compilation FAQ|Compilation FAQ]] for advice on common problems. The Chombo README file also provides some hints for compilation.
+
+If you subsequently change compiler options, use the command
+
+    make clean
+
+or
+
+    make realclean
+
+To start the compilation from a clean slate.
