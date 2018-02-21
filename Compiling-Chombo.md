@@ -1,4 +1,4 @@
-You should checkout the adapted Chombo 3.2 version from this git repository (currently GRChombo will not compile
+You should checkout the adapted Chombo 3.2 version from [[https://github.com/GRChombo/Chombo | this git repository]] (currently GRChombo will not compile
 with the standard 3.2 version of Chombo).
 
 The installation parameters can be set in the file Make.defs.local in the folder
