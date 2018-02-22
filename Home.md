@@ -9,6 +9,7 @@ DISCLAIMER: Whilst we have done our best to only include things which are well t
 * [[About GRChombo | About GRChombo]]
   * [[License | License]]
   * [[Citation | Citation]]
+  * [[Doxygen documentation | Doxygen documentation]]
 
 * [[Getting started|Getting started]]
   * [[Prerequisites | Prerequisites]]
