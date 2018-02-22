@@ -1,1 +1,1 @@
-Doxygen documentation for the code can be found[[http://grchombo.github.io/Doxygen/html/index.html | here]].
+Doxygen documentation for the code can be found [[here | http://grchombo.github.io/Doxygen/html/index.html]].
