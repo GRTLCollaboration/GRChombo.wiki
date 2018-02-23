@@ -31,9 +31,9 @@ And your compilers:
 
     MPI              = TRUE
     OPENMPCC         = TRUE
-    CXX              = icpc -std=c++14 -openmp -mkl=sequential
-    FC               = ifort -openmp -mkl=sequential
-    MPICXX           = icpc -std=c++14 -openmp -mkl=sequential -lmpi
+    CXX              = icpc -std=c++14 -qopenmp -mkl=sequential
+    FC               = ifort -qopenmp -mkl=sequential
+    MPICXX           = mpiicpc -std=c++14 -qopenmp -mkl=sequential -lmpi
 
 Once the Make.defs.local file has been created go to Chombo/lib/ and run
 
