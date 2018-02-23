@@ -39,7 +39,7 @@ Once the Make.defs.local file has been created go to Chombo/lib/ and run
 
     make all DIM=3 -j 8
 
-This compiles in parallel on 8 ranks. This will also compile the tests which is a good thing to do once but subsequently it is faster to only compile the library by invoking
+This compiles in parallel on 8 ranks (DIM=3 sets the number of spatial dimensions to three). This will also compile the tests which is a good thing to do once but subsequently it is faster to only compile the library by invoking
 
     make lib DIM=3 -j 8
 
