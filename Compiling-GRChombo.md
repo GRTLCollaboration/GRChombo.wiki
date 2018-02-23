@@ -7,7 +7,7 @@ If you plan to make significant changes to the code, we recommend you create you
 Set $CHOMBO_HOME as the path to the Chombo installation library, and $GRCHOMBO_HOME as the path to GRChombo. Usually the commands for this are something like:
 
     export CHOMBO_HOME=~/Chombo/lib
-    export GRCHOMBO_HOME=~/GRChombo/lib
+    export GRCHOMBO_SOURCE=~/GRChombo/Source
 
 These can often be added to the .bash_rc or .profile file in your home directory so they are set automatically each time you login. 
 
