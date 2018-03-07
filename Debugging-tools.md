@@ -33,9 +33,9 @@ To solve all these problems GRChombo allows to switch off vectorisation temporar
 Most importantly, however, GRChombo has an equation debug mode in which:
 1) Vectorisation is switched off everywhere in the code.
 2) The coordinates of the current cell become a global variable: s_current_integer_coords.
-3) Since the above does not (currently) work with threading, the code now checks that OMP_NUM_THREADS = 1.
+3) Since the above does not (currently) work with threading, the code now checks that `OMP_NUM_THREADS = 1`.
 
-To use the equation debug mode, add `-DEQUATION_DEBUG_MODE` to the `cxxcppflags` in `$CHOMBO_HOME/src/Make.defs.local`. Then make sure to run `make clean` and compile again.
+To use the equation debug mode, add `-DEQUATION_DEBUG_MODE` to the `cxxcppflags` in `$CHOMBO_HOME/mk/Make.defs.local`; then make sure to run `make clean` and compile again. When you run in equation debug mode, the executable might complain about multiple threads. If this happens, make sure that you are only using one thread by typing `export OMP_NUM_THREADS=1`.
 
 In equation debug mode, while BoxLoops is iterating through the grid, one can query the current coordinates anywhere in the code (not just in the compute class) and output variables as demonstrated in the example below:
 
