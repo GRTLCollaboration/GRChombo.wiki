@@ -25,7 +25,7 @@ The main things which need to be set are the direct paths to the hdf5 libraries:
     HDFMPIINCFLAGS   = -I<path to hdf5-parallel>/include
     HDFMPILIBFLAGS   = -L<path to hdf5-parallel>lib -lhdf5 -lz
 
-which you can usually find by displaying the details of the hdf5 module you have installed. (If you only plan to run the code in parallel, you can set the paths to the same (parallel compiled) library for serial and parallel.)
+which you can usually find by displaying the details of the hdf5 module you have installed (Using e.g. "module show hdf5"). If you only plan to run the code in parallel, you can set the paths to the same (parallel compiled) library for serial and parallel.
 
 And your compilers:
 
