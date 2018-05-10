@@ -35,6 +35,8 @@ And your compilers:
     FC               = ifort -qopenmp -mkl=sequential
     MPICXX           = mpiicpc -std=c++14 -qopenmp -mkl=sequential -lmpi
 
+Note that you need to remove the # at the beginning of lines you want to make active.
+
 Once the Make.defs.local file has been created go to Chombo/lib/ and run
 
     make all DIM=3 -j 8
