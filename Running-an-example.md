@@ -1,6 +1,6 @@
 Go to one of the subdirectories of the Example folders, for example, BinaryBH and type:
 
-    make all DIM=3
+    make all
 
 Assuming this compiles with no errors, an executable will have been produced with a name which depends on your compiler options but will look something like:
 
