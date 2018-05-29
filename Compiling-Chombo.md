@@ -27,8 +27,9 @@ The main things which need to be set are the direct paths to the hdf5 libraries:
 
 which you can usually find by displaying the details of the hdf5 module you have installed (using e.g. "module show hdf5"). If you only plan to run the code in parallel, you can set the paths to the same (parallel compiled) library for serial and parallel.
 
-And your compilers:
+And the dimensionality and your compilers:
 
+    DIM              = 3
     MPI              = TRUE
     OPENMPCC         = TRUE
     CXX              = icpc -std=c++14 -qopenmp -mkl=sequential
@@ -39,11 +40,11 @@ Note that you need to remove the # at the beginning of lines you want to make ac
 
 Once the Make.defs.local file has been created go to Chombo/lib/ and run
 
-    make all DIM=3 -j 8
+    make all -j 8
 
-This compiles in parallel on 8 ranks (DIM=3 sets the number of spatial dimensions to three). This will also compile the tests which is a good thing to do once but subsequently it is faster to only compile the library by invoking
+This compiles in parallel on 8 ranks. This will also compile the tests which is a good thing to do once but subsequently it is faster to only compile the library by invoking
 
-    make lib DIM=3 -j 8
+    make lib -j 8
 
 One can also run the tests and make and run the examples, using grep to test they run ok:
 
