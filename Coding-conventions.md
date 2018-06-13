@@ -1,12 +1,14 @@
 We hope you appreciate the effort we have made to keep the code consistent and readable. This relies on all contributors adhering to a strict style guide, which is set out below. If you want to contribute code to the repository, it will be judged against these criteria and you will be asked to revise it if they are not met.
 
+Note that we use the clang format tool to maintain a uniformly formatted code base. The settings are provided in the clang-format file in the base directory.
+
 ## General conventions
 
 In general we follow the conventions found in the style guide for C++ at https://google.github.io/styleguide/cppguide.html.
 
 One of our key rules is that **variable names should not be abbreviated**. Everything should be called something recognisable, even if it takes longer to type. 
 
-All code should be commented frequently but concisely. Please provide references to a specific arXiv paper where you use a formula that is not generally know or have several variants.  
+All code should be commented frequently but concisely. Please provide references to a specific arXiv paper where you use a formula that is not generally know or which has several variants.  
 
 ## Specific additions or differences to the standard C++ conventions
 

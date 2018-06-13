@@ -5,6 +5,15 @@ Several members of our collaboration completed their PhDs whilst working on GRCh
 * [[Applications of Numerical Relativity Beyond Astrophysics ﻿| https://www.repository.cam.ac.uk/handle/1810/206446/browse?type=author&value=Tunyasuvunakool%2C+Saran]] by S Tunyasuvunakool
 * [[ Scalar fields in Numerical Relativity | https://arxiv.org/abs/1704.06811 ]] by K Clough
 
+## Numerical Relativity (NR)
+
+There are many useful introductions to NR, but we recommend in particular the following open source resources:
+
+* [[ Living Reviews in Relativity | http://www.springer.com/gp/livingreviews/relativity/lrr-articles ]] has a dedicated section on Numerical Relativity.
+* [[ Eric Gourgoulhon's notes on NR | https://arxiv.org/abs/gr-qc/0703035 ]] give a detailed introduction to the ADM decomposition, with a focus on the geometric interpretation.
+
+The textbooks of Alcubierre, Baumgarte & Shapiro, and Shibata are also bookcase essentials for anyone working in NR.
+
 ## Useful C++ resources
 
 Style guide for C++

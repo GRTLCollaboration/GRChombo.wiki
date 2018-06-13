@@ -4,6 +4,8 @@ The initial conditions consist in a superposition of two boosted black holes. Th
 
 The most enlightening variable to look at in the outputs is chi, the conformal factor. When viewed on a slice through the centre of the grid, normal to the z axis, the black holes should inspiral and merge.
 
+Note that achieving a circular trajectory is in general a hard problem in NR, and that simply setting the momentum to the Newtonian approximation will result in elliptic orbits even for well separated initial BHs. One must use the Post-Newtonian approximations, and then adjust the momentum manually over several iterations to achieve an initial eccentricity of less than 1%.
+
 # Kerr BH example
 
 This is a stationary Kerr solution for high spin black holes, based on the semi isotropic Kerr-Schild coordinates proposed by Brandt and Seidel and revised by Liu, Etienne and Shapiro (see arxiv gr-qc/1001.4077) for high spins.

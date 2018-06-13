@@ -5,6 +5,7 @@
 * [[About GRChombo | About GRChombo]]
   * [[License | License]]
   * [[Citation | Citation]]
+  * [[Doxygen documentation | Doxygen documentation]]
 
 * [[Getting started|Getting started]]
   * [[Prerequisites | Prerequisites]]
