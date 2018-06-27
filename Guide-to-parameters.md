@@ -16,7 +16,7 @@ For the purposes of this page, we will refer to the [params.txt](https://github.
 * `L` is the coordinate length of the longest side of the grid. The spatial step size `dx` on the coarsest level is `L`/`Nmax` where `Nmax` is the maximum of `N1`, `N2` and `N3`. Note that `dx` is the same along each dimension.
 
 ### Regridding and Levels
-For more information on GRChombo's implementation of the Berger-Rigoutsos AMR algorithm, see d. The following bullet points will assume some familiarity with it.
+For more information on GRChombo's implementation of the Berger-Rigoutsos AMR algorithm, see §3.1.2 of [[ Katy Clough's PhD thesis | https://arxiv.org/abs/1704.06811 ]]. The following bullet points will assume some familiarity with it.
 * `regrid_threshold` is the minimum change across a cell in the conformal factor, chi, which tags it for refinement.
 * In this example, there are other tagging criterions: `regrid_threshold_K` and `regrid_threshold_phi` tag cells based on the change in the trace of the extrinsic curvature, K, and the scalar field, phi, respectively.
 * `max_level` is the maximum number of refinement levels above the coarsest level, so there are `max_level` + 1 levels in total.
