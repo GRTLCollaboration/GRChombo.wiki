@@ -20,6 +20,7 @@ DISCLAIMER: Whilst we have done our best to only include things which are well t
 
 * [[Doing physics with GRChombo | Doing physics with GRChombo]]
   * [[Existing examples | Existing examples]]
+  * [[Guide to parameters | Guide to parameters]]
   * [[Existing tools | Existing tools]]
   * [[Adding components|Adding components]]
   * [[Performance optimisation | Performance optimisation]].
