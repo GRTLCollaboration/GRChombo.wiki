@@ -60,7 +60,7 @@ For more information on GRChombo's implementation of the Berger-Rigoutsos AMR al
 ### CCZ4 specific
 For more information about CCZ4 and the conventions used, see [[ arXiv:1106.2254 | https://arxiv.org/abs/1106.2254 ]] and [[ arXiv:1307.7391 | https://arxiv.org/abs/1307.7391 ]].
 * `formulation = 1` corresponds to BSSN and `formulation = 0` corresponds to CCZ4.
-* `kappa1`, `kappa2` and `kappa3` correspond to the 3 kappa values in [[ arXiv:1106.2254 | https://arxiv.org/abs/1106.2254 ]] for CCZ4. To run BSSN they must be set to zero (GRChombo enforces this at runtime if `formulation=0`).
+* `kappa1`, `kappa2` and `kappa3` correspond to the 3 kappa values in [[ arXiv:1106.2254 | https://arxiv.org/abs/1106.2254 ]] for CCZ4. To run BSSN they must be set to zero (GRChombo enforces this at runtime if `formulation = 1`).
   * Constraint violating modes are damped for `kappa1` > 0 and `kappa2` > -1.
   * `kappa3 = 1` corresponds to a fully covariant formulation but, in general, is not stable for spacetimes with black holes or ones where black holes form dynamically in the evolution (although see below).
 * `covariantZ4 = 0` corresponds to the original CCZ4 system in [[ arXiv:1106.2254 | https://arxiv.org/abs/1106.2254 ]]. Setting it to 1, replaces `kappa1` with `kappa1/lapse` as described in equation 27 of [[ arXiv:1307.7391 | https://arxiv.org/abs/1307.7391 ]]. This allows the stable evolution of black hole spacetimes with `kappa3 = 1` which means you can keep spatial covariance.
