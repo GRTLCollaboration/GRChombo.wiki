@@ -16,7 +16,7 @@ All code should be commented frequently but concisely. Please provide references
 * Braces {} should be on their own line for loops and conditionals
 * Variable names - underscored lower case e.g. shift_advec_coeff
 * Class names - nouns using camel case e.g. ScalarField
-* Function names - verbs usig lower case e.g. compute_rhs()
+* Function names - verbs using lower case e.g. compute_rhs()
 * Member variables m and underscore e.g. m_level
 * Function arguments a and underscore e.g. a_level
 * nth derivative is denoted by d + number e.g. d1.chi, d2.chi etc
