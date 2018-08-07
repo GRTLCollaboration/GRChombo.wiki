@@ -34,6 +34,8 @@ phys
 conf
 div
 num
+Re
+Im
 * Zdot = \dot{Z} but Z_dot_stuff = Z . stuff
 * By default the quantities are the conformal ones (e.g. Gamma is \tilde \Gamma^i), phys = not conformal, conf = explicitly conformal
 * Operators on an object are not understored
