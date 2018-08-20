@@ -28,7 +28,7 @@ One may specify the values of the scalar field phi by position in the file MyPhi
 
 ### Periodic or asymptotically flat boundary conditions
 
-The solver can solver under the assumption of periodic boundary conditions (even in the presence of black holes), or asymptotically flat data. 
+The solver can solve under the assumption of periodic boundary conditions (even in the presence of black holes), or asymptotically flat data. 
 
 If periodic boundary conditions are specified, the value of the trace of the extrinsic curvature K is set to a constant across the grid to ensure that the integrability condition is satisfied (ie, so that the conformal factor psi is periodic).
 
