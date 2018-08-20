@@ -10,6 +10,8 @@ Currently the initial condition solver solves only the Hamiltonian constraint of
 
 It outputs data in a format which can be read in as a starting checkpoint file for the main GRChombo time evolution.
 
+The AMR regrid condition is set by the magnitude of the source terms plus the conformal factor psi (to enforce regridding around punctures).
+
 The run time is of order 5-10 minutes on 24 cores.
 
 The conditions and assumptions are listed below.
