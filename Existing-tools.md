@@ -14,4 +14,4 @@ Again it is probably easiest to look at an example to see how it is used.
 
 This tool is currently located in [Experimental Tools](https://github.com/GRChombo/Experimental_tools).
 
-Further details can be found on the [Initial Condition Solver](https://github.com/GRChombo/Wiki/Initial Condition Solver) wiki page.
+Further details can be found on the [Initial Condition Solver](https://github.com/GRChombo/GRChombo/wiki/Initial-Condition-Solver) wiki page.
