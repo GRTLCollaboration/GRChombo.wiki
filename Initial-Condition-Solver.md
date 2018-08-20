@@ -24,7 +24,7 @@ One may specify in the params.txt files the masses, momenta and spins for 2 blac
 
 ### A general scalar field configuration
 
-One may specify the values of the scalar field phi by position in the file MyPhiFunction.H. The solver will solve for the correction dpsi to the conformal factor psi as a result of the non zero spin and momenta.
+One may specify the values of the scalar field phi by position in the file MyPhiFunction.H. The solver will solve for the correction dpsi to the conformal factor psi as a result of the non zero source.
 
 ### Periodic or asymptotically flat boundary conditions
 
