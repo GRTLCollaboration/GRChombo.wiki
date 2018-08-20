@@ -9,3 +9,9 @@ This extracts data at a given set of points, using 4th order (or other specified
 One can look at the BasicAMRInterpolatorTest to see how it works in principle. However, since one generally wishes to use it during a simulation, each AMRLevel object also knows about its parent GRAMR object, in which a pointer to the extractor is stored. 
 
 Again it is probably easiest to look at an example to see how it is used.
+
+## Initial condition solver (in development)
+
+This tool is currently located in [Experimental Tools](https://github.com/GRChombo/Experimental_tools).
+
+Further details can be found on the [Initial Condition Solver](https://github.com/GRChombo/Wiki/Initial Condition Solver) wiki page.
