@@ -22,6 +22,7 @@ DISCLAIMER: Whilst we have done our best to only include things which are well t
   * [[Existing examples | Existing examples]]
   * [[Guide to parameters | Guide to parameters]]
   * [[Existing tools | Existing tools]]
+  * [[Initial Condition Solver | Initial Condition Solver]]
   * [[Adding components|Adding components]]
   * [[Performance optimisation | Performance optimisation]].
 
