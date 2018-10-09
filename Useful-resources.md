@@ -2,6 +2,7 @@
 
 Several members of our collaboration completed their PhDs whilst working on GRChombo, and their theses are a useful source of information about the code and how it is used in research:
 
+* [[ Numerical simulations of instabilities in GR | https://www.repository.cam.ac.uk/handle/1810/283135 ]] by M Kunesch
 * [[Applications of Numerical Relativity Beyond Astrophysics ﻿| https://www.repository.cam.ac.uk/handle/1810/206446/browse?type=author&value=Tunyasuvunakool%2C+Saran]] by S Tunyasuvunakool
 * [[ Scalar fields in Numerical Relativity | https://arxiv.org/abs/1704.06811 ]] by K Clough
 
