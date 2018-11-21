@@ -19,3 +19,5 @@ There is also a minimum box size (block_factor), which we usually set to be equa
 - Adjust fill_ratio to make regridding more or less aggressive - A high fill ratio will try to exactly fit tagged regions, a low fill ratio will allow boxes to be larger and contain untagged cells.
 - Minimise input/output - only write chceckpoint files as often as you need them, and consider using plot files if you only need to view several quantities.
 - Get advice from your cluster administrator on compile flags for this type of program
+- There is a basic timing function in Chombo which can be turned on by adding:
+'CH_TIMER_REPORT();' after 'gr_amr.conclude();' (found in the Main_XXX.cpp file). Then before you run, you should set `export CH_TIMERS=TRUE`. Then wherever the pout files are there should also be files called time.table.* which give details of time spent in different functions.
