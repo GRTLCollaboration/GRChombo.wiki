@@ -32,9 +32,9 @@ Most machines have their own webpages which give a guide to usage, and tell you 
 The Rosetta stone of job submission commands is here:
 https://slurm.schedmd.com/rosetta.pdf
 
-Some useful command we have discovered:
+Some useful commands we have discovered:
 
-'passwd' can be used to change your login password.
+    - 'passwd' can be used to change your login password.
 
 ## Git guide
 
