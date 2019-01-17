@@ -25,6 +25,17 @@ https://www.tutorialspoint.com/cplusplus/index.htm
 
 One should review in particular the sections on classes and templating, which are both used extensively in the code.
 
+## HPC cluster usage
+
+Most machines have their own webpages which give a guide to usage, and tell you things particular to each machine, like compilers available, the job submission system, where to store your data etc.
+
+The Rosetta stone of job submission commands is here:
+https://slurm.schedmd.com/rosetta.pdf
+
+Some useful command we have discovered:
+
+'passwd' can be used to change your login password.
+
 ## Git guide
 
 A comprehensive guide to git:
