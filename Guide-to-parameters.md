@@ -28,7 +28,7 @@ For more information on GRChombo's implementation of the Berger-Rigoutsos AMR al
 * `fill_ratio` is the minimum proportion of cells in a box that need to be tagged for regridding to occur.
 
 ### Boundaries
-* `isPeriodic` is a vector of boolean values corresponding to whether the grid boundaries along each dimension are periodic or not. In general, this should just be left as 1 1 1.
+* `isPeriodic` is a vector of boolean values corresponding to whether the grid boundaries along each dimension are periodic or not. If one wants to have Periodic boundary conditions it should be set to 1 1 1. However, GRChombo has implemented other boundary conditions in which case isPeriodic should be chosen to be 0 0 0.
 * `num_ghosts` is the number of ghost cells in each direction for each level (3 is required to enable the 6th order spatial derivatives used for Kreiss Oliger).
 
 ### Time steps
