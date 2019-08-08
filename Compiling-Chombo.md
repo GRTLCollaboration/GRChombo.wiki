@@ -42,19 +42,19 @@ Once the Make.defs.local file has been created go to Chombo/lib/ and run
 
     make all -j 8
 
-This compiles in parallel on 8 ranks. This will also compile the tests which is a good thing to do once but subsequently it is faster to only compile the library by invoking
+This compiles in parallel on 8 ranks, and should compile and run without errors. See [[Compilation FAQ|Compilation FAQ]] for advice on common problems. The Chombo README file also provides some hints for compilation.
+
+This will also compile the tests which is a good thing to do once but subsequently it is faster to only compile the library by invoking
 
     make lib -j 8
 
-One can also run the tests and make and run the examples, using grep to test they run ok:
+One can also run the tests and make and run the examples, using grep to test they run ok (although sometimes this gives errors, in which case don't worry - the main thing is that ``make all`` works ok, and GRChombo tests run ok):
 
     make run
     make run | grep "finished with"
     cd ../releasedExamples
     make all
     make run | grep "finished with"
-
-All this should compile and run without errors. See [[Compilation FAQ|Compilation FAQ]] for advice on common problems. The Chombo README file also provides some hints for compilation.
 
 If you subsequently change compiler options, use the command
 
