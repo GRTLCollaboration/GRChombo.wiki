@@ -15,6 +15,10 @@ ffmpeg might complain that the size is not divisible by two or so in which case 
 
     for f in *.png; do convert $f -resize "XPIXELS"x"YPIXELS" $f; done
 
+To add a wav file for audio use:
+
+    ffmpeg -i video.mp4 -i audio.wav -c:v copy -c:a aac -strict experimental output.mp4
+
 ## Formating
 
 - Insert a time slider via Controls->Annotation->Objects. This can be made to look much nicer with all sorts of options e.g. colour etc.
