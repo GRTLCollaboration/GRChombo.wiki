@@ -11,7 +11,8 @@
   * [[Prerequisites | Prerequisites]]
   * [[Compiling Chombo | Compiling Chombo]]
   * [[Compiling GRChombo | Compiling GRChombo]]
-  * [[Running an example | Running an example]]
+  * [[Running examples | Running examples]]
+  * [[Running the BBH example | Running the BBH example]]
   * [[Visualising outputs|Visualising outputs]]
 
 * [[Doing physics with GRChombo | Doing physics with GRChombo]]
