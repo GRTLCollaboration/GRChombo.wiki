@@ -38,4 +38,4 @@ in the params.txt file. These files will also tell you how many boxes are being 
 
 More information on load balancing is given in the section on [[performance optimisation | Performance optimisation]].
 
-Congratulations - you have successfully run a GRChombo job! Now try amending some of the variables in params.txt and rerun the code to understand what they do.
+For a more specific example of a run and the outputs, see [[Running the BBH example | Running the BBH example]].
