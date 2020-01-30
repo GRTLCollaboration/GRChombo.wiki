@@ -175,7 +175,7 @@ plt.savefig("PunctureTracks.png")
 
 The resulting image should look like this one [KC note: need to update this for all orbits]:
 
-![](https://github.com/GRChombo/GRChombo/wiki/files/BBHpunctures.png)
+![](https://github.com/GRChombo/GRChombo/wiki/files/BBHPunctures.png)
 
 ### Gravitational Wave plots
 
