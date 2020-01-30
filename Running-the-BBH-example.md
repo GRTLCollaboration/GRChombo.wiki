@@ -148,7 +148,7 @@ L = 256
 # half the separation of punctures
 r = 6
 # output data from running merger
-data = np.loadtxt("../BinaryBHChk_Punctures.dat")
+data = np.loadtxt("BinaryBHChk_Punctures.dat")
 
 # make the plot
 fig = plt.figure()
@@ -179,9 +179,9 @@ The resulting image should look like this one [KC note: need to update this for 
 
 ### Gravitational Wave plots
 
-The second data file which is output gives the Weyl Scalar modes at the selected extraction radii.
+The other data files starting with `Weyl_integral_` give the spin -2 spherical harmonic components of the Weyl Scalar as calculated at each of the selected extraction radii. The aim of these files is to check that the signal has converged and so is similar at the different extraction radii, and also that one obtains a correct signal for a binary merger.
 
-Again, this can be plotted using a gnuplot command:
+Again, these can be plotted using a gnuplot command:
 
 `Miren to add gnuplot command`
 
@@ -206,7 +206,7 @@ M = 1.0
 # The mode, as text
 mode = "20"
 # output data from running merger
-data = np.loadtxt("../Weyl_integral_" + mode + ".dat")
+data = np.loadtxt("Weyl_integral_" + mode + ".dat")
 
 # make the plot
 fig = plt.figure()
