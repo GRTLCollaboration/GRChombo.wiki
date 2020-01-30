@@ -11,6 +11,8 @@ Consider also that running on 63 cores will mean that one process will act on tw
 
 Of course this calculation is much more complicated on the more refined levels where the number of boxes cannot necessarily be predicted ahead of time, but a bit of trial and error can still result in a big improvement. Note that the number of boxes on each process at leach level is output in the pout.x files, and so it is relatively easy to see how well load balanced you are by just running a few steps.
 
+Note that load balancing the finest levels is *much* more important that balancing the lowest ones, since each finer level runs twice as often as the next coarser one.
+
 There is also a minimum box size (block_factor), which we usually set to be equal (at least roughly) to the max box size, since this means that all the boxes are roughly the same size. Then having one box per process should mean roughly equal amounts of work. Below about block_factor=8, the costs of subdividing the grid start to outweigh the benefits of sharing the work (each box has +3 ghost cells on each edge, so the ghost cell load becomes comparable to the main calculation load). 
 
 ## Other tips for optimisation
