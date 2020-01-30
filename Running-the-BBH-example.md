@@ -3,17 +3,21 @@ Page under construction...
 
 ## Physical scenario
 
-The initial conditions consist in a superposition of two boosted black holes, with initial momenta and positions chosen to give approximately 10 circular orbits before merger. 
+The initial conditions consist in a superposition of two equal mass black holes, with initial momenta and positions chosen to give approximately 10 circular orbits before merger. 
 
-Note that this is a realistic example but not production quality for generating BBH waveforms (one should have a larger wave zone, and better resolution at the horizon).
+Note that finding the right momenta for an initial circular trajectory is in general a hard problem in NR - simply setting the momentum to the Newtonian approximation will result in elliptic orbits even for well separated initial BHs. One must use the Post-Newtonian approximations, and then adjust the momentum manually over several iterations to achieve an initial eccentricity of less than 1%. We are grateful to Dr Sebastian Khan at Cardiff University for providing us with these initial data values.
+
+Note that this is a realistic example but not production quality for generating BBH waveforms (one should probably have a larger wave zone, and better resolution at the horizon).
 
 The initial data solves the Momentum constraint exactly but uses an approximation for low boosts to solve the Hamiltonian constraint (see Baumgarte and Shapiro, pg 73-74) which is accurate up to order P^4, where P is the momentum of the BH. One could also use the [[Initial Condition Solver | Initial Condition Solver]] if higher accuracy was required.
 
 ## Computational set up
 
-With `max_box_size = min_box_size = 16` there will be approx 256 boxes on the finest level, so for good load balancing, one could run the example on 256 proc x 4 openMP threads = 1024 cores. On the CDS3 HPC system in Cambridge one achieves roughly 30 M/hr at t = 10M, setting OPT=HIGH (which turns off checking of assertion statements) and AVX512 vectorisation.
+See the general comments on compiling and running examples in [[Running examples | Running examples]].
 
-Here is an example jobscript for the CDS3 machine:
+For this specific example, with `max_box_size = min_box_size = 16` (set in `params.txt`) there will be approx 256 boxes on the finest levels (which are the most important for the load balancing - see [[Performance optimisation | Performance optimisation]]), so for good load balancing, one could run the example on 256 ranks. However, normally the memory per rank will not be sufficient, and the job will either run out of memory and crash, or (worse) just run *very* slowly. In this case better performance can be obtained by using 256 ranks x 4 openMP threads = 1024 cores. The OpenMP threads then share the work in each box, providing a further speed up, whilst having more cores per rank provides more memory. On the CDS3 HPC system in Cambridge one achieves roughly 30 M/hr at t = 10M in this configuration, setting `OPT=HIGH` (which turns off checking of assertion statements) and using AVX512 vectorisation. Since the stop time is 2000M, this implies a run time of just less than 3 days.
+
+Here is an example jobscript for the CDS3 machine (which is probably as complicated as it gets - see your cluster docs for a template for your own system):
 
 ```bash
 
@@ -24,7 +28,7 @@ Here is an example jobscript for the CDS3 machine:
     #! How many whole nodes should be allocated?
     #SBATCH --nodes=32
     #! How many (MPI) tasks will there be in total? (<= nodes*32)
-    #! The skylake/skylake-himem nodes have 32 CPUs (cores) each.
+    #! The skylake nodes have 32 CPUs (cores) each.
     #SBATCH --ntasks=256
     #SBATCH --cpus-per-task=4 ##same as num threads below
     #! How much wallclock time will be required?
@@ -111,8 +115,128 @@ Here is an example jobscript for the CDS3 machine:
 
 ## Checking the outputs
 
-The most enlightening variable to look at in the outputs is chi, the conformal factor of the metric, which goes to zero at the centres of the BHs. When viewed on a slice through the centre of the grid, normal to the z axis, the black holes should be seen to inspiral and merge.
+### Viewing data in VisIt
 
-Note that achieving a circular trajectory is in general a hard problem in NR, and that simply setting the momentum to the Newtonian approximation will result in elliptic orbits even for well separated initial BHs. One must use the Post-Newtonian approximations, and then adjust the momentum manually over several iterations to achieve an initial eccentricity of less than 1%.
+See [[Visualising Ouputs | Visualising Outputs]] for further details on visualising with VisIt.
+
+The most enlightening variable to look at in the outputs is chi, the conformal factor of the metric, which goes to zero at the centres of the BHs. When the Pseudocolour plot is viewed on a slice through the centre of the grid, normal to the z axis, the black holes should be seen to inspiral and merge. 
+
+Note that you can look at these files even when the job is still running. It is always a good idea to check the files after a few timesteps. 
+
+### Puncture plots
+
+The example also outputs some ascii datafiles for post processing. Firstly, it gives a file `BinaryBHChk_Punctures.dat` which gives the location at each timestep of the two BHs. 
+
+This can be plotted using a gnuplot command:
+
+'Miren adds gnuplot command'
+
+or a python script such as:
+
+```python
+
+# A simple python script to plot the puncture
+# tracks over time. This helps with setting up
+# circular orbits. The params.txt file should
+# give around 8-9 orbits before merger.
+
+import numpy as np;
+import matplotlib.pyplot as plt;
+from mpl_toolkits.mplot3d import Axes3D
+from matplotlib import cm
+from matplotlib.ticker import LinearLocator, FormatStrFormatter
+
+# location of center of grid
+L = 256
+# half the separation of punctures
+r = 6
+# output data from running merger
+data = np.loadtxt("../BinaryBHChk_Punctures.dat")
+
+# make the plot
+fig = plt.figure()
+
+# first puncture
+x1 = data[:,1]-L
+y1 = data[:,2]-L
+plt.plot(x1,y1)
+
+# second puncture
+x2 = data[:,4]-L
+y2 = data[:,5]-L
+plt.plot(x2,y2)
+
+# make the plot look nice
+plt.xlabel("x")
+plt.ylabel("y")
+plt.axis('equal')
+plt.ylim(-r-1,r+1)
+
+# save as png image
+plt.savefig("PunctureTracks.png")
+
+```
+
+The resulting image should look like this one:
+
+![](https://github.com/GRChombo/GRChombo/wiki/Images/BBHpunctures.png)
+
+### Gravitational Wave plots
+
+The second data file which is output gives the Weyl Scalar modes at the selected extraction radii.
+
+```python
+
+# A simple python script to plot the GW
+# signals over time, for a chosen mode
+
+import numpy as np;
+import matplotlib.pyplot as plt;
+from mpl_toolkits.mplot3d import Axes3D
+from matplotlib import cm
+from matplotlib.ticker import LinearLocator, FormatStrFormatter
+
+# coord locations of extraction radii
+R0 = 50
+R1 = 100
+# Total ADM mass
+M = 1.0
+# The mode, as text
+mode = "20"
+# output data from running merger
+data = np.loadtxt("../Weyl_integral_" + mode + ".dat")
+
+# make the plot
+fig = plt.figure()
+
+# first radius
+r0 = R0 + M*np.log(R0/(2.0*M) - 1.0)
+timedata0 = (data[:,0] - r0) / M
+fluxdata0 = data[:,1]
+plt.plot(timedata0, fluxdata0, ':', lw = 0.5, label="r0")
+
+# second radius
+r1 = R1 + M*np.log(R1/(2.0*M) - 1.0)
+timedata1 = (data[:,0] - r1) / M
+fluxdata1 = data[:,3]
+plt.plot(timedata1, fluxdata1, '-', lw = 0.75, label="r1")
+
+# make the plot look nice
+plt.xlabel("time t / M")
+plt.ylabel("Re (Psi4) el, em = " + mode)
+plt.xlim(0, 2200)
+plt.ylim(-0.061, 0.061)
+
+# save as png image
+filename = "Weyl_" + mode + ".png"
+plt.savefig(filename)
+
+The resulting image should look like this one:
+
+![](https://github.com/GRChombo/GRChombo/wiki/files/WeylScalar20.png)
+
+
+```
+
 
 Congratulations - you have successfully run a GRChombo job! We suggest that you try amending some of the variables in params.txt and rerun the code to understand what they do.
