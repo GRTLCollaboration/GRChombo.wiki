@@ -174,7 +174,6 @@ plt.ylim(-r-1,r+1)
 
 # save as png image
 plt.savefig("PunctureTracks.png")
-
 ```
 
 The resulting image should look like this one:
@@ -230,13 +229,13 @@ plt.ylim(-0.061, 0.061)
 # save as png image
 filename = "Weyl_" + mode + ".png"
 plt.savefig(filename)
+```
+
 
 The resulting image should look like this one:
 
 ![](https://github.com/GRChombo/GRChombo/wiki/files/WeylScalar20.png)
 
+### What next?
 
-```
-
-
-Congratulations - you have successfully run a GRChombo job! We suggest that you try amending some of the variables in params.txt and rerun the code to understand what they do.
+Congratulations - you have successfully run a GRChombo job! We suggest that you try amending some of the variables in params.txt and rerun the code to understand what they do. 
