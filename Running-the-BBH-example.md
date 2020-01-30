@@ -14,7 +14,9 @@ The initial data solves the Momentum constraint exactly but uses an approximatio
 With `max_box_size = min_box_size = 16` there will be approx 256 boxes on the finest level, so for good load balancing, one could run the example on 256 proc x 4 openMP threads = 1024 cores. On the CDS3 HPC system in Cambridge one achieves roughly 30 M/hr at t = 10M, setting OPT=HIGH (which turns off checking of assertion statements) and AVX512 vectorisation.
 
 Here is an example jobscript for the CDS3 machine:
-'
+
+```bash
+
     #! Name of the job:
     #SBATCH -J BBHCTC
     #! Which project should be charged:
@@ -37,6 +39,7 @@ Here is an example jobscript for the CDS3 machine:
     numnodes=$SLURM_JOB_NUM_NODES
     numtasks=$SLURM_NTASKS
     mpi_tasks_per_node=$(echo "$SLURM_TASKS_PER_NODE" | sed -e  's/^\([0-9][0-9]*\).*$/\1/')
+
     #! ############################################################
     #! Modify the settings below to specify the application's environment, location 
     #! and launch method:
