@@ -1,6 +1,3 @@
-Page under construction...
-------------------------
-
 ## Physical scenario
 
 The initial conditions consist in a superposition of two equal mass black holes, with initial momenta and positions chosen to give approximately 10 circular orbits before merger. 
@@ -129,7 +126,7 @@ The example also outputs some ascii datafiles for post processing. Firstly, it g
 
 This can be plotted using a gnuplot command:
 
-'Miren adds gnuplot command'
+`Miren to add gnuplot command`
 
 or a python script such as:
 
@@ -176,13 +173,19 @@ plt.ylim(-r-1,r+1)
 plt.savefig("PunctureTracks.png")
 ```
 
-The resulting image should look like this one:
+The resulting image should look like this one [KC note: need to update this for all orbits]:
 
-![](https://github.com/GRChombo/GRChombo/wiki/Images/BBHpunctures.png)
+![](https://github.com/GRChombo/GRChombo/wiki/files/BBHpunctures.png)
 
 ### Gravitational Wave plots
 
 The second data file which is output gives the Weyl Scalar modes at the selected extraction radii.
+
+Again, this can be plotted using a gnuplot command:
+
+`Miren to add gnuplot command`
+
+or a python script such as:
 
 ```python
 
@@ -231,8 +234,7 @@ filename = "Weyl_" + mode + ".png"
 plt.savefig(filename)
 ```
 
-
-The resulting image should look like this one:
+The resulting image should look like this one [KC note: need to update this for 20 mode]:
 
 ![](https://github.com/GRChombo/GRChombo/wiki/files/WeylScalar20.png)
 
