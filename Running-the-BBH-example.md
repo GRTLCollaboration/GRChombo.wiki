@@ -106,7 +106,7 @@ Here is an example jobscript for the CDS3 machine:
     echo -e "\nExecuting command:\n==================\n$CMD\n"
 
     eval $CMD 
-'
+```
 
 
 ## Checking the outputs
