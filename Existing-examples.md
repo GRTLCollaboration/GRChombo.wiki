@@ -1,10 +1,8 @@
 # Binary Black Hole example
 
-The initial conditions consist in a superposition of two boosted black holes. This uses an approximation (from Baumgarte and Shapiro) for low boosts which is accurate up to order P^4.
+The initial conditions consist in a superposition of two boosted black holes. This uses an approximation for low boosts to solve the Hamiltonian constraint which is accurate up to order P^4.
 
-The most enlightening variable to look at in the outputs is chi, the conformal factor. When viewed on a slice through the centre of the grid, normal to the z axis, the black holes should inspiral and merge.
-
-Note that achieving a circular trajectory is in general a hard problem in NR, and that simply setting the momentum to the Newtonian approximation will result in elliptic orbits even for well separated initial BHs. One must use the Post-Newtonian approximations, and then adjust the momentum manually over several iterations to achieve an initial eccentricity of less than 1%.
+See [[Running the BBH example | Running the BBH example]] for more details.
 
 # Kerr BH example
 
