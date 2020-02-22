@@ -16,7 +16,7 @@ DISCLAIMER: Whilst we have done our best to only include things which are well t
   * [[Compiling Chombo | Compiling Chombo]]
   * [[Compiling GRChombo | Compiling GRChombo]]
   * [[Running examples | Running examples]]
-  * [[Running the BBH example | Running the BBH example]]
+  * [[Running the BinaryBH example | Running the BinaryBH example]]
   * [[Visualising outputs|Visualising outputs]]
 
 * [[Doing physics with GRChombo | Doing physics with GRChombo]]

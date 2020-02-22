@@ -42,11 +42,11 @@ Im
 * Greek vars - the use of capital letters makes a difference, so Pi != pi.
 * User enums c_name. Otherwise caps and underscore - e.g. FILL_GHOST_CELLS
 
-## Github conventions
+## Git[hub] conventions
 
 Here are some things that you should do when using the code in terms of Github:
 
 * All branch names should be in lower case 
 * Any spaces in branch names should be replaced with underscores
-* Please use `feature/your_branch_name` for any general code improvements and `simulation/your_branch_name` for any edits to the code for the purpose of simulations. `bug_fix/ISSUE_NUMBER` can be used for bug fixes, and should be linked to an issue.
+* Please use `enhancement/your_branch_name` for any general code improvements and modifications of existing features, `feature/your_branch_name` for any new features  and `simulation/your_branch_name` for any edits to the code for the purpose of simulations. `bug_fix/ISSUE_NUMBER` can be used for bug fixes, and should be linked to an issue.
 * Rebase your commits! For example a commit that says "forgot a semi-colon" should not exist. The command is `git rebase -i`
