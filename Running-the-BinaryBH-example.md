@@ -184,7 +184,7 @@ plt.savefig(filename)
 
 The resulting image should look like this one:
 
-![](https://github.com/GRChombo/GRChombo/wiki/files/WeylScalar20.png)
+![](https://github.com/GRChombo/GRChombo/wiki/files/WeylScalar22.png)
 
 ### What next?
 
