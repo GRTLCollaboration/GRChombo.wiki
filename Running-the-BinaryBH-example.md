@@ -121,7 +121,7 @@ plt.ylim(-r-1,r+1)
 plt.savefig("PunctureTracks.png")
 ```
 
-The resulting image should look like this one [KC note: need to update this for all orbits]:
+The resulting image should look like this one:
 
 ![](https://github.com/GRChombo/GRChombo/wiki/files/BBHPunctures.png)
 
