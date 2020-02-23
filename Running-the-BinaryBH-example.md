@@ -14,7 +14,7 @@ The initial data solves the Momentum constraint exactly but uses an approximatio
 
 See the general comments on compiling and running examples in [[Running examples | Running examples]].
 
-For this specific example, with `max_box_size = min_box_size = 16` (set in `params.txt`) there will be approximately 256 boxes on the finest levels (which are the most important for the load balancing - see [[Performance optimisation | Performance optimisation]]), so for good load balancing, one could run the example with 256 ranks on 256 cores. However, normally the memory per rank will not be sufficient, and the job will either run out of memory and crash, or (worse) just run *very* slowly. In this case better performance can be obtained by using 256 ranks x 4 openMP threads = 1024 cores. The OpenMP threads then share the work in each box, providing a further speed up, whilst having more cores per rank provides more memory. On the CSD3 HPC system in Cambridge one achieves roughly 30 M/hr at t = 10M in this configuration, setting `OPT = HIGH` (which turns off checking of assertion statements), `DEBUG = FALSE` and using AVX512 vectorisation. Since the stop time is t = 2500M, this implies a run time of just less than 3 1/2 days.
+For this specific example, with `max_box_size = min_box_size = 16` (set in `params.txt`) there will be approximately 800 boxes on the finest levels (which are the most important for the load balancing - see [[Performance optimisation | Performance optimisation]]), so for good load balancing, one could run the example with 200 ranks on 200 cores with 4 boxes per core. However, normally the memory per rank will not be sufficient, and the job will either run out of memory and crash, or (worse) just run *very* slowly. In this case better performance can be obtained by using 200 ranks x 4 openMP threads = 800 cores. The OpenMP threads then share the work in each box, providing a further speed up, whilst having more cores per rank provides more memory. On the CSD3 HPC system in Cambridge one achieves roughly 50 M/hr at t = 10M in this configuration, setting `OPT = HIGH` (which turns off checking of assertion statements), `DEBUG = FALSE` and using AVX512 vectorisation. Since the stop time is t = 2200M, this implies a run time of just less than 2 days.
 
 Here is an example jobscript for the CSD3 machine (which is probably as complicated as it gets - see your cluster docs for a template for your own system):
 
@@ -25,10 +25,10 @@ Here is an example jobscript for the CSD3 machine (which is probably as complica
     #! Which project should be charged:
     #SBATCH -A <account name>
     #! How many whole nodes should be allocated?
-    #SBATCH --nodes=32
+    #SBATCH --nodes=25
     #! How many (MPI) tasks will there be in total? (<= nodes*32)
     #! The skylake nodes have 32 CPUs (cores) each.
-    #SBATCH --ntasks=256
+    #SBATCH --ntasks=200
     #! How many CPUs per tasks should be allocated (for OpenMP threading)
     #SBATCH --cpus-per-task=4
     #! How much wallclock time will be required?
