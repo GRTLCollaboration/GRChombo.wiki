@@ -189,4 +189,4 @@ The resulting image should look like this one:
 
 ### What next?
 
-Congratulations - you have successfully run a binary black hole simulation with GRChombo! We suggest that you try amending some of the variables in params.txt and rerun the code to understand what they do. 
+Congratulations - you have successfully run a binary black hole simulation with GRChombo! We suggest that you try amending some of the variables in params.txt and rerun the code to understand what they do (see the [[Guide to parameters | Guide to parameters]] for helpful info). 
