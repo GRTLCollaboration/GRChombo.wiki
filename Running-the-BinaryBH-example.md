@@ -1,6 +1,6 @@
 ## Physical scenario
 
-This page describes running the Binary BH example using the parameters found in [[ https://github.com/GRChombo/GRChombo/blob/master/Examples/BinaryBH/params.txt || this params file]].
+This page describes running the Binary BH example using the parameters found in [this params file](https://github.com/GRChombo/GRChombo/blob/master/Examples/BinaryBH/params.txt).
 
 The initial conditions consist of a superposition of two equal mass black holes, with initial momenta and positions chosen to give approximately 10 circular orbits before merger. 
 
