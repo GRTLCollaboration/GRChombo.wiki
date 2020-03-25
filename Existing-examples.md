@@ -2,7 +2,7 @@
 
 The initial conditions consist in a superposition of two boosted black holes. This uses an approximation for low boosts to solve the Hamiltonian constraint which is accurate up to order P^4.
 
-See [[Running the BBH example | Running the BBH example]] for more details.
+See [[Running the BinaryBH example | Running the BinaryBH example]] for more details.
 
 # Kerr BH example
 
