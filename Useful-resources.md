@@ -57,3 +57,9 @@ http://visit-sphinx-user-manual.readthedocs.io/en/latest/
 The yt package is also useful for analysing data, and has an excellent cookbook containing examples:
 
 http://yt-project.org/doc/index.html
+
+## Miscellaneous
+
+A very useful GUI tool to compare two directories is Meld:
+
+https://meldmerge.org/
