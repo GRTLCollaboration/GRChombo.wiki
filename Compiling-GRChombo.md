@@ -1,26 +1,38 @@
-Checkout the GRChombo repository using
+Clone the GRChombo repository locally using
 
-    git clone <path to repo>
+    git clone https://github.com/GRChombo/GRChombo.git
 
 If you plan to make significant changes to the code, we recommend you create your own fork, so that you can store your updates to the code. Please do not create branches in the GRChombo repository unless you have contacted us about an update.
 
-Set $CHOMBO_HOME as the path to the Chombo library. Usually the command for this is something like:
+Set the shell environment variable `CHOMBO_HOME` as the path to the Chombo library. Usually the command for this is something like:
 
-    export CHOMBO_HOME=~/Chombo/lib
+    export CHOMBO_HOME=/path/to/Chombo/lib
 
-This can often be added to the .bash_rc or .profile file in your home directory so it is set automatically each time you login. 
+This can often be added to the `.bash_rc` or `.profile` file in your home directory so it is set automatically each time you login.
 
-Go to Examples/BinaryBH and type
+Go to `Examples/BinaryBH` and run
 
     make all
 
 This should compile without errors. See [[Compilation FAQ|Compilation FAQ]] for advice on common errors.
 
-If this example works, got to the base GRChombo directory and type
+If this example works, go to the base GRChombo directory and run
+
+    make test -j 8
+
+This will make the tests in parallel using 8 ranks. To run the tests use
+
+    make run
+
+which is often easier to read if not done in parallel. To make all the examples use
+
+    make examples -j 8
+
+You can also compile and run the tests, and compile the examples in one go with the command
 
     make all
 
-This will make all the examples and make and run the tests. It should generate a lot of text and exit without errors.
+but then you have to do it all in parallel or all in serial.
 
 If you subsequently change compiler options, use the command
 
@@ -30,4 +42,4 @@ or
 
     make realclean
 
-To start the compilation from a clean slate.
+To start the compilation from a clean slate or change the `XTRACONFIG` variable in the Chombo `Make.defs.local`.
