@@ -50,3 +50,4 @@ Here are some things that you should do when using the code in terms of Github:
 * Any spaces in branch names should be replaced with underscores
 * Please use `enhancement/your_branch_name` for any general code improvements and modifications of existing features, `feature/your_branch_name` for any new features  and `simulation/your_branch_name` for any edits to the code for the purpose of simulations. `bug_fix/ISSUE_NUMBER` can be used for bug fixes, and should be linked to an issue.
 * Rebase your commits! For example a commit that says "forgot a semi-colon" should not exist. The command is `git rebase -i`
+* For small pull requests the policy is to squash the commits into one, but for larger amendments (of more than say 1-2 files) commits should be left intact.
