@@ -12,4 +12,4 @@ Note that running:
 
     make all
 
-In the GRChombo directory will make and run all the tests and compile the examples. This is a good check that any coding you have done has not broken other features.
+In the GRChombo directory will make and run all the tests and compile the examples. This is a good check that any coding you have done has not broken other features. These tests run automatically on submission of a pull request, but should be checked prior to submission.
