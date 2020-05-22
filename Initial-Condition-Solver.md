@@ -8,7 +8,7 @@ Any arbitrarily chosen data for the metric and sources will not necessarily be p
 
 ## What does it do?
 
-Currently the initial condition solver solves only the Hamiltonian constraint of GR under a number of specific conditions - primarily the data must be a superposition of 2 black holes and a scalar field.
+Currently the initial condition solver solves only the Hamiltonian constraint of GR under a number of specific conditions - primarily the data must be a superposition of 2 black holes and a massless scalar field.
 
 It outputs data in a format which can be read in as a starting checkpoint file for the main GRChombo time evolution.
 
