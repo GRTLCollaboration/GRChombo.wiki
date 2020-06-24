@@ -11,7 +11,7 @@ The keys steps, which are detailed in this section, are as follows:
 3. Get and compile GRChombo
      * [[Compiling GRChombo | Compiling GRChombo]]
 4. Run one or all of the examples
-     * [[Running an example | Running an example]]
+     * [[Running examples | Running examples]]
 5. Visualise the hdf5 output
      * [[Visualising outputs|Visualising outputs]]
 
