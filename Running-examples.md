@@ -34,8 +34,10 @@ Note that your job will output files like pout.0 for each processor. Looking at 
 
     verbose = 1
 
-in the params.txt file. These files will also tell you how many boxes are being processed by each processor - for good load balancing and to avoid using more processors than you need, ideally all the processors should have one (or several) boxes each, and there should be at least one per processor.
+in the params.txt file. These files will also tell you how many boxes are being processed by each processor - for good load balancing and to avoid using more processors than you need, ideally all the processors should have one (or several) boxes each, and there should be at least one per processor. 
+
+**Note that Chombo does not amend the box sizes automatically so you almost certainly need to adjust them for your application to avoid wasting resources and/or achieve good speeds.** 
 
 More information on load balancing is given in the section on [[performance optimisation | Performance optimisation]].
 
-For a more specific example of a run and the outputs, see [[Running the BinaryBH example | Running the BinaryBH example]].
+For a more specific example of setting up a run and the outputs, see [[Running the BinaryBH example | Running the BinaryBH example]].
