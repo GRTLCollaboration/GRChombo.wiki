@@ -12,6 +12,8 @@ The keys steps, which are detailed in this section, are as follows:
      * [[Compiling GRChombo | Compiling GRChombo]]
 4. Run one or all of the examples
      * [[Running examples | Running examples]]
+   probably the best one is the binary black hole:
+     * [[Running the binary black hole example | Running the binary black hole example]]
 5. Visualise the hdf5 output
      * [[Visualising outputs|Visualising outputs]]
 
