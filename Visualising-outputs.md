@@ -8,13 +8,19 @@ https://wci.llnl.gov/simulation/computer-codes/visit/executables
 
 For Mac and Windows there are installers, for Linux you should download the tar file, plus the "Visit Install Script" (in the bullets above the executable) and follow the instructions in "Visit Install Notes". The tar file for Ubuntu 14.04 seems to work on Ubuntu 16.04 too.
 
-Assuming your hdf5 data is on a remote cluster, you have two options:
+Assuming your hdf5 data is on a remote cluster, you have three options:
 
 1. Download the hdf5 files to a local machine (or more likely onto an external hard drive connected to it, since the files are large) and run them directly there. (The command for copying files is scp).
 
-2. Run Visit remotely by downloading **the same version** (ie, 1.12.3 etc) of Visit on the cluster and setting up a remote profile in Visit on your local machine (see below). This has the advantage that you can keep the data on the cluster, and use its (probably more powerful) compute power, although some clusters don't like you to run Visit on the login nodes as it can clog up the system for other users, and may have dedicated nodes for visualisation. You should check this with your local cluster administrator.
+2. Install (or module load) VisIt and run it in command line mode either directly on the login nodes or by submitting a batch job. Some example scripts and the appropriate run command for this can be found here:
 
-   (Note: The remote version should be the one with Mesa support for rendering without a display, otherwise you will have problems saving images and movies.)
+https://github.com/GRChombo/Postprocessing_tools/tree/master/VisItTools
+
+This is usually the best option for systems with a firewall preventing outgoing connections (e.g. Marenostrum, SupermucNG). One can generate png files or videos which can then be transferred to one's local machine using scp or by mounting the remote server using the sshfs command.
+
+3. Run Visit remotely by downloading **the same version** (ie, 1.12.3 etc) of Visit on the cluster and setting up a remote profile in Visit on your local machine (see below). This has the advantage that you can keep the data on the cluster, and use its (probably more powerful) compute power, although some clusters don't like you to run Visit on the login nodes as it can clog up the system for other users, and may have dedicated nodes for visualisation. You should check this with your local cluster administrator. **(Note: The remote version should be the one with Mesa support for rendering without a display, otherwise you will have problems saving images and movies.)**
+
+Assuming you choose option 3, the following information will help you get started:
 
 ### Setting up a remote host
 
@@ -49,84 +55,6 @@ yt is an alternative python based visualisation software which is very good for 
 
 http://yt-project.org/doc/index.html
 
-Here is a basic template for how to use it with our hdf5 files:
-```python
+There are a number of example scripts for processing GRChombo files here:
 
-    #load the packages required
-    import matplotlib.pyplot as plt;
-    import yt
-    import numpy as np
-    import time
-    from matplotlib import pylab
-    from scipy.interpolate import interp1d
-    from scipy.optimize import fsolve
-    from yt import derived_field
-    #if you can support parallelism:
-    #yt.enable_parallelism()
-
-    #location of the data, select all hdf5 files beginning with Output_000
-    location = "~/GRChombo/hdf5files/Output_000*"
-
-    #Make some derived fields - NB these must be defined before data is loaded
-    @derived_field(name = "radiusr", units = "cm")
-    def _radiusr(field, data):
-        center = dataset.domain_right_edge/2.0
-        x = (data["x"] - center[0])
-        y = (data["y"] - center[1])
-        z = (data["z"] - center[2])
-        return np.sqrt(x*x+y*y+z*z)
-
-    @derived_field(name = "Integrand", units = "dimensionless")
-    def _Integrand(field, data):
-        NPScalar = data["NPScalar2Im"]**2.0 + data["NPScalar2Real"]**2.0
-        return np.sqrt(NPScalar)
- 
-    @derived_field(name = "xxn", units = "dimensionless")
-    def _xxn(field, data):
-        center = dataset.domain_right_edge/2.0
-        xx = (data["x"]-center[0])
-        return xx/data["radiusr"]
-
-    @derived_field(name = "yyn", units = "dimensionless")
-    def _yyn(field, data):
-        center = dataset.domain_right_edge/2.0
-        yy = (data["y"]-center[1])
-        return yy/data["radiusr"]
-
-    @derived_field(name = "zzn", units = "dimensionless")
-    def _zzn(field, data):
-        center = dataset.domain_right_edge/2.0
-        zz = (data["z"]-center[2])
-        return zz/data["radiusr"]
-
-    #Load the datasets
-    setofdatasets = yt.load(location)
-
-    fluxdata = []
-    timedata = []
-    timingdata = []
-
-    #Loop through files
-    for dataset in setofdatasets:
-        # Output the stats
-        dataset.print_stats()
-
-        # Plot a variable, here chi the conformal factor
-        plot1 = yt.SlicePlot(dataset, "z" , "chi", center=[32,32,32], width = 10)
-        plot1.annotate_timestamp(corner='upper_left', draw_inset_box=True)
-        plot1.save()
-
-        #Calculate the flux from a surface on each slice and time how long it takes
-        t0 = time.time()
-        alldata =  dataset.all_data()
-        surface = dataset.surface(alldata, "radiusr", 10.0)
-        flux = surface.calculate_flux("xxn", "yyn", "zzn", "Integrand")
-        t1 = time.time()
-        fluxdata.append(flux)
-        timedata.append(dataset.current_time)
-        timingdata.append(t1-t0)
-
-    #Print and plot the outputs
-    print(timedata, fluxdata, timingdata)
-    plt.plot(timedata, fluxdata, 'b-', lw=2)
-    plt.savefig("NP2Scalar.pdf", dpi=600)
+https://github.com/GRChombo/Postprocessing_tools/tree/master/YTAnalysisTools
