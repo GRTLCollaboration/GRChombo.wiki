@@ -1,4 +1,4 @@
-[[Return to Adding components| Adding components]]
+[[Return to Making your own example| Making your own example]]
 
 
 ***
@@ -41,4 +41,4 @@ Note that there is nothing that explicitly checks that the initial conditions wh
 
 ***
 
-[[Return to Adding components| Adding components]]
+[[Return to Making your own example| Making your own example]]
