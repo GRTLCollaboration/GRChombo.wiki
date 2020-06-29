@@ -24,7 +24,7 @@
       * [[Extraction and integration | Extraction and integration]]
   * [[Making your own example|Making your own example]]
       * [[Structure of the code (aka where is everything?) | Structure of the code (aka where is everything?)]]
-      * [[A new Example folder | A new Example folder]]
+      * [[A new example folder | A new example folder]]
       * [[Additions to Source code | Additions to Source code]]
   * [[Performance optimisation | Performance optimisation]]
   * [[Convergence testing | Convergence testing]]
