@@ -22,6 +22,8 @@
       * [[Initial Condition Solver | Initial Condition Solver]]
   * [[Making your own example|Making your own example]]
       * [[Structure of the code (aka where is everything?) | Structure of the code (aka where is everything?)]]
+      * [[A new Example folder | A new Example folder]]
+      * [[Additions to Source code | Additions to Source code]]
   * [[Performance optimisation | Performance optimisation]]
 
 * [[Tips and tricks|Tips and tricks]]
