@@ -20,7 +20,8 @@
   * [[Guide to parameters | Guide to parameters]]
   * [[Existing tools | Existing tools]]
       * [[Initial Condition Solver | Initial Condition Solver]]
-  * [[Adding components|Adding components]]
+  * [[Making your own example|Making your own example]]
+      * [[Naming functions | Naming functions]]
   * [[Performance optimisation | Performance optimisation]]
 
 * [[Tips and tricks|Tips and tricks]]
