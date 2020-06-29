@@ -23,9 +23,12 @@ DISCLAIMER: Whilst we have done our best to only include things which are well t
   * [[Existing examples | Existing examples]]
   * [[Guide to parameters | Guide to parameters]]
   * [[Existing tools | Existing tools]]
-  * [[Initial Condition Solver | Initial Condition Solver]]
-  * [[Adding components|Adding components]]
-  * [[Performance optimisation | Performance optimisation]].
+      * [[Initial Condition Solver | Initial Condition Solver]]
+  * [[Making your own example|Making your own example]]
+      * [[Structure of the code (aka where is everything?) | Structure of the code (aka where is everything?)]]
+      * [[A new Example folder | A new Example folder]]
+      * [[Additions to Source code | Additions to Source code]]
+  * [[Performance optimisation | Performance optimisation]]
 
 * [[Tips and tricks|Tips and tricks]]
   * [[Compilation FAQ|Compilation FAQ]]
@@ -38,4 +41,4 @@ DISCLAIMER: Whilst we have done our best to only include things which are well t
   * [[Updating the wiki | Updating the wiki]]
   * [[Coding conventions | Coding conventions]]
 
-* [[Contact us| Contact us]]
+* [[Contact us | Contact us]]
