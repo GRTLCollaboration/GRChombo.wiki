@@ -1,4 +1,4 @@
-[[Return to Adding components| Adding components]]
+[[Return to Making your own example| Making your own example]]
 
 ***
 
@@ -72,5 +72,4 @@ You should now check that everything still compiles, and that when run, the blac
 ***
 
 [[Continue to Matter classes| Matter classes]]
-
-[[Return to Adding components| Adding components]]
+[[Return to Making your own example| Making your own example]]
