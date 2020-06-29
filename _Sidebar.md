@@ -21,7 +21,7 @@
   * [[Existing tools | Existing tools]]
       * [[Initial Condition Solver | Initial Condition Solver]]
   * [[Making your own example|Making your own example]]
-      * [[Naming functions | Naming functions]]
+      * [[Structure of the code (aka where is everything?) | Structure of the code (aka where is everything?)]]
   * [[Performance optimisation | Performance optimisation]]
 
 * [[Tips and tricks|Tips and tricks]]
