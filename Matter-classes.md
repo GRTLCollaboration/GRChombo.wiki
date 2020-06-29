@@ -1,4 +1,4 @@
-[[Return to Adding components| Adding components]]
+[[Return to Making your own example| Making your own example]]
 
 ***
 
@@ -182,4 +182,4 @@ and in the namespace
 
 [[Continue to Initial conditions| Initial conditions]]
 
-[[Return to Adding components| Adding components]]
+[[Return to Making your own example| Making your own example]]
