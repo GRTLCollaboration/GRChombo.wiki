@@ -71,6 +71,4 @@ You should now check that everything still compiles, and that when run, the blac
 
 ***
 
-[[Continue to Matter classes| Matter classes]]
-
 [[Return to Making your own example| Making your own example]]
