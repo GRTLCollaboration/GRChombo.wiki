@@ -31,6 +31,7 @@ DISCLAIMER: Whilst we have done our best to only include things which are well t
       * [[A new Example folder | A new Example folder]]
       * [[Additions to Source code | Additions to Source code]]
   * [[Performance optimisation | Performance optimisation]]
+  * [[Convergence testing | Convergence testing]]
 
 * [[Tips and tricks|Tips and tricks]]
   * [[Compilation FAQ|Compilation FAQ]]
