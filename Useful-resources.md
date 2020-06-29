@@ -6,6 +6,10 @@ Several members of our collaboration completed their PhDs whilst working on GRCh
 * [[Applications of Numerical Relativity Beyond Astrophysics ﻿| https://www.repository.cam.ac.uk/handle/1810/206446/browse?type=author&value=Tunyasuvunakool%2C+Saran]] by S Tunyasuvunakool
 * [[ Scalar fields in Numerical Relativity | https://arxiv.org/abs/1704.06811 ]] by K Clough
 
+The collaboration meets semi-regularly for a catch up and to plan future work. Once a year this includes a "Learn the code" day where more experienced members give training sessions on key aspects of the code. The slides for the last meeting are provided here:
+
+* ADD LINKS TO PDFS
+
 ## Numerical Relativity (NR)
 
 There are many useful introductions to NR, but we recommend in particular the following open source resources:
