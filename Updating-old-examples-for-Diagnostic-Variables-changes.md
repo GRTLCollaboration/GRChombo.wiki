@@ -2,9 +2,9 @@ In [GRChombo#119](https://github.com/GRChombo/GRChombo/pull/119), we have added 
 
 There are also some optional changes which we made in [GRChombo#124](https://github.com/GRChombo/GRChombo/pull/124) if you use CCZ4 variables at the end of this page.
 
-# Mandatory Changes
+## Mandatory Changes
 
-## `UserVariables.hpp`
+### `UserVariables.hpp`
 
 * As a reference this is the file for the [BinaryBH example](https://github.com/GRChombo/GRChombo/blob/de0f7b3e5617c85a95dcf406c9512de01074ba04/Examples/BinaryBH/UserVariables.hpp):
  ```cpp
@@ -64,19 +64,19 @@ There are also some optional changes which we made in [GRChombo#124](https://git
    #include "UserVariables.inc.hpp"
    ```
 
-## `<SpecificPhysicsLevel>.hpp`
+### `<SpecificPhysicsLevel>.hpp`
 
 * If present you will need to remove the declaration of the `specificWritePlotHeader` function. This interface is no longer supported and you should instead use the `plot_vars` parameter to specify which variables are in plot files.
 
-## `<SpecificPhysicsLevel>.cpp`
+### `<SpecificPhysicsLevel>.cpp`
 
 * As for the header file, remove the definition of `specificWritePlotHeader` if present.
 
 * If you use the `WeylExtraction` class, note that it will assume that `Weyl4_Re` and `Weyl4_Im` are diagnostic variables so make sure that these have been converted (see the [next section](#Converting-variables-to-diagnostic-variables)) and that `BoxLoops::loop`s have been modified accordingly.
 
-# Converting variables to diagnostic variables
+## Converting variables to diagnostic variables
 
-## `DiagnosticVariables.hpp`
+### `DiagnosticVariables.hpp`
 
 * As a reference, this is the file for the [BinaryBH example](https://github.com/GRChombo/GRChombo/blob/de0f7b3e5617c85a95dcf406c9512de01074ba04/Examples/BinaryBH/DiagnosticVariables.hpp):
   ```cpp
@@ -120,7 +120,7 @@ There are also some optional changes which we made in [GRChombo#124](https://git
 
 * The last enumerator in the `DiagnosticVariables.hpp` enumeration should be `NUM_DIAGNOSTIC_VARS` which is also what the length of `DiagnosticVariables::variable_names` should be.
 
-## `<SpecificPhysicsLevel>.cpp`
+### `<SpecificPhysicsLevel>.cpp`
 
 * If you convert a variable to a diagnostic variable, check every `BoxLoops::loop` where this variable is computed to ensure that the `LevelData<FArrayBox> &out` argument (third argument) is `m_state_diagnostics`. For example in `BinaryBHLevel.cpp`, the diagnostic variables `Weyl4_Re` and `Weyl4_Im` are computed in:
   ```cpp
@@ -131,7 +131,7 @@ There are also some optional changes which we made in [GRChombo#124](https://git
 
 * There is no need to set diagnostic variables to zero initially as may have done previously (since the NaN checker probably only checks evolution variables in `m_state_new`) so remove any `SetValue(0.0,...)` for them.
 
-## `AMRInterpolator` and `SurfaceExtraction`
+### `AMRInterpolator` and `SurfaceExtraction`
 
 * Note that if you use the `AMRInterpolator` to interpolate variables which you have converted to diagnostic variables, you will need to specify this in the fourth argument when calling `addComp` for an `InterpolationQuery`. For example, if I wished to interpolate `Ham` for the BinaryBH example, I would use something like
   ```cpp
@@ -147,13 +147,13 @@ There are also some optional changes which we made in [GRChombo#124](https://git
   add_var(c_Ham, VariableType::diagnostic);
   ```
 
-# No diagnostic variables (or quick fix)
+## No diagnostic variables (or quick fix)
 * If you have no variables you wish to convert to diagnostic variables or just want the quickest fix, and you don't use `WeylExtraction`, you can just include `EmptyDiagnosticVariables.hpp` instead of creating an example-specific `DiagnosticVariables.hpp`:
   ```cpp
   #include "EmptyDiagnosticVariables.hpp"
   ```
 
-# Things to note
+## Things to note
 * Diagnostic variables are not saved in checkpoint files (since you don't need them for a restart) but you may save them in plot files by specifying the variable names in the `plot_vars` parameter.
 * If you use the standard CCZ4 variables, you can include the `CCZ4UserVariables.hpp` file in your `UserVariables.hpp` file instead of specifying them all in your examples' enumeration.
   * The first normal evolution variable (or `NUM_VARS` if there aren't any others) in the enumeration should be assigned the value `NUM_CCZ4_VARS`.
