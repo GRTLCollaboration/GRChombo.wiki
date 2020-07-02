@@ -39,7 +39,7 @@ There are also some optional changes which we made in [GRChombo#124](https://git
   #endif /* USERVARIABLES_HPP */
   ```
 
-* You will either need to include an example-specific `DiagnosticVariables.hpp` file (see the [section below](#Converting-variables-to-diagnostic-variables)) or `EmptyDiagnosticVariables.hpp` (see the [final section](#No-diagnostic-variables-(or-quick-fix))):
+* You will either need to include an example-specific `DiagnosticVariables.hpp` file (more complicated: see [this section](#Converting-variables-to-diagnostic-variables)) or `EmptyDiagnosticVariables.hpp` (easier: see [this section](#No-diagnostic-variables-(or-quick-fix))):
   ```cpp
   #include "DiagnosticVariables.hpp"
   ```
@@ -72,7 +72,13 @@ There are also some optional changes which we made in [GRChombo#124](https://git
 
 * As for the header file, remove the definition of `specificWritePlotHeader` if present.
 
-* If you use the `WeylExtraction` class, note that it will assume that `Weyl4_Re` and `Weyl4_Im` are diagnostic variables so make sure that these have been converted (see the [next section](#Converting-variables-to-diagnostic-variables)) and that `BoxLoops::loop`s have been modified accordingly.
+* If you use the `WeylExtraction` class, note that it will assume that `Weyl4_Re` and `Weyl4_Im` are diagnostic variables so make sure that these have been converted (see the [Converting variables to diagnostic variables](#Converting-variables-to-diagnostic-variables) section) and that `BoxLoops::loop`s have been modified accordingly.
+
+## No diagnostic variables (or quick fix)
+* If you have no variables you wish to convert to diagnostic variables or just want the quickest fix, and you don't use `WeylExtraction`, you can just include `EmptyDiagnosticVariables.hpp` instead of creating an example-specific `DiagnosticVariables.hpp`:
+  ```cpp
+  #include "EmptyDiagnosticVariables.hpp"
+  ```
 
 ## Converting variables to diagnostic variables
 
@@ -145,12 +151,6 @@ There are also some optional changes which we made in [GRChombo#124](https://git
 * If you use `SurfaceExtraction` to interpolate, on a surface, variables which you have converted to diagnostic variables, you will need to specify this in the second argument when calling `add_var`, for example
   ```cpp
   add_var(c_Ham, VariableType::diagnostic);
-  ```
-
-## No diagnostic variables (or quick fix)
-* If you have no variables you wish to convert to diagnostic variables or just want the quickest fix, and you don't use `WeylExtraction`, you can just include `EmptyDiagnosticVariables.hpp` instead of creating an example-specific `DiagnosticVariables.hpp`:
-  ```cpp
-  #include "EmptyDiagnosticVariables.hpp"
   ```
 
 ## Things to note
