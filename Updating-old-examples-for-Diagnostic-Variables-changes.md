@@ -39,7 +39,7 @@ There are also some optional changes which we made in [GRChombo#124](https://git
   #endif /* USERVARIABLES_HPP */
   ```
 
-* You will either need to include an example-specific `DiagnosticVariables.hpp` file (more complicated: see [this section](#Converting-variables-to-diagnostic-variables)) or `EmptyDiagnosticVariables.hpp` (easier: see [this section](#No-diagnostic-variables-(or-quick-fix))):
+* You will either need to include an example-specific `DiagnosticVariables.hpp` file (more complicated: see [this section](#Converting-variables-to-diagnostic-variables)) or `EmptyDiagnosticVariables.hpp` (easier: see [this section](#No-diagnostic-variables-or-quick-fix)):
   ```cpp
   #include "DiagnosticVariables.hpp"
   ```
