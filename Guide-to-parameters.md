@@ -72,5 +72,5 @@ For more information about CCZ4 and the conventions used, see [[ arXiv:1106.2254
 
 ### Other
 * `sigma` is the coefficient for Kreiss-Oliger numerical dissipation and should be `O(Δx/Δt)`. For details on GRChombo's implementation, see §3.2.3 of [[ Katy Clough's PhD thesis | https://arxiv.org/abs/1704.06811 ]]. It cannot be made arbitrarily large as above a certain value it affects the solution. In order to guarantee stability, it must not exceed `2Δx/Δt` (see Eq. (9.9.7) in [[ Alcubierre | https://link.springer.com/article/10.1007/s10714-011-1195-5``]]) but even close to that value it can cause instability. 
-(PRO TIP: If you see the "checkerboard of death" - an instability in which alternate cells are growing in opposite directions - you probably have it set too high.)
+(PRO TIP: In general more dissipation is always helpful in reducing boundary errors, but if you see the "checkerboard of death" - an instability in which alternate cells are growing in opposite directions - you probably have it set too high.)
 * `G_Newton` is the Gravitational Constant, G, in geometric units. The default is 1.0.
