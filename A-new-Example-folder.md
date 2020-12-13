@@ -4,7 +4,7 @@ As an example, we describe here the process of copying the BinaryBH example to m
 
 We start by copying the entire contents of the Example/BinaryBH folder into a new folder called Examples/ScalarField. This folder is where the files specific to your physics problem live. At this point you probably want to "git commit" the new folder, even though you have not changed anything yet. This will allow you to see exactly what changes you make in subsequent commits to the working Example. In this way you can track which changes break it.
 
-We would suggest that all your new files and tools should be created in this new Example folder first. One can subsequently move the new files to the Source libraries if it is felt they would be of use for other examples (we will see in the sections on [[Adding Source files | Adding Source files]] what new library files were added for the Scalar Field (SF) example).
+We would suggest that all your new files and tools should be created in this new Example folder first. One can subsequently move the new files to the Source libraries if it is felt they would be of use for other examples (we will see in the sections on [[Additions to Source files | Additions to Source files]] what new library files were added for the Scalar Field (SF) example).
 
 ## Updates to classes within the Example/ScalarField folder
 
