@@ -1,4 +1,4 @@
-Having run the limited set of example which we have made public, it is anticipated that new users will wish to update existing examples in order to create their own simulations.
+Having run the limited set of example which we have made public, it is anticipated that new users will wish to make new examples in order to create their own simulations.
 
 This may just mean updating initial conditions, or writing a new matter class or tool, but it is a very good way of learning your way around the code. 
 
@@ -18,10 +18,6 @@ General points:
 
     in the GRChombo directory will make and run all the tests and compile the examples. This is a good check that any coding you have done has not broken other features of the code, and you should do it whenever you add a new feature.
 
-As a comprehensive introduction to adding components to the code, here we describe how the BinaryBH example was copied and extended to create the ScalarField example, which is the example of a scalar field matter source minimally coupled to gravity.
-
-* [[ Naming of files| Naming of files]]
-* [[ Matter classes| Matter classes]]
-* [[ Initial conditions| Initial conditions]]
+As a comprehensive introduction to adding components to the code, in [[Making an example| Making an example]] we describe qualitatively how the BinaryBH example was copied and extended to create the ScalarField example.
 
 This is intended to give new users an idea of the key elements they need to consider updating. It is not an exhaustive description, but should enable the user to get a feel for how the different elements of the code interact.
