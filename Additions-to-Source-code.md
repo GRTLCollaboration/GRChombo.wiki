@@ -2,6 +2,8 @@
 
 You should **never** modify existing Source files unless you have a very good reason to - they are likely to be used by other examples and you may break the code. However, you should also not just copy and paste classes wholesale to make a small modification - consider whether you can inherit from them instead. 
 
+This step of thinking about what to add and what to reuse is very important. The idea is that any update to one class should flow through naturally to the classes that use it. If you copy a class so you can make a small modification to it, then you won't benefit from any updates made to the original at a later date, whereas if you inherit from it you will. Basically, the same code should never exist in two places - copy and paste is your enemy!
+
 Here we give some details on the Source files that were added for use in the ScalarField Example, and how they were designed to inherit from the existing BinaryBH files.
 
 ## The ScalarField Example Source files
