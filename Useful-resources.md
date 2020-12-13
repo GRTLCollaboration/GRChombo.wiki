@@ -8,7 +8,7 @@ Several members of our collaboration completed their PhDs whilst working on GRCh
 
 The collaboration meets semi-regularly for a catch up and to plan future work. Once a year this includes a "Learn the code" day where more experienced members give training sessions on key aspects of the code. The slides for the last meeting are provided here:
 
-![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_Intro.pdf)
+* [Introduction](files/GRChombo_Intro.pdf "GRChombo intro")
 
 ![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_ParametersGuide.pdf)
  
