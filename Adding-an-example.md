@@ -16,7 +16,7 @@ General points:
 
 6. The code is designed to be readable, so that you can create new features just by copying the existing physics classes and making a few changes to formulae. However, it will help you a lot if you know at least a bit about classes and templating in C++. References to good first sources are in [[Useful resources | Useful resources]].
 
-7. Don't duplicate code but don't amend existing classes. If you are using copy and paste for more than 4 lines of code, you should consider whether you can instead reuse the existing source code. *However, this does not mean hacking the existing classes*! Consider whether you can write a new class which inherits from an existing class and add the features you need to that.
+7. When creating new Source code, the rule is: don't duplicate code and don't amend existing classes. If you are using copy and paste for more than 4 lines of code, you should consider whether you can instead reuse the existing source code. *However, this does not mean hacking the existing classes*! Consider whether you can write a new class which inherits from an existing class and add the features you need to that.
 
 8. Running the command
 
