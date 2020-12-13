@@ -1,5 +1,7 @@
 Chombo outputs checkpoint and plot files in hdf5 format. There are several options for viewing and processing such files, but we generally use VisIt or yt.
 
+A useful pdf guide on this topic from the latest GRChombo training day can be found in [[Useful resources | Useful resources]]
+
 ## Using Visit
 
 Download Visit to your local machine from:
