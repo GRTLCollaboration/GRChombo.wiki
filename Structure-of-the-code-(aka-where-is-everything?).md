@@ -9,10 +9,12 @@ The code is designed to have 3 main levels in its hierarchy, as follows:
 1. Specific Example, e.g. BinaryBH - specific actions relevant to the Binary BH example - key classes: BHAMR, BinaryBHLevel, SimulationParameters
 
 This inherits from:
+
 2. GRChombo - specific physics actions common to most   GR problems - key classes: GRAMR, GRAMRLevel, SimulationParametersBase 
 Inherits from:
 
 This inherits from:
+
 3. Chombo - overall program flow relevant to any initial value problem - key classes: AMR, AMRLevel, ChomboParameters 
 
 A useful pdf guide on this topic from the latest GRChombo training day can be found in [[Useful resources | Useful resources]].
