@@ -4,7 +4,7 @@ This may just mean updating initial conditions, or writing a new matter class or
 
 General points:
 
-1. You will need to work in your own fork of the code, since we have locked the code to prevent accidental changes that could introduce bugs.
+1. You will need to work in your own fork of the code, since we have locked the code to prevent accidental changes that could introduce bugs. Just like in Fight Club, what happens in your fork, stays in your fork. In cases where you add features to the code, we will most likely ask you to create a clean branch from master and add new code there.
 
 2. You should make a new Example folder in "Examples" for any case where the compiled code will differ from an existing Example. Normally you would start by duplicating the Example folder which is most similar to what you plan to do. In this way you can always compare back to a working example, and track which changes broke it.
 
