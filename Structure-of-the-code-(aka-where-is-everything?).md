@@ -1,5 +1,15 @@
 [[Return to Making your own example| Making your own example]]
 
+The hierarchy of the code is:
+
+1. Chombo
+2. GRChombo
+3. Specific Examples
+
+...
+
+A useful pdf guide on this topic from the latest GRChombo training day can be found in [[Useful resources | Useful resources]].
+
 ***
 
 ## Thinking about what files are needed, and where to put them
