@@ -9,7 +9,7 @@ This section details the examples and tools which are currently available in GRC
 3. A description of the existing tools
   * [[Existing tools | Existing tools]]
 
-4. A description of how to make a new Example
+4. A description of how to make a new Example and/or Source code
   * [[Adding an example|Adding an example]]
 
 5. A section with tips on optimising performance, in particular by achieving good load balancing
