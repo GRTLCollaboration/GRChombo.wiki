@@ -24,5 +24,4 @@ General points:
 
     in the GRChombo directory will make and run all the tests and compile the examples. This is a good check that any coding you have done has not broken other features of the code, and you should do it whenever you add a new feature.
 
-As a comprehensive introduction to adding components to the code, we will describe qualitatively how the BinaryBH example was copied and extended to create the ScalarField example.
-This is intended to give new users an idea of the key elements they need to consider updating. It is not an exhaustive description, but should enable the user to get a feel for how the different elements of the code interact.
+As a comprehensive introduction to adding components to the code, in this section of the wiki we will use the example of how the BinaryBH example was copied and extended to create the ScalarField example. This is intended to give new users an idea of the key elements they need to consider updating. It is not an exhaustive description, but should enable the user to get a feel for how the different elements of the code interact.
