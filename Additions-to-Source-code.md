@@ -1,10 +1,10 @@
 ## New Source files
 
-If you are writing something that you are likely to reuse, it may be appropriate to write a new library file and put it into a Source folder.
+If you are writing something that you are likely to reuse, it may be appropriate to write a new library file and put it into one of the Source folders.
 
 You should **never** modify existing Source files unless you have a very good reason to - they are likely to be used by other examples and you may break the code. However, you should also not just copy and paste classes wholesale to make a small modification - consider whether you can inherit from them instead. 
 
-Here we give some details on the Source files that were added for use in the ScalarField Example, building on the existing BinaryBH files.
+Here we give some details on the Source files that were added for use in the ScalarField Example, and how they were designed to inherit from the existing BinaryBH files.
 
 ## The ScalarField Example Source files
 
@@ -42,7 +42,7 @@ The compute function (which is what is called on each cell in the box) computes 
 
 This is an example of a matter_t, which computes the energy momentum tensor for use in other classes. It also calculates the updates for the matter field variables phi and Pi, using the Klein Gordon equation in curved space, and specifies the struct for the matter variables.
 
-Again it is advisable to read through this class and try and understand the effect of each line. 
+Again it is advisable to read through this class and try and understand the effect of each line. Most of the physics should be readily recognisable from Baumgarte & Shapiro Chapter 5. 
 
 It is templated over a potential which is defaulted to the DefaultPotential class. In this the self interaction potential of the field V(phi) is set to zero.
 
