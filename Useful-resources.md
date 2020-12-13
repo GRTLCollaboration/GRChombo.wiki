@@ -10,13 +10,13 @@ The collaboration meets semi-regularly for a catch up and to plan future work. O
 
 * [Introduction](files/GRChombo_Intro.pdf "GRChombo intro")
 
-![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_ParametersGuide.pdf)
+* [Parameters](files/GRChombo_ParametersGuide.pdf "GRChombo params")
  
-![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_AMR.pdf)
+* [AMR](files/GRChombo_AMR.pdf "GRChombo AMR")
 
-![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_LoadBalancing.pdf)
+* [Load Balancing](files/GRChombo_LoadBalancing.pdf "GRChombo Load Balance")
 
-![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_Visualisation.pdf)
+* [Visualisation](files/GRChombo_Visualisation.pdf "GRChombo Visualisation")
 
 ## Numerical Relativity (NR)
 
