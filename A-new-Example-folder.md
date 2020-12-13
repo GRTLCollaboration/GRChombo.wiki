@@ -1,3 +1,6 @@
+NOTE: This page is still under construction...
+
+
 **You should make a new Example folder in "Examples" for any case where the compiled code will differ from an existing Example. Normally you would start by duplicating the Example folder which is most similar to what you plan to do.**
 
 As an example, we describe here the process of copying the BinaryBH example to make the ScalarField example. This was quite a major change as it added a matter class - often the changes required will be far fewer.
