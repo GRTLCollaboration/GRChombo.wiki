@@ -1,6 +1,6 @@
 Yes, we know, GRChombo is a big code. At first the many files will seem overwhelming, but with time you will start to learn where to find things and the structure will make (some) sense. 
 
-On this page we provide some hints on how to find your way around the code, but in the end you just have to dive in and learn as you go. Unless you are extremely proficient at coding and NR already, we strongly recommend working with a member of the collaboration who can guide you. See [our website](www.grchombo.org) for details of members of the collaboration.
+On this page we provide some hints on how to find your way around the code, but in the end you just have to dive in and learn as you go. Unless you are extremely proficient at coding and NR already, we strongly recommend working with a member of the collaboration who can guide you. See our website [[www.grchombo.org|http://www.grchombo.org/]] for details of members of the collaboration.
 
 ## Hierarchy of GRChombo
 
