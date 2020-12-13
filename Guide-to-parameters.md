@@ -19,7 +19,7 @@ For the purposes of this page, we will refer to the [params.txt](https://github.
 
 ### Regridding and Levels
 For more information on GRChombo's implementation of the Berger-Rigoutsos AMR algorithm, see §3.1.2 of [[ Katy Clough's PhD thesis | https://arxiv.org/abs/1704.06811 ]]. The following bullet points will assume some familiarity with it.
-* `regrid_threshold` is the overall threshold which is used to decide whether or not to tag the cell.
+* `regrid_threshold` is the overall threshold which is used to decide whether or not to tag the cell. For more information on tagging criteria see [[AMR and tagging | AMR and tagging]].
 * In this example, there are other tagging criteria: `regrid_threshold_K` and `regrid_threshold_phi`. These are used to scale the changes of the trace of the extrinsic curvature, K, and the scalar field, phi, respectively, across the cell, such that they can be combined into a single measure of order 1, which is compared to the `regrid threshold`.
 * `max_level` is the maximum number of refinement levels above the coarsest level, so there are `max_level` + 1 levels in total.
 * `regrid_interval` is the number of time steps to wait before tagging/regridding occurs on each level. On coarser levels, you don't need to regrid as frequently and for almost static problems, you may not even need to regrid at all (set `regrid_interval` to 0 0 0 ...), since the mesh is always refined initially anyway. Note that `max_level` + 1 values are needed.
