@@ -19,14 +19,12 @@ The updates below should result in an identical executable, but simply one with 
 
 ### GNUmakefile
 
-This tells the compiler where to find the included files and what the name of the executable will start with when the “make all” command is executed. Thus “ebase" was changed and “src_dirs" was updated to include the new libraries that would be needed for the problem (in this case the folder Matter.)
+This tells the compiler where to find the included files and what the name of the executable will start with when the `make all` command is executed. Thus `ebase` was changed and `src_dirs` was updated to include the new libraries that would be needed for the problem (in this case the folder Matter.)
 
-`
     ebase := Main_ScalarField
 
     src_dirs := $(GRCHOMBO_SOURCE)/Matter   \
                 etc
-`
 
 ### Main_ScalarField.cpp
 
