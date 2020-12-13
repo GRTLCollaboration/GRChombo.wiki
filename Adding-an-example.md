@@ -6,19 +6,19 @@ General points:
 
 1. You will need to work in your own fork of the code, since we have locked the code to prevent accidental changes that could introduce bugs. Just like in Fight Club, what happens in your fork, stays in your fork. In cases where you add features to the code, we will most likely ask you to create a clean branch from master and add new code there. However, the reverse is not true - we do expect you to pull changes from the public master branch into your fork at regular intervals, so as to obtain the latest bug fixes and enhancements. Please check you have the latest updates before you report a bug.
 
-NOTE: We try our best not to break existing code with updates, but depending on how much you amend your code it may result in conflicts which you need to resolve at this point. If you are using GRChombo for academic purposes, our advice is to update the code at the start of any new article/project, but once you have a working/tested code, do not update further during the project unless you are 100% confident you understand the changes. Most of the GRChombo developers work on this basis.
+2. On the other hand, update consciously and with care. We try our best not to break existing code with updates, but depending on how much you amend your code it may result in conflicts which you need to resolve at this point. If you are using GRChombo for academic purposes, our advice is to update the code at the start of any new article/project, but once you have a working/tested code, do not update further during the project unless you are 100% confident you understand the changes. Most of the GRChombo developers work on this basis.
 
-2. You should make a new Example folder in "Examples" for any case where the compiled code will differ from an existing Example. Normally you would start by duplicating the Example folder which is most similar to what you plan to do. In this way you can always compare back to a working example, and track which changes broke it.
+3. You should make a new Example folder in "Examples" for any case where the compiled code will differ from an existing Example. Normally you would start by duplicating the Example folder which is most similar to what you plan to do. In this way you can always compare back to a working example, and track which changes broke it.
 
-3. In Examples where you just wish to change the parameters, and not the compiled code, the best setup is to create sub folders within the Example folder for each parameter set. Each folder will then contain a params file and a jobscript - note that you can run an executable in the folder above by prefixing it with "../" or alternatively provide the full path to its location.
+4. In Examples where you just wish to change the parameters, and not the compiled code, the best setup is to create sub folders within the Example folder for each parameter set. Each folder will then contain a params file and a jobscript - note that you can run an executable in the folder above by prefixing it with "../" or alternatively provide the full path to its location.
 
-4. Even though you work in your own fork, please follow our [[conventions | Coding conventions]] for coding. Not only is this good practise, but it means that it will be much easier to merge your code into the main one should you wish to do so in the future.
+5. Even though you work in your own fork, please follow our [[conventions | Coding conventions]] for coding. Not only is this good practise, but it means that it will be much easier to merge your code into the main one should you wish to do so in the future.
 
-5. The code is designed to be readable, so that you can create new features just by copying the existing physics classes and making a few changes to formulae. However, it will help you a lot if you know at least a bit about classes and templating in C++. References to good first sources are in [[Useful resources | Useful resources]].
+6. The code is designed to be readable, so that you can create new features just by copying the existing physics classes and making a few changes to formulae. However, it will help you a lot if you know at least a bit about classes and templating in C++. References to good first sources are in [[Useful resources | Useful resources]].
 
-6. Don't duplicate code but don't amend existing classes. If you are using copy and paste for more than 4 lines of code, you should consider whether you can instead reuse the existing source code. *However, this does not mean hacking the existing classes*! Consider whether you can write a new class which inherits from an existing class and add the features you need to that.
+7. Don't duplicate code but don't amend existing classes. If you are using copy and paste for more than 4 lines of code, you should consider whether you can instead reuse the existing source code. *However, this does not mean hacking the existing classes*! Consider whether you can write a new class which inherits from an existing class and add the features you need to that.
 
-7. Running the command
+8. Running the command
 
         make all
 
