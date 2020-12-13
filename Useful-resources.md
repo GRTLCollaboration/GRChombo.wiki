@@ -6,17 +6,19 @@ Several members of our collaboration completed their PhDs whilst working on GRCh
 * [[Applications of Numerical Relativity Beyond Astrophysics ﻿| https://www.repository.cam.ac.uk/handle/1810/206446/browse?type=author&value=Tunyasuvunakool%2C+Saran]] by S Tunyasuvunakool
 * [[ Scalar fields in Numerical Relativity | https://arxiv.org/abs/1704.06811 ]] by K Clough
 
-The collaboration meets semi-regularly for a catch up and to plan future work. Once a year this includes a "Learn the code" day where more experienced members give training sessions on key aspects of the code. The slides for the last meeting are provided here:
+The collaboration meets semi-regularly for a catch up and to plan future work. Once a year this includes a "Learn the code" day where more experienced members give training sessions on key aspects of the code. Some slides for the last meeting (held in April 2020) are provided below.
 
-* [Introduction](files/GRChombo_Intro.pdf "GRChombo intro")
+* [Introduction by K Clough](files/GRChombo_Intro.pdf "GRChombo intro")
 
-* [Parameters](files/GRChombo_ParametersGuide.pdf "GRChombo params")
+* [Parameters by A Drew](files/GRChombo_ParametersGuide.pdf "GRChombo params")
  
-* [AMR](files/GRChombo_AMR.pdf "GRChombo AMR")
+* [AMR by M Radia](files/GRChombo_AMR.pdf "GRChombo AMR")
 
-* [Load Balancing](files/GRChombo_LoadBalancing.pdf "GRChombo Load Balance")
+* [Load Balancing by T Franca](files/GRChombo_LoadBalancing.pdf "GRChombo Load Balance")
 
-* [Visualisation](files/GRChombo_Visualisation.pdf "GRChombo Visualisation")
+* [Visualisation by C Joana](files/GRChombo_Visualisation.pdf "GRChombo Visualisation")
+
+(Note that some of the advice in these may now be out of date, so in cases of conflict with the wiki, you should consider the wiki the most accurate.)
 
 ## Numerical Relativity (NR)
 
