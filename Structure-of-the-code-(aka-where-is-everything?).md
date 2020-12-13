@@ -23,7 +23,7 @@ A useful pdf guide on this topic from the latest GRChombo training day can be fo
 
 We started by copying the entire contents of the Example/BinaryBH folder into a new folder called Examples/ScalarField. This folder is where the files specific to your physics problem live. By default, all your new files and tools should be created here first.
 
-One can subsequently move new files to the Source libraries if it is felt they would be of use for other examples (we will see in the sections on [[matter classes | Matter classes]] and [[initial conditions | Initial conditions]] what new library files were added for the Scalar Field (SF) example).
+One can subsequently move new files to the Source libraries if it is felt they would be of use for other examples (we will see in the sections on [[Additions to Source files | Additions to Source files]] what new library files were added for the Scalar Field (SF) example).
 
 You should **never** modify existing Source files unless you have a very good reason to - they are likely to be used by other examples and you may break the code. However, you should also not just copy and paste classes wholesale to make a small modification - consider whether you can inherit from them instead. 
 
