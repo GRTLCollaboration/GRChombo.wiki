@@ -1,8 +1,10 @@
-## New Source library classes in Matter folder
+## New Source files
 
 If you are writing something that you are likely to reuse, it may be appropriate to write a new library file and put it into a Source folder.
 
 You should **never** modify existing Source files unless you have a very good reason to - they are likely to be used by other examples and you may break the code. However, you should also not just copy and paste classes wholesale to make a small modification - consider whether you can inherit from them instead. 
+
+Here we give some details on the Source files that were added for use in the ScalarField Example, building on the existing BinaryBH files.
 
 ## The ScalarField Example Source files
 
@@ -44,16 +46,14 @@ Again it is advisable to read through this class and try and understand the effe
 
 It is templated over a potential which is defaulted to the DefaultPotential class. In this the self interaction potential of the field V(phi) is set to zero.
 
-The code is slightly long winded in places - for example, it passes vars.phi and vars.Pi separately when they are already part of the vars object passed elsewhere. Whilst this may seem inefficient, it allows the code to be reused where there are multiple fields - for example, in a complex scalar field. An example illustrating this should be released shortly.
-
 ### MatterConstraints
 
 This class inherits from the CCZ4 constraints file, and simply adds in the contributions from the EM Tensor (for a given matter_t object) to the Hamiltonian and Momentum constraints. 
 
 It is thus also templated over a matter type matter_t, which in this case is ScalarField.
 
-Note that it allows the user to set the value of Newton's constant, which can be useful if one wishes to remove the backreaction of the field onto the metric, whilst still evolving the scalar field on a curved background.
+Note that it allows the user to set the value of Newton's constant, which can be useful if one wishes to remove the backreaction of the field onto the metric, whilst still evolving the scalar field on a curved background, or evolve the scalar field with order 1 values, but adjust the physical density via the value of G.
 
 ### PhiAndKTaggingCriterion
 
-We provide a new tagging criterion which is based on the gradients of the field phi and the trace of the extrinsic curvature K.
+We provide a new tagging criterion which is based on the gradients of the field phi and the trace of the extrinsic curvature K. See [[ AMR and tagging| AMR and tagging ]] for more details on tagging criteria.
