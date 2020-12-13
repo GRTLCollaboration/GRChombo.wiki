@@ -1,6 +1,9 @@
 ## New Source library classes in Matter folder
 
-If you are writing something that you are likely to reuse, it may be appropriate to write a new library file.
+If you are writing something that you are likely to reuse, it may be appropriate to write a new library file and put it into a Source folder.
+
+You should **never** modify existing Source files unless you have a very good reason to - they are likely to be used by other examples and you may break the code. However, you should also not just copy and paste classes wholesale to make a small modification - consider whether you can inherit from them instead. 
+
 
 In this case, we wanted to update the bare CCZ4 equations for the vacuum case (with cosmological constant) to include a matter field. Many different types of matter are possible, but they result in the same update to the gravity field variables given the relevant Energy-Momentum (EM) tensor. In order to make the code reusable it was therefore sensible to split the update into two levels:
 
@@ -51,20 +54,6 @@ This class inherits from the CCZ4 constraints file, and simply adds in the contr
 It is thus also templated over a matter type matter_t, which in this case is ScalarField.
 
 Note that it allows the user to set the value of Newton's constant, which can be useful if one wishes to remove the backreaction of the field onto the metric, whilst still evolving the scalar field on a curved background.
-
-### ChiRelaxation
-
-This file calculates the relaxation of the conformal factor, chi, to obtain initial conditions satisfying the Hamiltonian Constraint. It assumes that all other variables are fixed and satisfy the momentum constraints independently of the value of chi.
-
-The basic idea is that we can turn the elliptic Hamiltonian constraint into an evolution equation that has the form of a diffusion equation.
-
-    dchidt = constant * Hamiltonian constraint (which contains d2chidx)
-
-Thus the time independent solution reached satisfies Ham = 0.
-
-The method is rather inefficient, and could be improved, but will eventually converge on the right solution if one exists. The constant sets the speed of the relaxation, which must be below a certain value to prevent numerical instabilities. 
-
-It is also templated over a matter_t class, as it relies of the form of the EM tensor.
 
 ### PhiAndKTaggingCriterion
 
