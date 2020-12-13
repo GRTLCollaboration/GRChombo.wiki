@@ -1,4 +1,4 @@
-This section details the examples and tools which are currently available in GRChombo.
+This section details the examples and tools which are currently available in GRChombo, and gives some introduction to adding your own code.
 
 1. A description of the existing examples
   * [[Existing examples | Existing examples]]
@@ -9,8 +9,8 @@ This section details the examples and tools which are currently available in GRC
 3. A description of the existing tools
   * [[Existing tools | Existing tools]]
 
-4. A description of how to add new components/classes
-  * [[Adding components|Adding components]]
+4. A description of how to make a new Example
+  * [[Adding an example|Adding an example]]
 
 5. A section with tips on optimising performance, in particular by achieving good load balancing
   * [[Performance optimisation | Performance optimisation]].
