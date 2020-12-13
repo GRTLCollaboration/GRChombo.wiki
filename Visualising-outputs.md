@@ -51,6 +51,10 @@ http://www.visitusers.org/index.php?title=Short_Tutorial
 
 See our tips for making good visualisations in [[Visualisation tips | Visualisation tips]]. Feel free to add to them!
 
+There are a number of example scripts for processing GRChombo files using the VisIt command line here:
+
+https://github.com/GRChombo/Postprocessing_tools/tree/master/VisitTools
+
 ## Using yt
 
 yt is an alternative python based visualisation software which is very good for processing and analysing data. Instructions on downloading and using yt can be found here:
