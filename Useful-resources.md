@@ -8,11 +8,15 @@ Several members of our collaboration completed their PhDs whilst working on GRCh
 
 The collaboration meets semi-regularly for a catch up and to plan future work. Once a year this includes a "Learn the code" day where more experienced members give training sessions on key aspects of the code. The slides for the last meeting are provided here:
 
-* ![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_Intro.pdf)
-* ![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_ParametersGuide.pdf)
-* ![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_AMR.pdf)
-* ![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_LoadBalancing.pdf)
-* ![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_Visualisation.pdf)
+![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_Intro.pdf)
+
+![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_ParametersGuide.pdf)
+ 
+![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_AMR.pdf)
+
+![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_LoadBalancing.pdf)
+
+![](https://github.com/GRChombo/GRChombo/wiki/files/GRChombo_Visualisation.pdf)
 
 ## Numerical Relativity (NR)
 
