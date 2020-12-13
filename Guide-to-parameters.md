@@ -58,7 +58,7 @@ For more information on GRChombo's implementation of the Berger-Rigoutsos AMR al
 </div>
 
 * `shift_advec_coeff` is the coefficient of advection terms in the shift condition. You'll usually want to leave this as 0.0.
-* `shift_Gamma_coeff` is the coefficient, F, on the right hand side of the first equation. The default is 0.75 which, according to Baumgarte and Shapiro, is somewhat arbitrary but leads to good numerical results.
+* `shift_Gamma_coeff` is the coefficient, F, on the right hand side of the first equation. The default is 0.75 which sets the speeds of the gauge modes to 1.0 asymptotically far away.
 * `eta` is the coefficient, eta, of the damping term in the second equation. For the hyperbolic Gamma-driver shift condition, set this to something on the order of 1/(2M) where M is the ADM mass of the spacetime.
 * `SpatialBetaDriverRadius` is deprecated and will be removed in a future update.
 
