@@ -1,7 +1,3 @@
-[[Return to Making your own example| Making your own example]]
-
-***
-
 ## New Source library classes in Matter folder
 
 If you are writing something that you are likely to reuse, it may be appropriate to write a new library file.
@@ -73,7 +69,3 @@ It is also templated over a matter_t class, as it relies of the form of the EM t
 ### PhiAndKTaggingCriterion
 
 We provide a new tagging criterion which is based on the gradients of the field phi and the trace of the extrinsic curvature K.
-
-***
-
-[[Return to Making your own example| Making your own example]]
