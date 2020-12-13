@@ -53,7 +53,7 @@ See our tips for making good visualisations in [[Visualisation tips | Visualisat
 
 There are a number of example scripts for processing GRChombo files using the VisIt command line here:
 
-https://github.com/GRChombo/Postprocessing_tools/tree/master/VisitTools
+https://github.com/GRChombo/Postprocessing_tools/tree/master/VisItTools
 
 ## Using yt
 
