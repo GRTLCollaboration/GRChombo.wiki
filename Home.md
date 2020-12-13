@@ -28,7 +28,7 @@ DISCLAIMER: Whilst we have done our best to only include things which are well t
       * [[Initial Condition Solver | Initial Condition Solver]]
       * [[Apparent horizon finder | Apparent horizon finder]]
       * [[Extraction and integration | Extraction and integration]]
-  * [[Making your own example|Making your own example]]
+  * [[Adding an example|Adding an example]]
       * [[Structure of the code (aka where is everything?) | Structure of the code (aka where is everything?)]]
       * [[A new example folder | A new example folder]]
       * [[Additions to Source code | Additions to Source code]]
