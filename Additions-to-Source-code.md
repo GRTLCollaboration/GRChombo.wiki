@@ -1,6 +1,4 @@
-## New Source files
-
-If you are writing something that you are likely to reuse, it may be appropriate to write a new library file and put it into one of the Source folders.
+**If you are writing something that you or others are likely to reuse, it may be appropriate to write a new library file and put it into one of the Source folders.**
 
 You should **never** modify existing Source files unless you have a very good reason to - they are likely to be used by other examples and you may break the code. However, you should also not just copy and paste classes wholesale to make a small modification - consider whether you can inherit from them instead. 
 
