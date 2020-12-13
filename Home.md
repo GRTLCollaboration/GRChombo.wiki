@@ -33,6 +33,7 @@ DISCLAIMER: Whilst we have done our best to only include things which are well t
       * [[Structure of the code (aka where is everything?) | Structure of the code (aka where is everything?)]]
       * [[A new example folder | A new example folder]]
       * [[Additions to Source code | Additions to Source code]]
+      * [[Using clang format | Using clang format]]
   * [[Performance optimisation | Performance optimisation]]
   * [[Convergence testing | Convergence testing]]
 
