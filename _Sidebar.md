@@ -18,6 +18,7 @@
 * [[Doing physics with GRChombo | Doing physics with GRChombo]]
   * [[Existing examples | Existing examples]]
   * [[Guide to parameters | Guide to parameters]]
+  * [[AMR and tagging | AMR and tagging]]
   * [[Existing tools | Existing tools]]
       * [[Initial Condition Solver | Initial Condition Solver]]
       * [[Apparent horizon finder | Apparent horizon finder]]
