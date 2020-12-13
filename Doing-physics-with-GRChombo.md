@@ -14,3 +14,6 @@ This section details the examples and tools which are currently available in GRC
 
 5. A section with tips on optimising performance, in particular by achieving good load balancing
   * [[Performance optimisation | Performance optimisation]].
+
+6. A section with tips on convergence testing with AMR
+  * [[Convergence testing | Convergence testing]].
