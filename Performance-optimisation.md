@@ -24,4 +24,4 @@ There is also a minimum box size (block_factor), which we usually set to be equa
 - Get advice from your cluster administrator on compile flags for this type of program
 - There is a basic timing function in Chombo which can be turned on by adding:
 `CH_TIMER_REPORT();` after `gr_amr.conclude();` (found in the `Main_XXX.cpp` file). Then before you run, you should set `export CH_TIMER=TRUE` (you may need to do this in the jobscript in order to pass the environmental variable to all processes). Then wherever the `pout.*` files are there should also be files called `time.table.*` which give details of time spent in different functions. Note that this will only output if the simulation ends - so you may need to reduce the number of timesteps to see the output.
-- A useful pdf guide from the last GRChombo training day can be found in [[Useful Resources | Useful Resources]]
+- A useful pdf guide from the last GRChombo training day can be found in [[Useful resources | Useful resources]]
