@@ -11,7 +11,7 @@ We would suggest that all your new files and tools should be created in this new
 
 ## Step 1: Minor updates for naming of files, classes and linking
 
-A new executable was created by changing references to “BinaryBH” to “ScalarField” in the example files. If you use vim as your editor (as God intended), the command to find and replace with a check and confirmation for each replacement is:
+A new executable is created by changing references to “BinaryBH” to “ScalarField” in all the example files. If you use vim as your editor (as God intended), the command to find and replace with a check and confirmation for each replacement is:
 
     :%s/OldWord/NewWord/gc
 
@@ -19,13 +19,14 @@ The updates below should result in an identical executable, but simply one with 
 
 ### GNUmakefile
 
-This tells the compiler where to find the included files and what the name of the executable will start with when the “make all” command is executed. Thus “ebase" was changed and “src_dirs" was updated to include the new libraries that would be needed for the problem (in this case the folder Matter and the location of the initial conditions for the scalar field were added)
+This tells the compiler where to find the included files and what the name of the executable will start with when the “make all” command is executed. Thus “ebase" was changed and “src_dirs" was updated to include the new libraries that would be needed for the problem (in this case the folder Matter.)
 
+`
     ebase := Main_ScalarField
 
-    src_dirs := $(GRCHOMBO_SOURCE)/Matter $(GRCHOMBO_SOURCE)/InitialConditions/ScalarField etc
-
-Note that one should have already set the location of $GRCHOMBO_SOURCE in the local .bash_rc or .profile file. 
+    src_dirs := $(GRCHOMBO_SOURCE)/Matter   \
+                etc
+`
 
 ### Main_ScalarField.cpp
 
