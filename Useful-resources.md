@@ -56,6 +56,10 @@ A comprehensive guide to git:
 
 https://www.tutorialspoint.com/git/git_quick_guide.htm
 
+in particular, a useful guide to "rebase a branch to master" is
+
+https://www.theserverside.com/blog/Coffee-Talk-Java-News-Stories-and-Opinions/How-to-Git-rebase-a-branch-to-master-example
+
 ## VisIt
 
 The VisIt wiki is here:
