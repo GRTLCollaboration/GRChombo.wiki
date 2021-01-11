@@ -2,6 +2,12 @@ Although many of the parameters in the `params.txt` file are self explanatory an
 
 Additionally, a useful pdf guide on this topic from the latest GRChombo training day can be found in [[Useful resources | Useful resources]].
 
+A useful feature which has just been added is the ability to run a quick check on the validity of the parameters before a job is submitted to the batch system. Such a check is small enough to run on the login nodes of most systems without creating too much of a load. 
+
+This is done by passing the -check_params flag e.g.
+
+`mpiexec /path/to/exec.ex /path/to/params.txt -check_params`
+
 For the purposes of this page, we will refer to the [params.txt](https://github.com/GRChombo/GRChombo/blob/master/Examples/ScalarField/params.txt) file from the `ScalarField` example at commit [8e59d2c](https://github.com/GRChombo/GRChombo/commit/8e59d2c68d73b1ce630ac7018a8a48fdfa409f65).
 
 ### Output
