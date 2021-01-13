@@ -83,4 +83,4 @@ to reflect the new potential mexican hat potential to :
 
       mpirun -n <NUMBER OF MPI-TASKS> ./*.ex params.txt
 
-* We recommend to check out the outputs
+* We recommend to check out the outputs and compare with https://youtu.be/Uf4gyWxhzlU
