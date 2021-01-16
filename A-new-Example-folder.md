@@ -71,7 +71,7 @@ To put these new routines together, one must update the ScalarFieldLevel.impl.hp
 
 We also need to update the parameters and evolution variables, and add some auxiliary functions, including initial conditions.
 
-### ScalarFieldLevel.impl.hpp
+### ScalarFieldLevel.cpp
 
 This file tells Chombo which problem specific routines to run at each stage in the evolution. 
 
