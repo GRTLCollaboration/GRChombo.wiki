@@ -1,5 +1,5 @@
 This is a small tutorial to show how to change an already existing example. The
-perquisites for this are
+prequisites for this are
 * You already compiled Chombo
 * Able to run and submit code on your computer/cluster
 * Know how to visualize data using visIT or other applications
@@ -38,15 +38,15 @@ date. However, newer version of the code should not change fundamentally.
   NOTE: We write data_t instead of double since that allows us to speed our code up using vector registers.
 
 * For domain walls, we do also have to change the potential of the scalar field, which can be found in the file Potential.hpp.
-Here we do have to change line 33
+  Here we do have to change line 33
 
       V_of_phi = 0.5 * pow(m_params.scalar_mass * vars.phi, 2.0);
 
-and line 37
+  and line 37
 
       dVdphi = pow(m_params.scalar_mass, 2.0) * vars.phi;
 
-to reflect the new potential mexican hat potential to :
+  to reflect the new potential mexican hat potential to :
 
       V_of_phi = lambda / 4.0 * pow((vars.phi * vars.phi - eta*eta) , 2 );
       dVdphi = lambda * vars.phi * (vars.phi * vars.phi - eta*eta);
