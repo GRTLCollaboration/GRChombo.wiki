@@ -1,0 +1,31 @@
+We make regular updates to the code that add new features/enhancements or fix bugs. It is good practice to keep your fork of this repository up to date in order to take advantage of these new features/enhancements and bugfixes. We recommend updating your code at the start of new research projects unless you are sure of what you are doing. 
+
+Most of the changes we make are backwards compatible meaning that if you merge the master branch of this repository into the branches of your fork, there shouldn't be a need to fix merge conflicts so long as you haven't modified any files in the [Source](https://github.com/GRChombo/GRChombo/tree/master/Source) subdirectory and there shouldn't be any significant changes to function prototypes that break compilation of your own examples. 
+
+Below we will try to list new features/enhancements and bugfixes, how to use them/take advantage of them and link to the relevant pull requests which will have more information in order from newest to oldest. We will also try to describe any more significant changes that require modifying existing examples in order to work.
+
+### Allow building GRChombo with `NAMESPACE=TRUE` [#151](https://github.com/GRChombo/GRChombo/pull/151)
+* This adds `#include "UsingNamespace.H"` to source files that directly include Chombo header files (after all other header files).
+* There should be no need to modify existing example code.
+* Any PRs with new source files to this repository should include `UsingNamespace.H` if other Chombo header files are directly included.
+* Building Chombo and GRChombo with `NAMESPACE=TRUE` places most Chombo functions/classes in the `Chombo` namespace and the file `UsingNamespace.H` adds the line
+  ```cpp
+  using namespace Chombo;
+  ``` 
+  in this case. This is currently unnecessary but may be used in future to link with libraries that have definitions of functions/classes that conflict with the Chombo ones (e.g. In [#91](https://github.com/GRChombo/GRChombo/issues/91) as both the SLURM (a commonly used job scheduler) library and Chombo have structs/classes called `List`)
+
+### Parameter Checking [#149](https://github.com/GRChombo/GRChombo/pull/149)
+* This adds the checking of parameters after they are loaded at the start of simulations in order to prevent a crash later on due to invalid parameters. It also provides a readable message that can make it easier to figure out which parameter is invalid and why.
+* Additionally, the provided examples can now be run to just check parameters without starting the whole simulation (e.g. on the login nodes of a cluster before job submission) by passing the `-check_params` flag on the command line. e.g.
+  ```
+  mpiexec /path/to/exec.ex /path/to/params.txt -check_params
+  ```
+  To add this feature to your own examples, simply add the following two lines after the line `SimulationParameters sim_params(pp);` in `Main_example.cpp:runGRChombo(int argc, char *argv[])`:
+  ```cpp
+      if (sim_params.just_check_params)
+        return 0;
+  ```
+  e.g. in the BinaryBH example: [`Main_BinaryBH.cpp`](https://github.com/GRChombo/GRChombo/blob/cdadcd62864baf6b259cbcf9eb454409eef7d5d0/Examples/BinaryBH/Main_BinaryBH.cpp#L28-L29).
+* You can also add the checking of your own examples' parameters. See the [`BinaryBH/SimulationParameters.hpp`](https://github.com/GRChombo/GRChombo/blob/cdadcd62864baf6b259cbcf9eb454409eef7d5d0/Examples/BinaryBH/SimulationParameters.hpp#L59-L94) file for examples. The [`check_parameter()`](https://github.com/GRChombo/GRChombo/blob/cdadcd62864baf6b259cbcf9eb454409eef7d5d0/Source/GRChomboCore/ChomboParameters.hpp#L393-L407) and [`warn_parameter()`](https://github.com/GRChombo/GRChombo/blob/cdadcd62864baf6b259cbcf9eb454409eef7d5d0/Source/GRChomboCore/ChomboParameters.hpp#L410-L428) functions are defined in [`ChomboParameters.hpp`](https://github.com/GRChombo/GRChombo/blob/cdadcd62864baf6b259cbcf9eb454409eef7d5d0/Source/GRChomboCore/ChomboParameters.hpp).
+
+
