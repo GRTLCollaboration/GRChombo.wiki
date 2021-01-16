@@ -29,6 +29,7 @@
       * [[A new Example folder | A new Example folder]]
       * [[Additions to Source code | Additions to Source code]]
       * [[Using clang format | Using clang format]]
+  * [[Updating your branches | Updating your branches]]
   * [[Performance optimisation | Performance optimisation]]
   * [[Convergence testing | Convergence testing]]
 
