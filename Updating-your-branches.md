@@ -28,4 +28,15 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
   e.g. in the BinaryBH example: [`Main_BinaryBH.cpp`](https://github.com/GRChombo/GRChombo/blob/cdadcd62864baf6b259cbcf9eb454409eef7d5d0/Examples/BinaryBH/Main_BinaryBH.cpp#L28-L29).
 * You can also add the checking of your own examples' parameters. See the [`BinaryBH/SimulationParameters.hpp`](https://github.com/GRChombo/GRChombo/blob/cdadcd62864baf6b259cbcf9eb454409eef7d5d0/Examples/BinaryBH/SimulationParameters.hpp#L59-L94) file for examples. The [`check_parameter()`](https://github.com/GRChombo/GRChombo/blob/cdadcd62864baf6b259cbcf9eb454409eef7d5d0/Source/GRChomboCore/ChomboParameters.hpp#L393-L407) and [`warn_parameter()`](https://github.com/GRChombo/GRChombo/blob/cdadcd62864baf6b259cbcf9eb454409eef7d5d0/Source/GRChomboCore/ChomboParameters.hpp#L410-L428) functions are defined in [`ChomboParameters.hpp`](https://github.com/GRChombo/GRChombo/blob/cdadcd62864baf6b259cbcf9eb454409eef7d5d0/Source/GRChomboCore/ChomboParameters.hpp).
 
-
+### Speed up `SurfaceExtraction` [#147](https://github.com/GRChombo/GRChombo/pull/147)
+* This speeds up the `SurfaceExtraction` class (and derived classes such as `SphericalExtraction` and `WeylExtraction`) by making only rank 0 request points for interpolation. This should be particularly helpful in the case of a large number of MPI ranks/processes.
+* In most cases there should be no need to modify existing example code. However in the unlikely circumstance you used the values of calculated surface integrals other than writing them to a file e.g. by doing something like
+  ```cpp
+  SphericalExtraction spherical_extraction(...);
+  spherical_extraction.extract(m_gr_amr.interpolator);
+  std::vector<double> integral;
+  spherical_extraction.add_integrand(integrand, integral);
+  spherical_extraction.integrate();
+  <code that uses the value of integral>
+  ```
+  they will no longer be calculated on ranks > 0 by default. However, the previous behaviour can be implemented by passing `a_broadcast_integral = true` to the very final argument of `add_integrand` (and similarly to `add_var_integrand`, etc.). See [`SphericalExtractionTest.cpp`](https://github.com/GRChombo/GRChombo/blob/6bd7e0bfe3ba81c34d96f1893977fce04ab79c16/Tests/SphericalExtractionTest/SphericalExtractionTest.cpp) for an example.
