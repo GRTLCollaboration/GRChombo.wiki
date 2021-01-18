@@ -4,7 +4,7 @@ Most of the changes we make are backwards compatible meaning that if you merge t
 
 Below we will try to list new features/enhancements and bugfixes, how to use them/take advantage of them and link to the relevant pull requests which will have more information in order from newest to oldest. We will also try to describe any more significant changes that require modifying existing examples in order to work.
 
-### Add `grid_buffer_size` parameter [#152](https://github.com/GRChombo/GRChombo/pull/153)
+### Add `grid_buffer_size` parameter [#153](https://github.com/GRChombo/GRChombo/pull/153)
 * This adds a new `grid_buffer_size` parameter which specifies the number of cells on level l between the boundary of level l+1 and the boundary of level l. Before, this was hardcoded to `ceil(num_ghosts/ref_ratio)` + 3 = 2 + 3 = 5. Now, the default values is 8.
 * Increasing this parameter will help keep refinement boundaries further apart which will reduce reflections of noise.
 * There should be no need to modify existing example code.
