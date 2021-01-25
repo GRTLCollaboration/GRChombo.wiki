@@ -43,11 +43,11 @@ One should review in particular the sections on classes and templating, which ar
 
 All these places offer courses relevant for scientific programming, best check them regularly 
 
-*https://www.archer.ac.uk/training/ 
-*https://training.prace-ri.eu/
-*https://extremecomputingtraining.anl.gov/ ( ATPESC - yearly course, typically around a week. Recommended for more advanced students)
-*https://learn.tacc.utexas.edu/ 
-*https://portal.xsede.org/training/overview 
+* https://www.archer.ac.uk/training/ 
+* https://training.prace-ri.eu/
+* https://extremecomputingtraining.anl.gov/ ( ATPESC - yearly course, typically around a week. Recommended for more advanced students)
+* https://learn.tacc.utexas.edu/ 
+* https://portal.xsede.org/training/overview 
 
 ## HPC cluster usage
 
