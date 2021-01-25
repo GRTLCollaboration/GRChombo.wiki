@@ -39,6 +39,16 @@ https://www.tutorialspoint.com/cplusplus/index.htm
 
 One should review in particular the sections on classes and templating, which are both used extensively in the code.
 
+## Courses about C++/ cluster usage 
+
+All these places offer courses relevant for scientific programming, best check them regularly 
+
+*https://www.archer.ac.uk/training/ 
+*https://training.prace-ri.eu/
+*https://extremecomputingtraining.anl.gov/ ( ATPESC - yearly course, typically around a week. Recommended for more advanced students)
+*https://learn.tacc.utexas.edu/ 
+*https://portal.xsede.org/training/overview 
+
 ## HPC cluster usage
 
 Most machines have their own webpages which give a guide to usage, and tell you things particular to each machine, like compilers available, the job submission system, where to store your data etc.
