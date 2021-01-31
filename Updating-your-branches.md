@@ -7,7 +7,28 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
 ### Add `grid_buffer_size` parameter [#153](https://github.com/GRChombo/GRChombo/pull/153)
 * This adds a new `grid_buffer_size` parameter which specifies the number of cells on level l between the boundary of level l+1 and the boundary of level l. Before, this was hardcoded to `ceil(num_ghosts/ref_ratio)` + 3 = 2 + 3 = 5. Now, the default values is 8.
 * Increasing this parameter will help keep refinement boundaries further apart which will reduce reflections of noise.
-* There should be no need to modify existing example code.
+* There should be no need to modify existing example code. 
+
+### Add more flexibility when filling ghosts [#152](https://github.com/GRChombo/GRChombo/pull/152)
+* This allows the user to be more specific when filling/exchanging ghosts by choosing which variables to apply it to.
+* The reason why you might want to do this is because filling ghosts is necessary but expensive so it should be minimised.
+* There should be no need to modify existing example code. 
+* If you wish to take advantage of the speedup, you can now choose to 
+  manually fill ghosts rather than it being done automatically in `AMRInterpolator::refresh()`. For example, previously in 
+  `BinaryBHLevel::specifiPostTimeStep`, we called
+  ```cpp
+  m_gr_amr.m_interpolator->refresh();
+  ```
+  before doing `WeylExtraction`. This exchanges all ghosts for all variables (both evolution and diagnostic) on all levels. This was changed to
+  ```cpp
+  bool fill_ghosts = false;
+  m_gr_amr.m_interpolator->refresh(fill_ghosts);
+  m_gr_amr.fill_multilevel_ghosts(
+      VariableType::diagnostic, Interval(c_Weyl4_Re, c_Weyl4_Im),
+      min_level);
+  ```
+  Now, the ghosts are only exchanged for Weyl4_Re and Weyl4_Im, from the minimun extraction level to `max_level`, since this is all that is necessary for `WeylExtraction`
+* Similarly, you can manually fill ghosts before tagging cells by overriding the `GRAMRLevel::preTagCells` function (see any of the provided examples e.g. [BinaryBHLevel.cpp](https://github.com/GRChombo/GRChombo/blob/70929fbf96a308a008f6c967aaa5dec32d2b38df/Examples/BinaryBH/BinaryBHLevel.cpp#L75-L79). By default, this function will fill all evolution variable ghosts.
 
 ### Allow building GRChombo with `NAMESPACE=TRUE` [#151](https://github.com/GRChombo/GRChombo/pull/151)
 * This adds `#include "UsingNamespace.H"` to source files that directly include Chombo header files (after all other header files).
