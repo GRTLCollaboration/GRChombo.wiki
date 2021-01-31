@@ -1,14 +1,12 @@
+This is a small tutorial to show how to change an already existing example. The
+prequisites for this are
+* You already compiled Chombo
+* Able to run and submit code on your computer/cluster
+* Know how to visualize data using visIT or other applications
 
+# Brill waves 
 
-## Solving for initial condition
-
-
-One equation we have to solve is the following
-
-$D^2_{\rm flat}\Psi+\frac{1}{4}(\partial_\rho^2q+\partial_z^2q)\Psi=0$
-
-We will use this internally using relaxation. 
-
+Some more background information for Brill waves can be found in Miguel Alcubierre's book "Introduction to 3+1 Numerical Relativity" on page 395 in section 10.4.2. We will mostly follow their guidance, though for simplicity we instead solving for Psi we solve for chi. The result are not exactly the Brill waves as describe in the book, though that is not the aim of this exercise. 
 
 ## Coding 
 
