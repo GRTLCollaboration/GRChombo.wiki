@@ -21,6 +21,7 @@ DISCLAIMER: Whilst we have done our best to only include things which are well t
   * [[Running the BinaryBH example | Running the BinaryBH example]]
   * [[Visualising outputs|Visualising outputs]]
   * [[Hands on example|Hands on example]]
+  * [[Hands on example with Brill waves|Hands on example with Brill waves]]
 
 * [[Doing physics with GRChombo | Doing physics with GRChombo]]
   * [[Existing examples | Existing examples]]
