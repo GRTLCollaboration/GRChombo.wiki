@@ -66,3 +66,11 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
   <code that uses the value of integral>
   ```
   they will no longer be calculated on ranks > 0 by default. However, the previous behaviour can be implemented by passing `a_broadcast_integral = true` to the very final argument of `add_integrand` (and similarly to `add_var_integrand`, etc.). See [`SphericalExtractionTest.cpp`](https://github.com/GRChombo/GRChombo/blob/6bd7e0bfe3ba81c34d96f1893977fce04ab79c16/Tests/SphericalExtractionTest/SphericalExtractionTest.cpp) for an example.
+
+###  Update for extrapolating BC and update SF example to use them [#140](https://github.com/GRChombo/GRChombo/pull/140)
+
+* This added a new class of boundary condition that extrapolated the values of variables radially from within the grid to the outer ghost cells. This is particularly useful where one wants a "floating" boundary condition, e.g. in the case where there is an oscillating (in time, but spatially homogeneous) field. 
+
+* one can activate it simply by choosing option 3 in the params.txt file for the boundary in each direction, and specifying the extrapolation order. So far only order 0 or 1 extrapolation is supported.
+
+* there is also the option to use extrapolating boundaries for a subset of vars and Sommerfeld for the rest. See the ScalarField Example params.txt file for a model of this.
