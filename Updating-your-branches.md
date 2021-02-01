@@ -69,17 +69,27 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
 
 ###  Update for extrapolating BC and update SF example to use them [#140](https://github.com/GRChombo/GRChombo/pull/140)
 
-* This added a new class of boundary condition that extrapolated the values of variables radially from within the grid to the outer ghost cells. This is particularly useful where one wants a "floating" boundary condition, e.g. in the case where there is an oscillating (in time, but spatially homogeneous) field. 
+* This updated added a new class of boundary condition that extrapolated the values of variables radially from within the grid to the outer ghost cells. This is particularly useful where one wants a "floating" boundary condition, e.g. in the case where there is an oscillating (in time, but spatially homogeneous) field. 
 
-* one can activate it simply by choosing option 3 in the params.txt file for the boundary in each direction, and specifying the extrapolation order. So far only order 0 or 1 extrapolation is supported.
+* No updates to code should be required if one does not want to use these updates.
 
-* there is also the option to use extrapolating boundaries for a subset of vars and Sommerfeld for the rest. See the ScalarField Example [`params.txt`](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/params.txt) file for a model of this.
-
-* The way in which Sommerfeld boundary params was streamlined so one can only input non zero values, e.g.
+* One can activate the condition by choosing option 3 in the params.txt file for the boundary in each direction, and specifying the extrapolation order. So far only order 0 or 1 extrapolation is supported. e.g.
      ```   
-     # if sommerfeld boundaries selected, must select
-     # non zero asymptotic values
+    # if not periodic, then specify the boundary type
+    # 0 = static, 1 = sommerfeld, 2 = reflective
+    # 3 = extrapolating, 4 = mixed
+    # (see BoundaryConditions.hpp for details)
+    hi_boundary = 3 3 3
+    lo_boundary = 2 2 2
+    extrapolation_order = 1
+     ```
+
+* there is also the option to use extrapolating boundaries for a subset of vars and Sommerfeld for the rest using option 4. See the ScalarField Example [`params.txt`](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/params.txt) file for a model of this.
+
+* The way in which Sommerfeld boundary params is read in was streamlined so one can input only non zero values, e.g.
+     ```   
      num_nonzero_asymptotic_vars = 5
      nonzero_asymptotic_vars = chi h11 h22 h33 lapse
      nonzero_asymptotic_values = 1.0 1.0 1.0 1.0 1.0
      ```
+This should be preferred over the previous method of inputting the full UserVariables vector, although that remains supported for now.
