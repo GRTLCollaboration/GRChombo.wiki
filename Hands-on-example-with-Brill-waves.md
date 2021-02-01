@@ -144,7 +144,7 @@ Now we can get started setting up the exact shape of the initial data we plan to
 
         gamma[0][0] = ( exp(2.*q)*x*x + y*y )*Psi4/(x*x+y*y);
         gamma[1][1] = ( x*x + exp(2.*q)*y*y )*Psi4/(x*x+y*y);
-        gamma[0][1] = ( exp(2.*q) - 1. )*Psi4/(x*x+y*y);
+        gamma[0][1] = ( exp(2.*q) - 1. )*x*y*Psi4/(x*x+y*y);
         gamma[1][0] = gamma[0][1];
         gamma[2][2] = exp(2.*q) * Psi4;
         
@@ -158,3 +158,84 @@ Now we can get started setting up the exact shape of the initial data we plan to
         FOR2(i,j){
             vars.h[i][j] = pow(vars.chi,3)*gamma[i][j];
         }
+
+* Set the gauge variables
+
+        vars.lapse = 1.0; 
+
+## Fix tagging criterion
+
+* For this we manipulate the tagging function in KerrBHLevel.cpp 
+
+        void KerrBHLevel::computeTaggingCriterion(FArrayBox &tagging_criterion,
+                                          const FArrayBox &current_state)
+        {
+        ...
+        }
+    
+* We change the 
+
+            BoxLoops::loop(ChiTaggingCriterion(m_dx), current_state, tagging_criterion);
+            
+    to new fixed taggingcriterion 
+
+            const double L = 2.5;
+            const std::array<double, CH_SPACEDIM> center = {0,0,0};
+            BoxLoops::loop(FixedGridsTaggingCriterion(m_dx,m_level,L,center), current_state, tagging_criterion);
+    
+* On top of the file include 
+
+        #include "FixedGridsTaggingCriterion.hpp"       
+
+## Fix the params file 
+
+* Open params.txt and change the following parameters. The box is a bit too large initially, we want to change the physical size 
+    
+        L_full = 12
+    
+* Change the boundaries to be reflective, to use the symmetry of the problem 
+    
+        lo_boundary = 2 2 2 
+    
+* There is also the need to set 
+
+        extraction_radii = 0.1 0.1 0.1
+
+Note: This is due to issue that might be fixed at a later date
+
+* Where we set to restrict the maximum refinement level to one 
+
+        max_level = 1
+
+## Set up relaxation routine 
+
+We want to modify the underlying equations of motion in KerrBHLevel.cpp. There we want to change the function 
+
+        void KerrBHLevel::specificEvalRHS(GRLevelData &a_soln, GRLevelData &a_rhs,
+                                  const double a_time)
+        {
+        ...
+        }
+
+where we change the evolution equations for CCZ4 
+
+        // Enforce the trace free A_ij condition and positive chi and alpha
+        BoxLoops::loop(make_compute_pack(TraceARemoval(), PositiveChiAndAlpha()),
+                   a_soln, a_soln, INCLUDE_GHOST_CELLS);
+
+        // Calculate CCZ4 right hand side
+        BoxLoops::loop(CCZ4(m_p.ccz4_params, m_dx, m_p.sigma, m_p.formulation),
+                   a_soln, a_rhs, EXCLUDE_GHOST_CELLS);
+
+we add the if statement 
+
+        if(a_time > 2.50 ) {
+               <CCZ4 EVOLUTION>
+        }else {
+        double relaxation_speed = 0.01;
+        BoxLoops::loop(ChiRelaxation( m_dx, relaxation_speed ),
+                   a_soln, a_rhs, EXCLUDE_GHOST_CELLS);
+
+        }
+
+that will use the ChiRelaxation until time 2.5 with relaxation_speed of 0.01 
