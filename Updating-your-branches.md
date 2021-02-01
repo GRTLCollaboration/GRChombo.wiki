@@ -92,4 +92,5 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
      nonzero_asymptotic_vars = chi h11 h22 h33 lapse
      nonzero_asymptotic_values = 1.0 1.0 1.0 1.0 1.0
      ```
-This should be preferred over the previous method of inputting the full UserVariables vector, although that remains supported for now.
+  This should be preferred over the previous method of inputting the full UserVariables vector, although that remains supported for 
+  now.
