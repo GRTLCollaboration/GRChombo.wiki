@@ -73,4 +73,4 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
 
 * one can activate it simply by choosing option 3 in the params.txt file for the boundary in each direction, and specifying the extrapolation order. So far only order 0 or 1 extrapolation is supported.
 
-* there is also the option to use extrapolating boundaries for a subset of vars and Sommerfeld for the rest. See the ScalarField Example params.txt file for a model of this.
+* there is also the option to use extrapolating boundaries for a subset of vars and Sommerfeld for the rest. See the ScalarField Example [`params.txt`](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/params.txt) file for a model of this.
