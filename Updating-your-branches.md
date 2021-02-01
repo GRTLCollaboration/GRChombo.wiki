@@ -76,9 +76,10 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
 * there is also the option to use extrapolating boundaries for a subset of vars and Sommerfeld for the rest. See the ScalarField Example [`params.txt`](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/params.txt) file for a model of this.
 
 * The way in which Sommerfeld boundary params was streamlined so one can only input non zero values, e.g.
-`    # if sommerfeld boundaries selected, must select
+     ```   
+     # if sommerfeld boundaries selected, must select
      # non zero asymptotic values
      num_nonzero_asymptotic_vars = 5
      nonzero_asymptotic_vars = chi h11 h22 h33 lapse
      nonzero_asymptotic_values = 1.0 1.0 1.0 1.0 1.0
-`
+     ```
