@@ -33,6 +33,7 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
     MultiLevelTaskPtr<> call_task(task);
     call_task.execute(bh_amr);
   ```
+  Note this will also be called at restarts, so the `if (level->time() == 0.)` is important.
 * If this is done, inside `specificPostTimeStep`, recall to set the argument `bool first_step = (m_time == 0.);` that is typically passed to Extraction classes or the SmallDataIO class (opposed to the usual `bool first_step = (m_time == m_dt);`).
 * Alternatively, to call a personalised function `GRAMRLevel::my_function` every 2 timesteps:
   ```cpp
