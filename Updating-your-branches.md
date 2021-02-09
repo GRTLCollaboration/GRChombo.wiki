@@ -4,11 +4,6 @@ Most of the changes we make are backwards compatible meaning that if you merge t
 
 Below we will try to list new features/enhancements and bugfixes, how to use them/take advantage of them and link to the relevant pull requests which will have more information in order from newest to oldest. We will also try to describe any more significant changes that require modifying existing examples in order to work.
 
-### Add `grid_buffer_size` parameter [#153](https://github.com/GRChombo/GRChombo/pull/153)
-* This adds a new `grid_buffer_size` parameter which specifies the number of cells on level l between the boundary of level l+1 and the boundary of level l. Before, this was hardcoded to `ceil(num_ghosts/ref_ratio)` + 3 = 2 + 3 = 5. Now, the default values is 8.
-* Increasing this parameter will help keep refinement boundaries further apart which will reduce reflections of noise.
-* There should be no need to modify existing example code. 
-
 ### Add more flexibility when filling ghosts [#152](https://github.com/GRChombo/GRChombo/pull/152)
 * This allows the user to be more specific when filling/exchanging ghosts by choosing which variables to apply it to.
 * The reason why you might want to do this is because filling ghosts is necessary but expensive so it should be minimised.
@@ -29,6 +24,44 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
   ```
   Now, the ghosts are only exchanged for Weyl4_Re and Weyl4_Im, from the minimun extraction level to `max_level`, since this is all that is necessary for `WeylExtraction`
 * Similarly, you can manually fill ghosts before tagging cells by overriding the `GRAMRLevel::preTagCells` function (see any of the provided examples e.g. [BinaryBHLevel.cpp](https://github.com/GRChombo/GRChombo/blob/70929fbf96a308a008f6c967aaa5dec32d2b38df/Examples/BinaryBH/BinaryBHLevel.cpp#L75-L79). By default, this function will fill all evolution variable ghosts.
+
+### Add class to call `specificPostTimeStep` at t=0 [#142](https://github.com/GRChombo/GRChombo/pull/142)
+* This allows the user to call `specificPostTimeStep` at t=0. In general, it allows the user to call any `GRAMRLevel` function at the desired levels and at regular intervals.
+* To call `specificPostTimeStep` at t=0, you should add to your `Main[Example].cpp`:
+  ```cpp
+    auto task = [](GRAMRLevel *level) { if (level->time() == 0.) level->specificPostTimeStep(); };
+    MultiLevelTaskPtr<> call_task(task);
+    call_task.execute(bh_amr);
+  ```
+* If this is done, inside `specificPostTimeStep`, recall to set the argument `bool first_step = (m_time == 0.);` that is typically passed to Extraction classes or the SmallDataIO class (opposed to the usual `bool first_step = (m_time == m_dt);`).
+* Alternatively, to call a personalised function `GRAMRLevel::my_function` every 2 timesteps:
+  ```cpp
+    auto task = [](GRAMRLevel *level) { if (level->time() == 0.) level->specificPostTimeStep(); };
+    int some_interval = 2;
+    bool reverse_levels = true;
+    MultiLevelTaskPtr<> call_task(task, reverse_levels, some_interval);
+    bh_amr.schedule(call_task);
+  ```
+  Note that this function is called post-PlotLevel.
+* The default behaviour is the use of `reverse_levels = true`, as `specificPostTimeStep` is called after each level concludes its timestep in reverse order (e.g. for GW extraction, the `Weyl4` scalar is filled starting from `max_level` and extraction is performed when `min_extraction_level` is reached).
+
+### Add `grid_buffer_size` parameter [#153](https://github.com/GRChombo/GRChombo/pull/153)
+* This adds a new `grid_buffer_size` parameter which specifies the number of cells on level l between the boundary of level l+1 and the boundary of level l. Before, this was hardcoded to `ceil(num_ghosts/ref_ratio)` + 3 = 2 + 3 = 5. Now, the default values is 8.
+* Increasing this parameter will help keep refinement boundaries further apart which will reduce reflections of noise.
+* There should be no need to modify existing example code.
+
+### Speed up `SurfaceExtraction` [#147](https://github.com/GRChombo/GRChombo/pull/147)
+* This speeds up the `SurfaceExtraction` class (and derived classes such as `SphericalExtraction` and `WeylExtraction`) by making only rank 0 request points for interpolation. This should be particularly helpful in the case of a large number of MPI ranks/processes.
+* In most cases there should be no need to modify existing example code. However in the unlikely circumstance you used the values of calculated surface integrals other than writing them to a file e.g. by doing something like
+  ```cpp
+  SphericalExtraction spherical_extraction(...);
+  spherical_extraction.extract(m_gr_amr.interpolator);
+  std::vector<double> integral;
+  spherical_extraction.add_integrand(integrand, integral);
+  spherical_extraction.integrate();
+  <code that uses the value of integral>
+  ```
+  they will no longer be calculated on ranks > 0 by default. However, the previous behaviour can be implemented by passing `a_broadcast_integral = true` to the very final argument of `add_integrand` (and similarly to `add_var_integrand`, etc.). See [`SphericalExtractionTest.cpp`](https://github.com/GRChombo/GRChombo/blob/6bd7e0bfe3ba81c34d96f1893977fce04ab79c16/Tests/SphericalExtractionTest/SphericalExtractionTest.cpp) for an example.
 
 ### Allow building GRChombo with `NAMESPACE=TRUE` [#151](https://github.com/GRChombo/GRChombo/pull/151)
 * This adds `#include "UsingNamespace.H"` to source files that directly include Chombo header files (after all other header files).
@@ -53,19 +86,6 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
   ```
   e.g. in the BinaryBH example: [`Main_BinaryBH.cpp`](https://github.com/GRChombo/GRChombo/blob/cdadcd62864baf6b259cbcf9eb454409eef7d5d0/Examples/BinaryBH/Main_BinaryBH.cpp#L28-L29).
 * You can also add the checking of your own examples' parameters. See the [`BinaryBH/SimulationParameters.hpp`](https://github.com/GRChombo/GRChombo/blob/cdadcd62864baf6b259cbcf9eb454409eef7d5d0/Examples/BinaryBH/SimulationParameters.hpp#L59-L94) file for examples. The [`check_parameter()`](https://github.com/GRChombo/GRChombo/blob/cdadcd62864baf6b259cbcf9eb454409eef7d5d0/Source/GRChomboCore/ChomboParameters.hpp#L393-L407) and [`warn_parameter()`](https://github.com/GRChombo/GRChombo/blob/cdadcd62864baf6b259cbcf9eb454409eef7d5d0/Source/GRChomboCore/ChomboParameters.hpp#L410-L428) functions are defined in [`ChomboParameters.hpp`](https://github.com/GRChombo/GRChombo/blob/cdadcd62864baf6b259cbcf9eb454409eef7d5d0/Source/GRChomboCore/ChomboParameters.hpp).
-
-### Speed up `SurfaceExtraction` [#147](https://github.com/GRChombo/GRChombo/pull/147)
-* This speeds up the `SurfaceExtraction` class (and derived classes such as `SphericalExtraction` and `WeylExtraction`) by making only rank 0 request points for interpolation. This should be particularly helpful in the case of a large number of MPI ranks/processes.
-* In most cases there should be no need to modify existing example code. However in the unlikely circumstance you used the values of calculated surface integrals other than writing them to a file e.g. by doing something like
-  ```cpp
-  SphericalExtraction spherical_extraction(...);
-  spherical_extraction.extract(m_gr_amr.interpolator);
-  std::vector<double> integral;
-  spherical_extraction.add_integrand(integrand, integral);
-  spherical_extraction.integrate();
-  <code that uses the value of integral>
-  ```
-  they will no longer be calculated on ranks > 0 by default. However, the previous behaviour can be implemented by passing `a_broadcast_integral = true` to the very final argument of `add_integrand` (and similarly to `add_var_integrand`, etc.). See [`SphericalExtractionTest.cpp`](https://github.com/GRChombo/GRChombo/blob/6bd7e0bfe3ba81c34d96f1893977fce04ab79c16/Tests/SphericalExtractionTest/SphericalExtractionTest.cpp) for an example.
 
 ###  Update for extrapolating BC and update SF example to use them [#140](https://github.com/GRChombo/GRChombo/pull/140)
 
