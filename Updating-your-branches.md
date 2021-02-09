@@ -26,7 +26,7 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
 * Similarly, you can manually fill ghosts before tagging cells by overriding the `GRAMRLevel::preTagCells` function (see any of the provided examples e.g. [BinaryBHLevel.cpp](https://github.com/GRChombo/GRChombo/blob/70929fbf96a308a008f6c967aaa5dec32d2b38df/Examples/BinaryBH/BinaryBHLevel.cpp#L75-L79). By default, this function will fill all evolution variable ghosts.
 
 ### Add class to call `specificPostTimeStep` at t=0 [#142](https://github.com/GRChombo/GRChombo/pull/142)
-* This allows the user to call `specificPostTimeStep` at t=0. In general, it allows the user to call any `GRAMRLevel` function at the desired levels and at regular intervals.
+* This allows the user to call `specificPostTimeStep` at t=0. In general, it allows the user to call any `GRAMRLevel` function at regular intervals.
 * To call `specificPostTimeStep` at t=0, you should add to your `Main[Example].cpp`:
   ```cpp
     auto task = [](GRAMRLevel *level) { if (level->time() == 0.) level->specificPostTimeStep(); };
