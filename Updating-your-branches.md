@@ -36,7 +36,7 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
 * If this is done, inside `specificPostTimeStep`, recall to set the argument `bool first_step = (m_time == 0.);` that is typically passed to Extraction classes or the SmallDataIO class (opposed to the usual `bool first_step = (m_time == m_dt);`).
 * Alternatively, to call a personalised function `GRAMRLevel::my_function` every 2 timesteps:
   ```cpp
-    auto task = [](GRAMRLevel *level) { if (level->time() == 0.) level->specificPostTimeStep(); };
+    auto task = [](GRAMRLevel *level) { level->my_function(); };
     int some_interval = 2;
     bool reverse_levels = true;
     MultiLevelTaskPtr<> call_task(task, reverse_levels, some_interval);
