@@ -238,4 +238,23 @@ we add the if statement
 
         }
 
-that will use the ChiRelaxation until time 2.5 with relaxation_speed of 0.01 
+that will use the ChiRelaxation until time 2.5 with relaxation_speed of 0.01. To include the matter folder in the compilation of the code, add in the GNUMakefile 
+
+        src_dirs := $(GRCHOMBO_SOURCE)/utils \
+                    $(GRCHOMBO_SOURCE)/simd  \
+                    $(GRCHOMBO_SOURCE)/CCZ4  \
+                    $(GRCHOMBO_SOURCE)/BoxUtils  \
+        +           $(GRCHOMBO_SOURCE)/Matter  \
+                    $(GRCHOMBO_SOURCE)/GRChomboCore  \
+                    $(GRCHOMBO_SOURCE)/TaggingCriteria  \
+                    $(GRCHOMBO_SOURCE)/AMRInterpolator  \
+                    $(GRCHOMBO_SOURCE)/InitialConditions/BlackHoles
+
+
+and add the appropriate include.
+ 
+        #include "ChiRelaxation.hpp"
+
+This should in theory give a spacetime that is consistent with GR, but the solver will take very long to give a good solution. It might need some further playing around to get a good quality spacetime. However, the idea of this guide was to introduce on how to change different parts of GRChombo, so we didn't spent much more time refining it. Feel free to add comments if you found good parameters for relaxation time/relaxation speed/max_level/maximum amplitude in q that will give a consistent simulation.
+
+ 
