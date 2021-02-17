@@ -1,15 +1,58 @@
-We make regular updates to the code that add new features/enhancements or fix bugs. It is good practice to keep your fork of this repository up to date in order to take advantage of these new features/enhancements and bugfixes. We recommend updating your code at the start of new research projects unless you are sure of what you are doing. 
+We make regular updates to the code that add new features/enhancements or fix bugs. It is good practice to keep your fork of this repository up to date in order to take advantage of these new features/enhancements and bugfixes. We recommend updating your code at the start of new research projects unless you are sure of what you are doing.
 
-Most of the changes we make are backwards compatible meaning that if you merge the master branch of this repository into the branches of your fork, there shouldn't be a need to fix merge conflicts so long as you haven't modified any files in the [Source](https://github.com/GRChombo/GRChombo/tree/master/Source) subdirectory and there shouldn't be any significant changes to function prototypes that break compilation of your own examples. 
+Most of the changes we make are backwards compatible meaning that if you merge the master branch of this repository into the branches of your fork, there shouldn't be a need to fix merge conflicts so long as you haven't modified any files in the [Source](https://github.com/GRChombo/GRChombo/tree/master/Source) subdirectory and there shouldn't be any significant changes to function prototypes that break compilation of your own examples.
 
 Below we will try to list new features/enhancements and bugfixes, how to use them/take advantage of them and link to the relevant pull requests which will have more information in order from newest to oldest. We will also try to describe any more significant changes that require modifying existing examples in order to work.
+
+### Add TwoPunctures integration [#160](https://github.com/GRChombo/GRChombo/pull/160)
+* This allows the use of the TwoPunctures initial data code in the BinaryBH example.
+* The TwoPunctures code is kept in a [separate repository](https://github.com/GRChombo/TwoPunctures) for licensing reasons. Instructions are provided in the [README](https://github.com/GRChombo/GRChombo/blob/main/Examples/BinaryBH/README.md) explaining how to build the BinaryBH example with TwoPunctures.
+* The TwoPunctures code creates high quality Bowen-York puncture data for two black holes using a spectral method. The constraint violations are much smaller than the existing approximate initial data that is normally used in this example. Additionally spinning BHs are now possible.
+* All the new code is conditionally compiled on the `USE_TWOPUNCTURES` macro so there should be no changes if you do not wish to use it.
+
+### Add sixth order spatial derivatives [#162](https://github.com/GRChombo/GRChombo/pull/162)
+* This adds a new `SixthOrderDerivatives` class which is similar to the existing `FourthOrderDerivatives` class except that it uses sixth order stencils (but still sixth order Kreiss-Oliger dissipation).
+* Note that in order to evaluate sixth order stencils, you need 4 ghost cells (as opposed to 3 for fourth order stencils).
+* There is a new `max_spatial_derivative_order` parameter in `ChomboParameters` which defaults to 4 but can be set to 6. If set to 6, it will change the default `num_ghosts` parameter to 4. This parameter can be used in examples to decide which stencils to use. For example:
+  ```cpp
+  if (m_p.max_spatial_derivative_order == 4)
+  {
+      BoxLoops::loop(CCZ4RHS<MovingPunctureGauge, FourthOrderDerivatives>(
+                         m_p.ccz4_params, m_dx, m_p.sigma, m_p.formulation),
+                     a_soln, a_rhs, EXCLUDE_GHOST_CELLS);
+  }
+  else if (m_p.max_spatial_derivative_order == 6)
+  {
+      BoxLoops::loop(CCZ4RHS<MovingPunctureGauge, SixthOrderDerivatives>(
+                         m_p.ccz4_params, m_dx, m_p.sigma, m_p.formulation),
+                     a_soln, a_rhs, EXCLUDE_GHOST_CELLS);
+  }
+  ```
+* Note that this parameter does not automatically change all existing derivatives from fourth to sixth order and it is up to individual users to add this to their examples as above.
+
+### Separate Out Gauge [#154](https://github.com/GRChombo/GRChombo/pull/154)
+* This refactors the `CCZ4` and `MatterCCZ4` classes by templating them over a gauge and derivative class.
+* The new template classes are called `CCZ4RHS` and `MatterCCZ4RHS` respectively.
+* The computation of the gauge RHS is now done in the gauge class. The old gauge
+  which is still the default can be found in
+  [`MovingPunctureGauge.hpp`](https://github.com/GRChombo/GRChombo/blob/main/Source/CCZ4/MovingPunctureGauge.hpp).
+* A new gauge has also been added which is similar to the existing moving puncture gauge
+  but has a first-order Gamma-driver shift condition. It can be found in [`IntegratedMovingPunctureGauge.hpp`](https://github.com/GRChombo/GRChombo/blob/main/Source/CCZ4/IntegratedMovingPunctureGauge.hpp). It uses the same parameters.
+* An alias in the form
+  ```cpp
+  using CCZ4 = CCZ4RHS<>;
+  ```
+  (and similarly for `MatterCCZ4`) is provided as well as a symbolic link such that the old [`CCZ4.hpp`](https://github.com/GRChombo/GRChombo/blob/main/Source/CCZ4/CCZ4.hpp) points to [`CCZ4RHS.hpp`](https://github.com/GRChombo/GRChombo/blob/main/Source/CCZ4/CCZ4RHS.hpp) so existing examples
+  will continue to compile without changes. However this is marked `deprecated` so the
+  compiler will issue a warning. You should update your examples to use the new `CCZ4RHS` or `MatterCCZ4RHS` template classes as has been done for all of the provided examples.
+
 
 ### Add more flexibility when filling ghosts [#152](https://github.com/GRChombo/GRChombo/pull/152)
 * This allows the user to be more specific when filling/exchanging ghosts by choosing which variables to apply it to.
 * The reason why you might want to do this is because filling ghosts is necessary but expensive so it should be minimised.
-* There should be no need to modify existing example code. 
-* If you wish to take advantage of the speedup, you can now choose to 
-  manually fill ghosts rather than it being done automatically in `AMRInterpolator::refresh()`. For example, previously in 
+* There should be no need to modify existing example code.
+* If you wish to take advantage of the speedup, you can now choose to
+  manually fill ghosts rather than it being done automatically in `AMRInterpolator::refresh()`. For example, previously in
   `BinaryBHLevel::specifiPostTimeStep`, we called
   ```cpp
   m_gr_amr.m_interpolator->refresh();
@@ -71,7 +114,7 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
 * Building Chombo and GRChombo with `NAMESPACE=TRUE` places most Chombo functions/classes in the `Chombo` namespace and the file `UsingNamespace.H` adds the line
   ```cpp
   using namespace Chombo;
-  ``` 
+  ```
   in this case. This is currently unnecessary but may be used in future to link with libraries that have definitions of functions/classes that conflict with the Chombo ones (e.g. In [#91](https://github.com/GRChombo/GRChombo/issues/91) as both the SLURM (a commonly used job scheduler) library and Chombo have structs/classes called `List`)
 
 ### Parameter Checking [#149](https://github.com/GRChombo/GRChombo/pull/149)
@@ -90,12 +133,12 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
 
 ###  Update for extrapolating BC and update SF example to use them [#140](https://github.com/GRChombo/GRChombo/pull/140)
 
-* This updated added a new class of boundary condition that extrapolated the values of variables radially from within the grid to the outer ghost cells. This is particularly useful where one wants a "floating" boundary condition, e.g. in the case where there is an oscillating (in time, but spatially homogeneous) field. 
+* This updated added a new class of boundary condition that extrapolated the values of variables radially from within the grid to the outer ghost cells. This is particularly useful where one wants a "floating" boundary condition, e.g. in the case where there is an oscillating (in time, but spatially homogeneous) field.
 
 * No updates to code should be required if one does not want to use these updates.
 
 * One can activate the condition by choosing option 3 in the params.txt file for the boundary in each direction, and specifying the extrapolation order. So far only order 0 or 1 extrapolation is supported. e.g.
-     ```   
+     ```
     # if not periodic, then specify the boundary type
     # 0 = static, 1 = sommerfeld, 2 = reflective
     # 3 = extrapolating, 4 = mixed
@@ -108,10 +151,10 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
 * there is also the option to use extrapolating boundaries for a subset of vars and Sommerfeld for the rest using option 4. See the ScalarField Example [`params.txt`](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/params.txt) file for a model of this.
 
 * The way in which Sommerfeld boundary params is read in was streamlined so one can input only non zero values, e.g.
-     ```   
+     ```
      num_nonzero_asymptotic_vars = 5
      nonzero_asymptotic_vars = chi h11 h22 h33 lapse
      nonzero_asymptotic_values = 1.0 1.0 1.0 1.0 1.0
      ```
-  This should be preferred over the previous method of inputting the full UserVariables vector, although that remains supported for 
+  This should be preferred over the previous method of inputting the full UserVariables vector, although that remains supported for
   now.
