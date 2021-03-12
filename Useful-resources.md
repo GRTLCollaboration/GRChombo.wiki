@@ -16,7 +16,7 @@ The collaboration meets semi-regularly for a catch up and to plan future work. O
 
 * [Building, Profiling and Debugging](files/GRChombo_building_basicprofiling_debugging.pdf "GRChombo Building, Profiling and Debugging") by M Radia (Google Slides with animations [[ here | https://docs.google.com/presentation/d/1vxwoTSgXyT2O4RzvDACD_kuABFV7LTP4U9ZAN2wlXSM/edit?usp=sharing ]])
 
-* [Load Balancing](files/GRChombo_LoadBalancing.pdf "GRChombo Load Balance") by T Franca
+* [Load Balancing](files/GRChombo_LoadBalancing.pdf "GRChombo Load Balance") by T França
 
 * [Visualisation](files/GRChombo_Visualisation.pdf "GRChombo Visualisation") by C Joana
 
