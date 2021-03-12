@@ -2,6 +2,8 @@
 
 This tool is currently located in [Experimental Tools](https://github.com/GRChombo/Experimental_tools).
 
+Adding to the explanation below, some slides from a recent meeting (April 2020) by J Aurrekoetxea can be found [here](files/InitialConditionSolver.pdf "GRChombo Initial Condition Solver").
+
 ## What is it?
 
 Any arbitrarily chosen data for the metric and sources will not necessarily be physical. The purpose of the initial condition solver is to generate data which is consistent with the Hamiltonian and Momentum constraints of GR.
