@@ -8,15 +8,17 @@ Several members of our collaboration completed their PhDs whilst working on GRCh
 
 The collaboration meets semi-regularly for a catch up and to plan future work. Once a year this includes a "Learn the code" day where more experienced members give training sessions on key aspects of the code. Some slides for the last meeting (held in April 2020) are provided below.
 
-* [Introduction by K Clough](files/GRChombo_Intro.pdf "GRChombo intro")
+* [Introduction](files/GRChombo_Intro.pdf "GRChombo intro") by K Clough
 
-* [Parameters by A Drew](files/GRChombo_ParametersGuide.pdf "GRChombo params")
+* [Parameters](files/GRChombo_ParametersGuide.pdf "GRChombo params") by A Drew
  
-* [AMR by M Radia](files/GRChombo_AMR.pdf "GRChombo AMR")
+* [AMR](files/GRChombo_AMR.pdf "GRChombo AMR") by M Radia
 
-* [Load Balancing by T Franca](files/GRChombo_LoadBalancing.pdf "GRChombo Load Balance")
+* [Building, Profiling and Debugging](files/GRChombo_building_basicprofiling_debugging.pdf "GRChombo Building, Profiling and Debugging") by M Radia (Google Slides with animations [[ here | https://docs.google.com/presentation/d/1vxwoTSgXyT2O4RzvDACD_kuABFV7LTP4U9ZAN2wlXSM/edit?usp=sharing ]])
 
-* [Visualisation by C Joana](files/GRChombo_Visualisation.pdf "GRChombo Visualisation")
+* [Load Balancing](files/GRChombo_LoadBalancing.pdf "GRChombo Load Balance") by T Franca
+
+* [Visualisation](files/GRChombo_Visualisation.pdf "GRChombo Visualisation") by C Joana
 
 (Note that some of the advice in these may now be out of date, so in cases of conflict with the wiki, you should consider the wiki the most accurate.)
 
