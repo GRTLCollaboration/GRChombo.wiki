@@ -17,11 +17,11 @@ There is also a minimum box size (block_factor), which we usually set to be equa
 
 ## Other tips for optimisation
 
-- Compile with DEBUG=FALSE and OPT=TRUE
+- Compile with DEBUG=FALSE and OPT=TRUE.
 - One can also compile with OPT=HIGH, which offers a significant speed up as it turns off the CH_assert() functions which check conditions are met, and initialises values to zero rather than to a large number. Note that this is *not a good idea* when debugging code as it will cause memory leaks rather than ordered exits with error messages (for example, if one accesses data outside the current box). But it should be used during production runs once code is stable.
 - Adjust fill_ratio to make regridding more or less aggressive - A high fill ratio will try to exactly fit tagged regions, a low fill ratio will allow boxes to be larger and contain untagged cells.
 - Minimise input/output - only write checkpoint files as often as you need them, and consider using plot files if you only need to view several quantities.
-- Get advice from your cluster administrator on compile flags for this type of program
+- Get advice from your cluster administrator on compile flags for this type of program.
 - There is a basic timing function in Chombo which can be turned on by adding:
 `CH_TIMER_REPORT();` after `gr_amr.conclude();` (found in the `Main_XXX.cpp` file). Then before you run, you should set `export CH_TIMER=TRUE` (you may need to do this in the jobscript in order to pass the environmental variable to all processes). Then wherever the `pout.*` files are there should also be files called `time.table.*` which give details of time spent in different functions. Note that this will only output if the simulation ends - so you may need to reduce the number of timesteps to see the output.
-- A useful pdf guide on this topic from the latest GRChombo training day can be found in [[Useful resources | Useful resources]]
+- A useful pdf guide on this topic from the latest GRChombo training day can be found in [[Useful resources | Useful resources]].
