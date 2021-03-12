@@ -1,5 +1,7 @@
 This page outlines some of the tools present in GRChombo and Chombo to simplify the debugging of equations.
 
+Adding to the information below, a useful pdf guide on this topic from the latest GRChombo training day can be found in [[Useful resources | Useful resources]].
+
 When debugging equations, it is often helpful to print out variables. To this end it is usually best to use Chombo's pout() function, which writes the output for each rank to a file pout.# (with # the number of the rank). If MPI isn't used, the output is simply written to the standard output.
 
 A usage example:
