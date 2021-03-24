@@ -4,6 +4,37 @@ Most of the changes we make are backwards compatible meaning that if you merge t
 
 Below we will try to list new features/enhancements and bugfixes, how to use them/take advantage of them and link to the relevant pull requests which will have more information in order from newest to oldest. We will also try to describe any more significant changes that require modifying existing examples in order to work.
 
+###  Improve folder structure of hdf5 / pouts / .dat [#166](https://github.com/GRChombo/GRChombo/pull/166)
+_Action required for PunctureTracker. See below._
+* This improves organization of directories for all outputs in a given run.
+* You can specify a global directory where all files are located using **`output_path`**. This will be pretended to all internal paths. Defaults to `""`. 
+* `hdf5` files, `pout` files and `.dat` files (puncture files, Weyl4 integrated modes, etc.) can now be put in their own specific directory using **`hdf5_subpath`, `pout_subpath` and `data_subpath`**. These are created at runtime if the path doesn't exist. They default to `""`. Additionally **`extraction_subpath`** can be used to specify a directory for extraction dumped data when `write_extraction = 1`.
+* Change the name prefix of `pout` files using **`pout_prefix`**.
+* `pout` verbosity can be reduced with **`print_progress_only_to_rank_0`**, which will print the number of boxes per rank on ranks other than rank 0 only at regrid time steps. For large number of nodes this improves performance.
+* **Example**:
+Adding to the BinaryBH Example `params_very_cheap.txt` the following:
+```
+output_path = "results"
+hdf5_subpath = "hdf5"
+pout_subpath = "pout"
+data_subpath = "data"
+pout_prefix = "poutChanged"
+```
+would put all the files in a folder `results/` with files in subdirectories: `hdf5`'s in `results/hdf5`, `pout`'s in `results/pout` and `.dat`s files in `results/data`. It would also change the name of the `pout` files to `poutChanged`.
+* **Action required:** The signature of `PunctureTracker::initial_setup` was changed to force replacing `checkpoint_prefix` by `data_path`. In your Example's `Main`:
+```
+bh_amr.m_puncture_tracker.initial_setup(
+            {sim_params.bh1_params.center, sim_params.bh2_params.center},
+            sim_params.checkpoint_prefix, puncture_tracker_min_level);
+```
+Should be changed to
+```
+bh_amr.m_puncture_tracker.initial_setup(
+            {sim_params.bh1_params.center, sim_params.bh2_params.center},
+            "punctures", sim_params.data_path, puncture_tracker_min_level);
+```
+(notice how the file name is customizable, above set to `punctures.dat`)
+
 ### Add TwoPunctures integration [#160](https://github.com/GRChombo/GRChombo/pull/160)
 * This allows the use of the TwoPunctures initial data code in the BinaryBH example.
 * The TwoPunctures code is kept in a [separate repository](https://github.com/GRChombo/TwoPunctures) for licensing reasons. Instructions are provided in the [README](https://github.com/GRChombo/GRChombo/blob/main/Examples/BinaryBH/README.md) explaining how to build the BinaryBH example with TwoPunctures.
