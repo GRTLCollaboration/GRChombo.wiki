@@ -7,7 +7,7 @@ Below we will try to list new features/enhancements and bugfixes, how to use the
 ###  Improve folder structure of hdf5 / pouts / .dat [#166](https://github.com/GRChombo/GRChombo/pull/166)
 _Action required for PunctureTracker. See below._
 * This improves organization of directories for all outputs in a given run.
-* You can specify a global directory where all files are located using **`output_path`**. This will be pretended to all internal paths. Defaults to `""`. 
+* You can specify a global directory where all files are located using **`output_path`**. This will be prepended to all internal paths. Defaults to `""`. 
 * `hdf5` files, `pout` files and `.dat` files (puncture files, Weyl4 integrated modes, etc.) can now be put in their own specific directory using **`hdf5_subpath`, `pout_subpath` and `data_subpath`**. These are created at runtime if the path doesn't exist. They default to `""`. Additionally **`extraction_subpath`** can be used to specify a directory for extraction dumped data when `write_extraction = 1`.
 * Change the name prefix of `pout` files using **`pout_prefix`**.
 * `pout` verbosity can be reduced with **`print_progress_only_to_rank_0`**, which will print the number of boxes per rank on ranks other than rank 0 only at regrid time steps. For large number of nodes this improves performance.
