@@ -24,7 +24,7 @@ date. However, newer version of the code should not change fundamentally.
 
   to the profile of a domain wall
 
-      data_t phi = eta * tanh( pow(lambda/2.0, 0.5) * x  );
+      data_t phi = eta * tanh( pow(lambda/2.0, 0.5) * eta * x  );
 
   and add before that all recommended values
 
