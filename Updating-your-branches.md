@@ -1,8 +1,36 @@
 We make regular updates to the code that add new features/enhancements or fix bugs. It is good practice to keep your fork of this repository up to date in order to take advantage of these new features/enhancements and bugfixes. We recommend updating your code at the start of new research projects unless you are sure of what you are doing.
 
-Most of the changes we make are backwards compatible meaning that if you merge the master branch of this repository into the branches of your fork, there shouldn't be a need to fix merge conflicts so long as you haven't modified any files in the [Source](https://github.com/GRChombo/GRChombo/tree/master/Source) subdirectory and there shouldn't be any significant changes to function prototypes that break compilation of your own examples.
+Most of the changes we make are backwards compatible meaning that if you merge the main branch of this repository into the branches of your fork, there shouldn't be a need to fix merge conflicts so long as you haven't modified any files in the [Source](https://github.com/GRChombo/GRChombo/tree/main/Source) subdirectory and there shouldn't be any significant changes to function prototypes that break compilation of your own examples.
 
 Below we will try to list new features/enhancements and bugfixes, how to use them/take advantage of them and link to the relevant pull requests which will have more information in order from newest to oldest. We will also try to describe any more significant changes that require modifying existing examples in order to work.
+
+### Add Matter and Z4 terms to Weyl4 [#174](https://github.com/GRChombo/GRChombo/pull/174)
+_Action strongly recommended for users of the `Weyl4` class. See below._
+* The main change in this PR is the addition of matter and Z4 terms to the Weyl scalar. The calculation of the electric and magnetic parts of the Weyl scalar has also been modified to ensure they are explicitly trace-free and symmetric respectively rather than relying on satisfaction of the constraints in order to do so.
+* If you evolving with CCZ4 and wish to include the Z4 terms to the Weyl scalar, simply pass the `formulation` parameter as the final argument to the constructor of `Weyl4` e.g. instead of doing (in SpecificExampleLevel.cpp)
+  ```cpp
+  BoxLoops::loop(Weyl4(m_p.extraction_params.center, m_dx),
+                 m_state_new, m_state_diagnostics,
+                 EXCLUDE_GHOST_CELLS);
+  ```
+  you would do
+  ```cpp
+  BoxLoops::loop(
+      Weyl4(m_p.extraction_params.center, m_dx, m_p.formulation),
+      m_state_new, m_state_diagnostics, EXCLUDE_GHOST_CELLS);
+  ```
+  Note that this formulation argument defaults to `CCZ4RHS<>::USE_BSSN` which does not include the Z4 terms which is similar to existing behaviour.
+* If you are evolving with matter and wish to include the matter terms when calculating the Weyl scalar, you should switch to using the new `MatterWeyl4` class defined in the [`MatterWeyl4.hpp`](https://github.com/GRChombo/GRChombo/blob/ccbc0409f38475912e87b80b1d733a0570846c01/Source/Matter/MatterWeyl4.hpp) header with constructor
+  ```cpp
+  MatterWeyl4(matter_t a_matter,
+              const std::array<double, CH_SPACEDIM> a_center,
+              const double a_dx,
+              const int a_formulation = CCZ4RHS<>::USE_CCZ4,
+              double a_G_Newton = 1.0);
+  ```
+  where `matter_t` is a template parameter as for the `MatterCCZ4RHS` class.
+* There are also some minor changes to the calculation of the Ricci tensor though the changes should be analytically identical to the old calculation. For details, please read the comments in the PR.
+* A new `EMTensor` class has been added to calculate and store components of the EM tensor. This is defined in the [`EMTensor.hpp`](https://github.com/GRChombo/GRChombo/blob/ccbc0409f38475912e87b80b1d733a0570846c01/Source/Matter/EMTensor.hpp) header file
 
 ###  Improve folder structure of hdf5 / pouts / .dat [#166](https://github.com/GRChombo/GRChombo/pull/166)
 _Action required for PunctureTracker. See below._
@@ -22,13 +50,13 @@ pout_prefix = "poutChanged"
 ```
 would put all the files in a folder `results/` with files in subdirectories: `hdf5`'s in `results/hdf5`, `pout`'s in `results/pout` and `.dat`s files in `results/data`. It would also change the name of the `pout` files to `poutChanged`.
 * **Action required:** The signature of `PunctureTracker::initial_setup` was changed to force replacing `checkpoint_prefix` by `data_path`. In your Example's `Main`:
-```
+```cpp
 bh_amr.m_puncture_tracker.initial_setup(
             {sim_params.bh1_params.center, sim_params.bh2_params.center},
             sim_params.checkpoint_prefix, puncture_tracker_min_level);
 ```
 Should be changed to
-```
+```cpp
 bh_amr.m_puncture_tracker.initial_setup(
             {sim_params.bh1_params.center, sim_params.bh2_params.center},
             "punctures", sim_params.data_path, puncture_tracker_min_level);
