@@ -40,28 +40,29 @@ _Action required for PunctureTracker. See below._
 * Change the name prefix of `pout` files using **`pout_prefix`**.
 * `pout` verbosity can be reduced with **`print_progress_only_to_rank_0`**, which will print the number of boxes per rank on ranks other than rank 0 only at regrid time steps. For large number of nodes this improves performance.
 * **Example**:
-Adding to the BinaryBH Example `params_very_cheap.txt` the following:
-```
-output_path = "results"
-hdf5_subpath = "hdf5"
-pout_subpath = "pout"
-data_subpath = "data"
-pout_prefix = "poutChanged"
-```
-would put all the files in a folder `results/` with files in subdirectories: `hdf5`'s in `results/hdf5`, `pout`'s in `results/pout` and `.dat`s files in `results/data`. It would also change the name of the `pout` files to `poutChanged`.
-* **Action required:** The signature of `PunctureTracker::initial_setup` was changed to force replacing `checkpoint_prefix` by `data_path`. In your Example's `Main`:
-```cpp
-bh_amr.m_puncture_tracker.initial_setup(
-            {sim_params.bh1_params.center, sim_params.bh2_params.center},
-            sim_params.checkpoint_prefix, puncture_tracker_min_level);
-```
-Should be changed to
-```cpp
-bh_amr.m_puncture_tracker.initial_setup(
-            {sim_params.bh1_params.center, sim_params.bh2_params.center},
-            "punctures", sim_params.data_path, puncture_tracker_min_level);
-```
-(notice how the file name is customizable, above set to `punctures.dat`)
+  Adding to the BinaryBH Example `params_very_cheap.txt` the following:
+  ```
+  output_path = "results"
+  hdf5_subpath = "hdf5"
+  pout_subpath = "pout"
+  data_subpath = "data"
+  pout_prefix = "poutChanged"
+  ```
+  would put all the files in a folder `results/` with files in subdirectories: `hdf5`'s in `results/hdf5`, `pout`'s in `results/pout` and `.dat`s files in `results/data`. It would also change the name of the `pout` files to `poutChanged`.
+* **Action required:** The signature of `PunctureTracker::initial_setup` was changed to force replacing `checkpoint_prefix` by `data_path`. 
+  In your Example's `Main`:
+  ```cpp
+  bh_amr.m_puncture_tracker.initial_setup(
+              {sim_params.bh1_params.center, sim_params.bh2_params.center},
+              sim_params.checkpoint_prefix, puncture_tracker_min_level);
+  ```
+  Should be changed to
+  ```cpp
+  bh_amr.m_puncture_tracker.initial_setup(
+              {sim_params.bh1_params.center, sim_params.bh2_params.center},
+              "punctures", sim_params.data_path, puncture_tracker_min_level);
+  ```
+  (notice how the file name is customizable, above set to `punctures.dat`)
 
 ### Add TwoPunctures integration [#160](https://github.com/GRChombo/GRChombo/pull/160)
 * This allows the use of the TwoPunctures initial data code in the BinaryBH example.
