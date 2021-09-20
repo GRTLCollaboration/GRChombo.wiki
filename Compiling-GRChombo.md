@@ -1,3 +1,5 @@
+Once you have Chombo compiled and working, you can then compile GRChombo (note that this uses the tools of Chombo, it doesn't duplicate them, so you do need to download and compile both codes).
+
 Clone the GRChombo repository locally using
 
     git clone https://github.com/GRChombo/GRChombo.git
