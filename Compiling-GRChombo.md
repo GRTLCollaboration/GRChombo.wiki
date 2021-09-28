@@ -10,7 +10,7 @@ Set the shell environment variable `CHOMBO_HOME` as the path to the Chombo libra
 
     export CHOMBO_HOME=/path/to/Chombo/lib
 
-This can also be added to the `.bash_rc` or `.profile` file in your home directory so it is set automatically each time you login.
+This can also be added to the `.bashrc` or `.profile` file in your home directory so it is set automatically each time you login.
 
 Go to `Examples/BinaryBH` and run
 
