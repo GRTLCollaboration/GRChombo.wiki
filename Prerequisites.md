@@ -23,7 +23,7 @@ Chombo and GRChombo require the follow libraries/packages/software
   * If building without MPI, you only need a serial version of HDF5.
   * If building with MPI, then you will need a serial version and a parallel version compatible with your MPI library.
 * [BLAS](http://www.netlib.org/blas/) (Basic Linear Algebra Subprograms) and [LAPACK](http://www.netlib.org/lapack/) (Linear Algebra Package) or [Intel MKL](https://software.intel.com/en-us/mkl) (Math Kernel Library)
-  * Intel's MKL library provides both BLAS and LAPACK routines and usually comes with the Intel compiler.
+  * Intel's MKL library provides both BLAS and LAPACK routines and usually comes with the Intel compiler. If you wish to use Intel MKL with GCC, then you can use the [Intel MKL Link Line Advisor](https://software.intel.com/content/www/us/en/develop/tools/oneapi/components/onemkl/link-line-advisor.html) to determine the necessary flags to add to the Makefile variables described on the [[ Compiling Chombo ]] page.
 
 If you are trying to compile on your own computer, then we strongly recommend that you use a package manager to install them (e.g. `apt` on Ubuntu/Debian or Homebrew on macOS). For example, to install the LAPACK Library on Ubuntu, you would run the command `sudo apt install liblapack-dev`.
 
