@@ -26,3 +26,21 @@ Alternatively, you may be able to set up your text editor to automatically run `
  * [Sublime](https://github.com/rosshemsley/SublimeClangFormat)
 
 Note that some of these guides may assume you have installed `clang-format` in a different way to that described above. If you set up your editor using one of these guides make sure they are enforcing the `-style=file` option as this will use [our style configuration](https://github.com/GRChombo/GRChombo/blob/main/.clang-format) rather than a different one.
+
+## Setting up the pre-commit hook
+
+Since it is easy to forget to run `clang-format`, we have added a [pre-commit](https://pre-commit.com/) hook to check the formatting before committing.
+
+To set up the pre-commit hook on your local clone of the repository, install the `pre-commit` python package using a command such as
+```bash
+python -m pip install --user pre-commit
+```
+Then `cd` into your local clone of GRChombo e.g.
+```
+cd /path/to/GRChombo
+```
+and run
+```bash
+pre-commit install
+```
+The next time you try to commit a change, it will configure the pre-commit hook environment which may take a minute or two but subsequently it should be much faster. If there are any staged changes which do not conform to the style, it will not allow you to commit and will make the necessary changes to format the code correctly. Note that these changes will not be staged and you will have to manually do this with `git add`.
