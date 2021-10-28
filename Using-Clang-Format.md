@@ -1,0 +1,28 @@
+We use `clang-format` to maintain our coding style, and it is enforced for any new pull requests to the `main` branch. However, even if you do not plan to contribute to the public code we recommend using it, as having a clear and consistently structured code helps avoid errors and makes your code more readable. 
+
+## Getting Clang Format
+
+We recommend installing `clang-format` using the Python package manager `pip` (see [here](https://packaging.python.org/tutorials/installing-packages/) if you don't have `pip` available). You should install the version that is current enforced by [the GitHub action](https://github.com/GRChombo/GRChombo/blob/main/.github/workflows/test-clang-format.yml) that checks it (currently v10 at time of writing). This can be done with a command such as
+```bash
+python -m pip install --user clang-format==10.0.1
+```
+Note that the `--user` flag means that `clang-format` will be installed to your home directory (specifically `$HOME/.local/bin`) rather than a system directory but you can of course omit this flag and install to a system directory if you prefer and have superuser permissions. Make sure the directory in which it is installed is in your `PATH` environment variable so you can run the command `clang-format` without having to specify the full path. This can be done by adding the line
+```bash
+export PATH=${HOME}/.local/bin:$PATH
+```
+to your `~/.bashrc` file (assuming you are using BASH - the corresponding file for ZSH is `~/.zshrc`).
+
+Alternatively, you can install `clang-format` using your system's package manager (e.g. `apt` on Ubuntu/Debian) or Homebrew on macOS. However, this will probably install a different version to the one we check with which may result in slightly different formatting.
+
+## Running Clang Format
+
+Before committing any changes that you have made, you should run `clang-format` on all files by executing the [`run_clang_format`](https://github.com/GRChombo/GRChombo/blob/main/run_clang_format) script in the repository base directory.
+
+Alternatively, you may be able to set up your text editor to automatically run `clang-format` when you save a file. There are guides for several editors such as
+ * [Vim](https://clang.llvm.org/docs/ClangFormat.html#vim-integration)
+ * [Emacs](https://clang.llvm.org/docs/ClangFormat.html#emacs-integration)
+ * [Atom](https://atom.io/packages/clang-format)
+ * [VS Code](https://marketplace.visualstudio.com/items?itemName=xaver.clang-format)
+ * [Sublime](https://github.com/rosshemsley/SublimeClangFormat)
+
+Note that some of these guides may assume you have installed `clang-format` in a different way to that described above. If you set up your editor using one of these guides make sure they are enforcing the `-style=file` option as this will use [our style configuration](https://github.com/GRChombo/GRChombo/blob/main/.clang-format) rather than a different one.
