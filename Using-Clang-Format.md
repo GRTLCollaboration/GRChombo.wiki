@@ -1,10 +1,12 @@
 We use `clang-format` to maintain our coding style, and it is enforced for any new pull requests to the `main` branch. However, even if you do not plan to contribute to the public code we recommend using it, as having a clear and consistently structured code helps avoid errors and makes your code more readable. 
 
+Note that some of the following instructions will only work with newer versions of Python (e.g. v3.6+). If you are working on a cluster, the system Python version may be too old (As of January 2020, Python 2 is deprecated and should be avoided.) and you may need to load a newer version from a module.
+
 ## Getting Clang Format
 
 We recommend installing `clang-format` using the Python package manager `pip` (see [here](https://packaging.python.org/tutorials/installing-packages/) if you don't have `pip` available). You should install the version that is current enforced by [the GitHub action](https://github.com/GRChombo/GRChombo/blob/main/.github/workflows/test-clang-format.yml) that checks it (currently v10 at time of writing). This can be done with a command such as
 ```bash
-python -m pip install --user clang-format==10.0.1
+python3 -m pip install --user clang-format==10.0.1
 ```
 Note that the `--user` flag means that `clang-format` will be installed to your home directory (specifically `$HOME/.local/bin`) rather than a system directory but you can of course omit this flag and install to a system directory if you prefer and have superuser permissions. Make sure the directory in which it is installed is in your `PATH` environment variable so you can run the command `clang-format` without having to specify the full path. This can be done by adding the line
 ```bash
@@ -33,7 +35,7 @@ Since it is easy to forget to run `clang-format`, we have added a [pre-commit](h
 
 To set up the pre-commit hook on your local clone of the repository, install the `pre-commit` python package using a command such as
 ```bash
-python -m pip install --user pre-commit
+python3 -m pip install --user pre-commit
 ```
 Then `cd` into your local clone of GRChombo e.g.
 ```
