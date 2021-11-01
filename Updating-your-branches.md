@@ -4,6 +4,11 @@ Most of the changes we make are backwards compatible meaning that if you merge t
 
 Below we will try to list new features/enhancements and bugfixes, how to use them/take advantage of them and link to the relevant pull requests which will have more information in order from newest to oldest. We will also try to describe any more significant changes that require modifying existing examples in order to work.
 
+### Clang Format pre-commit hook [#198](https://github.com/GRChombo/GRChombo/pull/198)
+* There are now [instructions on the wiki](https://github.com/GRChombo/GRChombo/wiki/Using-Clang-Format) on how to set-up a pre-commit hook that will check your code is formatted correctly according to our Clang Format configuration before allowing you to commit changes.
+* In order to use it, you will need to be up-to-date with this PR.
+* There is no action required but we recommend setting this up to keep your code tidy.
+
 ### Add Matter and Z4 terms to Weyl4 [#174](https://github.com/GRChombo/GRChombo/pull/174)
 _Action strongly recommended for users of the `Weyl4` class. See below._
 * The main change in this PR is the addition of matter and Z4 terms to the Weyl scalar. The calculation of the electric and magnetic parts of the Weyl scalar has also been modified to ensure they are explicitly trace-free and symmetric respectively rather than relying on satisfaction of the constraints in order to do so.
