@@ -1,6 +1,8 @@
 We would be grateful if, when using GRChombo, you cited our work. 
 
-In particular, please cite our original code paper using the following bibtex reference:
+Note that we are currently submitting a publication to the Journal of Open Source Software (JOSS) to ensure that newer developers get credit for the code. Please check back again for the reference to the journal article, which we hope to have published shortly.
+
+For now, please cite our original code paper using the following bibtex reference:
 
 ```
 @article{Clough:2015sqa,
