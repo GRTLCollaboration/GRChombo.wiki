@@ -1,4 +1,4 @@
-Although many of the parameters in the `params.txt` file are self explanatory and, particularly in the `ScalarField` example, are commented, this page will aim to provide a comprehensive description of all the non-problem-specific parameters available in the existing examples. More detailed information about load balancing is provided on the [[performance optimisation | Performance optimisation]] page.
+Although many of the parameters in the `params.txt` file are self explanatory and commented, this page aims to provide a comprehensive description of all the non-problem-specific parameters available in the existing examples. More detailed information about load balancing is provided on the [[performance optimisation | Performance optimisation]] page.
 
 Additionally, a useful pdf guide on this topic from the latest GRChombo training day can be found in [[Useful resources | Useful resources]].
 
@@ -8,7 +8,7 @@ This is done by passing the -check_params flag e.g.
 
 `mpiexec /path/to/exec.ex /path/to/params.txt -check_params`
 
-For the purposes of this page, we will refer to the [params.txt](https://github.com/GRChombo/GRChombo/blob/master/Examples/ScalarField/params.txt) file from the `ScalarField` example at commit [8e59d2c](https://github.com/GRChombo/GRChombo/commit/8e59d2c68d73b1ce630ac7018a8a48fdfa409f65).
+For the purposes of this page, we will refer to the [params.txt](https://github.com/GRChombo/GRChombo/blob/main/Examples/BinaryBH/params.txt) in the current BinaryBH example.
 
 ### Output
 * `verbosity` can be set to 0, 1, 2,... . Generally, the higher it is set, the more information is output to the `pout` file from each MPI rank (or just `stdout` if running in serial). GRChombo currently does not do anything different above 2 but the underlying Chombo library may output more up to 5.
