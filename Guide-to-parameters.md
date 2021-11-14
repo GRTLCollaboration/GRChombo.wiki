@@ -5,7 +5,7 @@ More detailed information about load balancing using the grid parameters is prov
 
 For the purposes of this page, we will refer to the [params.txt](https://github.com/GRChombo/GRChombo/blob/main/Examples/BinaryBH/params.txt) in the current BinaryBH example. See also [[Running the BinaryBH example|Running the BinaryBH example]].
 
-### Checking parameters are sensible
+## Checking parameters are sensible
 
 A useful feature in GRChombo is the ability to run a quick check on the validity of the parameters before a job is submitted to the batch system. Such a check is small enough to run on the login nodes of most systems without creating too much of a load, and ensures the job will not fail immediately due to parameter related errors.
 
@@ -13,11 +13,13 @@ This is done by passing the -check_params flag i.e. by running something like th
 
 `mpiexec /path/to/exec.ex /path/to/params.txt -check_params`
 
-### Updating parameters during a run
+## Updating parameters during a run
 
 Most parameters can in principle be updated on restart from checkpoint, except those related to the Grid Setup and any initial conditions (which obviously require a restart from t=0). 
 
 However, one should take care when updating `block_factor` and `max_grid_size` as this can cause issues with regridding at later times (usually seen as the boxes becoming "stuck" at certain positions). Also changing the gauge or dissipation parameters will generally cause unphysical transients and so is not recommended.
+
+## Specific parameters
 
 ### Output
 * `verbosity` can be set to 0, 1, 2,... . Generally, the higher it is set, the more information is output to the `pout` file from each MPI rank (or just `stdout` if running in serial). GRChombo currently does not do anything different above 2 but the underlying Chombo library may output more up to 5.
