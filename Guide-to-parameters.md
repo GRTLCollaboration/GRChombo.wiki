@@ -69,6 +69,7 @@ For more information on GRChombo's implementation of the Berger-Rigoutsos AMR al
 * `stop_time` is the coordinate time up to which the simulation is run.
 * `max_steps` is a cut-off for the maximum number of coarse time steps so that the program does not run out of control.
 * `max_spatial_derivative_order` defines the order of the spatial finite differencing stencils, and can be 4 or 6. The latter is probably required for obtaining high quality waveforms. (Note that the time evolution is always 4th order Kreiss-Oliger, and that the 6th order stencils will only be used for the evolution, and not diagnostics.)
+* `nan_check` is a bool, and usually set to 1 to make sure the code checks for instabilities and exits normally. You may wish to turn this off (ie, set it to 0) for debugging or for final (well-tested) production runs, but it is strongly advised during development.
 
 ### Gauge conditions for CCZ4/BSSN
 * The included CCZ4 class uses the following slicing condition:
@@ -87,7 +88,6 @@ For more information on GRChombo's implementation of the Berger-Rigoutsos AMR al
 * `shift_advec_coeff` is the coefficient of advection terms in the shift condition. You'll usually want to leave this as 0.0.
 * `shift_Gamma_coeff` is the coefficient, F, on the right hand side of the first equation. The default is 0.75 which sets the speeds of the gauge modes to 1.0 asymptotically far away.
 * `eta` is the coefficient, eta, of the damping term in the second equation. For the hyperbolic Gamma-driver shift condition, set this to something on the order of 1/(2M) where M is the ADM mass of the spacetime.
-* `SpatialBetaDriverRadius` is deprecated and will be removed in a future update.
 
 ### CCZ4 and matter specific params
 For more information about CCZ4 and the conventions used, see [[ arXiv:1106.2254 | https://arxiv.org/abs/1106.2254 ]] and [[ arXiv:1307.7391 | https://arxiv.org/abs/1307.7391 ]].
@@ -97,7 +97,8 @@ For more information about CCZ4 and the conventions used, see [[ arXiv:1106.2254
   * `kappa3 = 1` corresponds to a fully covariant formulation but, in general, is not stable for spacetimes with black holes or ones where black holes form dynamically in the evolution (although see below).
 * `covariantZ4 = 0` corresponds to the original CCZ4 system in [[ arXiv:1106.2254 | https://arxiv.org/abs/1106.2254 ]]. Setting it to 1, replaces `kappa1` with `kappa1/lapse` as described in equation 27 of [[ arXiv:1307.7391 | https://arxiv.org/abs/1307.7391 ]]. This allows the stable evolution of black hole spacetimes with `kappa3 = 1` which means you can keep spatial covariance.
 * `sigma` is the coefficient for Kreiss-Oliger numerical dissipation and should be `O(Δx/Δt)`. For details on GRChombo's implementation, see §3.2.3 of [[ Katy Clough's PhD thesis | https://arxiv.org/abs/1704.06811 ]]. It cannot be made arbitrarily large as above a certain value it affects the solution. In order to guarantee stability, it must not exceed `2Δx/Δt` (see Eq. (9.9.7) in [[ Alcubierre | https://link.springer.com/article/10.1007/s10714-011-1195-5``]]) but even close to that value it can cause instability. 
-(PRO TIP: In general more dissipation is always helpful in reducing boundary errors, but if you see the "checkerboard of death" - an instability in which alternate cells are growing in opposite directions - you probably have it set too high.)
+*(PRO TIP: In general more dissipation is always helpful in reducing boundary errors, but if you see the "checkerboard of death" - an instability in which alternate cells are growing in opposite directions - you probably have it set too high.)*
+* `min_chi` and `min_lapse` set floors for these components of the CCZ4 evolution. In general these quantities should be positive definite. Note that for cosmological spacetimes, where the value of the lapse and shift are related to the scale factor and may change exponentially, these limits may need to be disabled or lowered.
 * `G_Newton` is the Gravitational Constant, G, in geometric units. The default is 1.0, but if you have a field with a very small energy density, you may wish to keep the field values of order 1 and absorb the smallness into G.
 
 ## Extraction params
