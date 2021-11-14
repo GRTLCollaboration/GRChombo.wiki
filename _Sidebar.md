@@ -1,8 +1,6 @@
 # Contents
 
 * [[Home|Home]]
-
-* [[About GRChombo | About GRChombo]]
   * [[Capabilities | Capabilities]]
   * [[License | License]]
   * [[Citation | Citation]]
