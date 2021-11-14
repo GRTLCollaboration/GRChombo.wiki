@@ -6,15 +6,15 @@ We have put together the following set of documentation which we hope will help 
 
 * *I want to know if GRChombo is the right code for my research project*
 
-The current capabilities of the GRChombo code are detailed on the page [[Capabilities | Capabilities]]. There are more detailed descriptions of some key features in [[Existing tools | Existing tools]].
+The current capabilities of the GRChombo code are detailed on the page [[Capabilities | Capabilities]]. There are more detailed descriptions of some key features in [[Existing tools | Existing tools]]. Note that GRChombo is not designed to be used as a "black box" numerical relativity code - you will need to be willing to take time to understand how the code works, and to write new tools for your specific application if required. The code is designed so as to be easy and robust to adapt to new problems, but that adaptability inevitability comes at a cost in terms of simplicity of use. 
 
 * *I want to know how to compile and run some examples to see how it works, like a binary black hole merger*
 
-You will need to follow the [[Getting started|Getting started]] part of the wiki. It is designed to be worked through sequentially and assumes only a basic knowledge of the command line. Note that although some guidance on laptop compilation is given, to run any kind of meaningful example you will need access to a high performance computing cluster.
+You will need to follow the [[Getting started|Getting started]] part of the wiki. It is designed to be worked through sequentially and assumes only a basic knowledge of the command line. at the level of a new PhD student (we've all been there...). Note that although some guidance on laptop compilation is given, to run any kind of meaningful example you will need access to a high performance computing cluster.
 
 * *I have some experience in numerical relativity and want to understand how to use and amend the code for my research project*
 
-You will probably still need to follow the compilation instructions in [[Getting started|Getting started]] before moving on to the sections on [[Doing physics with GRChombo | Doing physics with GRChombo]]. These pages only give a broad outline of the structure of the code and our design philosophy for how to add new examples. If you need further guidance you should [[Contact us | Contact us]], and we will do our best to help. (However, note that the informal GRChombo motto is "if you want it, you build it".) Please note our [[License | License]] and [[Citation | Citation]] guidance.
+You will probably still need to follow the compilation instructions in [[Getting started|Getting started]] before moving on to the sections on [[Doing physics with GRChombo | Doing physics with GRChombo]]. These pages only give a broad outline of the structure of the code and our design philosophy for new examples. If you need further guidance you should [[contact us | Contact us]], and we will do our best to help. (However, note that the informal GRChombo motto is "if you want it, you build it".) Please note our [[License | License]] and [[Citation | Citation]] guidance.
 
 * *I use GRChombo and I want to report a bug*
 
