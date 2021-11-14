@@ -20,4 +20,8 @@ You will probably still need to follow the compilation instructions in [[Getting
 
 Please file an issue in GitHub detailing the exact version of the code you are using and provide sufficient detail for us to recreate the problem. You can also [[Contact us | Contact us]], but raising an issue is preferred if the problem is code related.
 
+* *I use GRChombo and I want to contribute to the code*
+
+Great! Please see [[Contributing to the code | Contributing to the code]] for more details.
+
 **DISCLAIMER: Whilst we have done our best to only include things which are well tested, we can't guarantee that everything works perfectly. Use of GRChombo is at your own risk!**
