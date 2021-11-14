@@ -101,4 +101,4 @@ For more information about CCZ4 and the conventions used, see [[ arXiv:1106.2254
 
 ## Extraction params
 
-See the guidance on extraction at [[Extraction and integration | Extraction and integration]].
+See the guidance at [[Extraction and integration | Extraction and integration]].
