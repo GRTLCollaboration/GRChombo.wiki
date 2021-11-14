@@ -28,7 +28,7 @@ This in turn inherits most of the functionality from:
 
 Logically, all of the files related to level 1:BinaryBH should be in the specific Example folder [Examples/BinaryBH](https://github.com/GRChombo/GRChombo/tree/main/Examples/BinaryBH). However, there are a few exceptions:
 
-- The initial data class BinaryBH is considered sufficiently general to be included in the `Source` code of GRChombo rather than in the Example folder itself, so it is in [Source/InitialConditions/BlackHoles](https://github.com/GRChombo/GRChombo/tree/main/Examples/BinaryBH](https://github.com/GRChombo/GRChombo/tree/main/Source/InitialConditions/BlackHoles). For matter classes it is more likely that you will want to put the initial condition code in the Example folder itself, as it is more likely to be problem specific (as in [InitialScalarData](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/InitialScalarData.hpp)).
+- The initial data class BinaryBH is considered sufficiently general to be included in the `Source` code of GRChombo rather than in the Example folder itself, so it is in [Source/InitialConditions/BlackHoles](https://github.com/GRChombo/GRChombo/tree/main/Source/InitialConditions/BlackHoles). For matter classes it is more likely that you will want to put the initial condition code in the Example folder itself, as it is more likely to be problem specific (as in [InitialScalarData](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/InitialScalarData.hpp) ).
 
 - Similarly many functions related to evolving the black holes, and tracking their punctures, are generally useful enough to be in `Source. See in particular the [Source/BlackHoles folder](https://github.com/GRChombo/GRChombo/tree/main/Source/BlackHoles).
 
@@ -45,4 +45,4 @@ Logically, all of the files related to level 3:Chombo should be in the Chombo/sr
 
 - The AMRInterpolator (see [[Extraction and integration | Extraction and integration]]) is a functionality that logically belongs to the Chombo code, but it didn't exist, so we wrote it and it lives in [GRChombo/Source/AMRInterpolator](https://github.com/GRChombo/GRChombo/tree/main/Source/AMRInterpolator).
 
-- The BoundaryConditions code is a functionality that logically belongs to the Chombo code, but it didn't exist in the form we wanted, so we wrote our own and it lives in [GRChombo/Source/GRChomboCore/BoundaryConditions.hpp](https://github.com/GRChombo/GRChombo/blob/main/Source/GRChomboCore/BoundaryConditions.hpp).
+- The BoundaryConditions code is a functionality that logically belongs to the Chombo code, but it didn't exist in the form we wanted, so we wrote our own and it lives in [GRChombo/Source/GRChomboCore/BoundaryConditions.cpp](https://github.com/GRChombo/GRChombo/blob/main/Source/GRChomboCore/BoundaryConditions.cpp).
