@@ -1,10 +1,6 @@
 Although many of the parameters in the `params.txt` file are self explanatory and commented, this page aims to provide a comprehensive description of all the non-problem-specific parameters available in the existing examples.
 A useful pdf guide on this topic from the latest GRChombo training day can be found in [[Useful resources | Useful resources]].
 
-For the purposes of this page, we will refer to the [params.txt](https://github.com/GRChombo/GRChombo/blob/main/Examples/BinaryBH/params.txt) in the current BinaryBH example. See also [[Running the BinaryBH example|Running the BinaryBH example]].
-
-Note that a hash `#` denotes a comment and the rest of the line will not be read, so to activate a parameter this should be removed at the start of the line. Parameters that are unlikely to change are set to defaults, and the corresponding values are commented out in the `params.txt` file so they are easy to identify.
-
 # Checking parameters are sensible
 
 A useful feature in GRChombo is the ability to run a quick check on the validity of the parameters before a job is submitted to the batch system. Such a check is small enough to run on the login nodes of most systems without creating too much of a load, and ensures the job will not fail immediately due to parameter related errors.
@@ -21,7 +17,11 @@ Most parameters can in principle be updated on restart from checkpoint, except t
 
 However, one should take care when updating `block_factor` and `max_grid_size` as this can cause issues with regridding at later times (usually seen as the boxes becoming "stuck" at certain positions). Also changing the gauge or dissipation parameters will generally cause unphysical transients and so is not recommended (although we do not prohibit it).
 
-# Specific parameters
+# Guide to specific parameters
+
+For the purposes of this page, we will refer to the [params.txt](https://github.com/GRChombo/GRChombo/blob/main/Examples/BinaryBH/params.txt) in the current BinaryBH example. See also [[Running the BinaryBH example|Running the BinaryBH example]].
+
+Note that a hash `#` denotes a comment and the rest of the line will not be read, so to activate a parameter this should be removed at the start of the line. Parameters that are unlikely to change are set to defaults, and the corresponding values are commented out in the `params.txt` file so they are easy to identify.
 
 ## Filesystem parameters
    * `verbosity` can be set to 0, 1, 2,... . Generally, the higher it is set, the more information is output to the `pout` file from each MPI rank (or just `stdout` if running in serial). GRChombo currently does not do anything different above 2 but the underlying Chombo library may output more up to 5.
@@ -53,21 +53,22 @@ For more information on GRChombo's implementation of the Berger-Rigoutsos AMR al
 * `tag_buffer_size` is the number of additional cells that are added to tagged regions to smooth them out, and defaults to 3.
 * `grid_buffer_size` controls the number of cells between the boundaries of the AMR grids at different resolutions. It defaults to 8. This can be set higher to "space out" the grid hierarchy more - it will tend to increase the size of coarser levels to achieve this, rather than reducing the size of finer ones.
 * `fill_ratio` is the minimum proportion of cells in a box that need to be tagged for regridding to occur.
-* `num_ghosts` will default to 3 as required by the 4th order finite difference stencils. If 6th order stencils are used it should default to 4 automatically.
+* `num_ghosts` is the number of ghost cells in each direction for each level. Three are required to enable the 6th order spatial derivatives used for Kreiss Oliger and the 4th order finite difference stencils. (If 6th order stencils are selected it should default to 4 automatically.)
 * `center` should default to the centre of the grid, taking into account any symmetries, but can be overwritten.
 
 ## Boundary Conditions parameters
-* `isPeriodic` is a vector of boolean values corresponding to whether the grid boundaries along each dimension are periodic or not. If one wants to have periodic boundary conditions it should be set to 1 1 1. However, GRChombo has  als implemented fixed, sommerfeld and reflective boundary conditions in which case isPeriodic should be be 0 0 0 and the precise condition must be chosen by using the parameters below:
-* `hi_boundary` and `lo_boundary` are two 3d vectors that each component carries information about the boundary conditions of the coordinate at the high and low part of the simulation box. They should be set to 0 for static, 1 for sommerfeld or 2 for reflective. For example, if one wanted to have reflective boundary condition in z=0 with sommerfeld at x=y=0 and all fixed for x=y=z=L, the vectors should be set to lo_boundary = 1 1 2 and hi_boundary = 0 0 0.
-   * `vars_asymptotic_values`: If sommerfeld boundary conditions are chosen the user must specify the asymptotic values for each variable in the vector vars_asymptotic_values. Note that the order should be the same as the one in UserVariables.hpp.
-   * `vars_parity`: If reflective boundary conditions are chosen the user must specify the parity of each variable at each boundary in vars_parity. 1,2,3 = odd x, y, z and 4,5,6 = odd xy, yz, xz. If a variable is even vars_parity = 0. Each component of the vector corresponds to a variable in UserVariables.hpp.
-* `num_ghosts` is the number of ghost cells in each direction for each level (3 is required to enable the 6th order spatial derivatives used for Kreiss Oliger).
+* `isPeriodic` is a vector of boolean values corresponding to whether the grid boundaries along each dimension are periodic or not. If one wants to have periodic boundary conditions it should be set to 1 1 1. However, GRChombo has also implemented fixed, sommerfeld, reflective and extrapolating boundary conditions in which case isPeriodic should be be 0 0 0 and the precise condition must be chosen by using the additional parameters below.
+* `hi_boundary` and `lo_boundary` are two 3d vectors that each component carries information about the boundary conditions of the coordinate at the high and low part of the simulation box. They should be set to 0 for static, 1 for sommerfeld, 2 for reflective and 3 for extrapolating. For example, if one wanted to have reflective boundary condition in z=0 with sommerfeld at x=y=0 and all fixed for x=y=z=L, the vectors should be set to lo_boundary = 1 1 2 and hi_boundary = 0 0 0.
+   * `vars_asymptotic_values`: If Sommerfeld or extrapolating boundary conditions are chosen the user must specify the `num_nonzero_asymptotic_vars` and their names `nonzero_asymptotic_vars` and values `nonzero_asymptotic_values` in the corresponding order for those using Sommerfeld conditions. 
+   * `vars_parity`: If reflective boundary conditions are chosen the user must specify the parity of each variable at each boundary in vars_parity. 1,2,3 = odd x, y, z and 4,5,6 = odd xy, yz, xz. If a variable is even under all xyz directions it is set to `vars_parity = 0`. Each component of the vector corresponds to a variable in UserVariables.hpp. Note that the order should be the same as the one in UserVariables.hpp. The same should be provided for `DiagnosticVariables`.
+   * If extrapolating boundaries are selected, the number of extrapolating variables `num_extrapolating_vars` and their names `extrapolating_vars` should be specified along with the order of extrapolation `extrapolation_order`. The remaining variables will be assumed to be Sommerfeld and so any asymptotic values for these must also be provided as above.
 
 ## Evolution parameters
 
 * `dt_multiplier` is the factor you need to multiply the level spatial step size `dx` to get the time step size `dt`. This is sometimes known as the CFL (Courant-Friedrichs-Lewy) or just Courant factor. For most GR problems, this will probably need to be less than 0.5 for stability and usually 0.25 is a reasonable choice.
 * `stop_time` is the coordinate time up to which the simulation is run.
 * `max_steps` is a cut-off for the maximum number of coarse time steps so that the program does not run out of control.
+* `max_spatial_derivative_order` defines the order of the spatial finite differencing stencils, and can be 4 or 6. The latter is probably required for obtaining high quality waveforms. (Note that the time evolution is always 4th order Kreiss-Oliger, and that the 6th order stencils will only be used for the evolution, and not diagnostics.)
 
 ### Gauge conditions for CCZ4/BSSN
 * The included CCZ4 class uses the following slicing condition:
