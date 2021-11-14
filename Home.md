@@ -14,7 +14,7 @@ You will need to follow the [[Getting started|Getting started]] part of the wiki
 
 * I have some experience in numerical relativity and want to understand how to use and amend the code for my research project
 
-You will probably still need to follow the compilation instructions in [[Getting started|Getting started]] before moving on to the sections on [[Doing physics with GRChombo | Doing physics with GRChombo]]. These pages only give a broad outline of the structure of the code and some basic suggestions on how to structure new examples. If you need further guidance you should [[Contact us | Contact us]], and we will do our best to help. (However, note that the informal GRChombo motto is "if you want it, you build it".) Please note our [[License | License]] and [[Citation | Citation]] guidance.
+You will probably still need to follow the compilation instructions in [[Getting started|Getting started]] before moving on to the sections on [[Doing physics with GRChombo | Doing physics with GRChombo]]. These pages only give a broad outline of the structure of the code and our design philosophy for how to add new examples. If you need further guidance you should [[Contact us | Contact us]], and we will do our best to help. (However, note that the informal GRChombo motto is "if you want it, you build it".) Please note our [[License | License]] and [[Citation | Citation]] guidance.
 
 DISCLAIMER: Whilst we have done our best to only include things which are well tested, we can't guarantee that everything works perfectly. Use of GRChombo is at your own risk!
 
