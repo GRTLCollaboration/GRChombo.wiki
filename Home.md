@@ -20,7 +20,7 @@ DISCLAIMER: Whilst we have done our best to only include things which are well t
 
 ## Contents
 
-* [[About GRChombo | About GRChombo]]
+* [[Home | Home]]
   * [[Capabilities | Capabilities]]
   * [[License | License]]
   * [[Citation | Citation]]
