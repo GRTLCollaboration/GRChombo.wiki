@@ -1,6 +1,6 @@
 ## Welcome to the GRChombo wiki!
 
-We have put together the following set of documentation which we hope will help you to get started using GRChombo.
+We have put together the following set of documentation which we hope will help you to get started using GRChombo. A contents bar should be shown on the left to allow you to browse the documentation.
 
 **Here are some suggestions on where to start depending on what you want to know:**
 
@@ -21,51 +21,3 @@ You will probably still need to follow the compilation instructions in [[Getting
 Please file an issue in GitHub detailing the exact version of the code you are using and provide sufficient detail for us to recreate the problem. You can also [[Contact us | Contact us]], but raising an issue is preferred if the problem is code related.
 
 **DISCLAIMER: Whilst we have done our best to only include things which are well tested, we can't guarantee that everything works perfectly. Use of GRChombo is at your own risk!**
-
-## Contents
-
-* [[Home | Home]]
-  * [[Capabilities | Capabilities]]
-  * [[License | License]]
-  * [[Citation | Citation]]
-  * [[Doxygen documentation | Doxygen documentation]]
-
-* [[Getting started|Getting started]]
-  * [[Prerequisites | Prerequisites]]
-  * [[Compiling Chombo | Compiling Chombo]]
-  * [[Compiling GRChombo | Compiling GRChombo]]
-  * [[Running examples | Running examples]]
-  * [[Running the BinaryBH example | Running the BinaryBH example]]
-  * [[Visualising outputs|Visualising outputs]]
-
-* [[Doing physics with GRChombo | Doing physics with GRChombo]]
-  * [[Existing examples | Existing examples]]
-  * [[Guide to parameters | Guide to parameters]]
-  * [[AMR and tagging | AMR and tagging]]
-  * [[Existing tools | Existing tools]]
-      * [[Initial Condition Solver | Initial Condition Solver]]
-      * [[Apparent horizon finder | Apparent horizon finder]]
-      * [[Extraction and integration | Extraction and integration]]
-  * [[Adding an example|Adding an example]]
-      * [[Structure of the code (aka where is everything?) | Structure of the code (aka where is everything?)]]
-      * [[A new Example folder | A new Example folder]]
-      * [[Hands on example with domain walls|Hands on example with domain walls]]
-      * [[Hands on example with Brill waves|Hands on example with Brill waves]]
-      * [[Additions to Source code | Additions to Source code]]
-      * [[Using Clang Format | Using Clang Format]]
-  * [[Updating your branches | Updating your branches]]
-  * [[Performance optimisation | Performance optimisation]]
-  * [[Convergence testing | Convergence testing]]
-
-* [[Tips and tricks|Tips and tricks]]
-  * [[Compilation FAQ|Compilation FAQ]]
-  * [[Debugging tools|Debugging tools]]
-  * [[Visualisation tips|Visualisation tips]]
-  * [[Useful resources|Useful resources]]
-
-* [[Contributing to GRChombo | Contributing to GRChombo]]
-  * [[Updating the code | Updating the code]]
-  * [[Updating the wiki | Updating the wiki]]
-  * [[Coding conventions | Coding conventions]]
-
-* [[Contact us | Contact us]]
