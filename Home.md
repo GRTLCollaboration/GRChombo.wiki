@@ -16,6 +16,10 @@ You will need to follow the [[Getting started|Getting started]] part of the wiki
 
 You will probably still need to follow the compilation instructions in [[Getting started|Getting started]] before moving on to the sections on [[Doing physics with GRChombo | Doing physics with GRChombo]]. These pages only give a broad outline of the structure of the code and our design philosophy for how to add new examples. If you need further guidance you should [[Contact us | Contact us]], and we will do our best to help. (However, note that the informal GRChombo motto is "if you want it, you build it".) Please note our [[License | License]] and [[Citation | Citation]] guidance.
 
+* I use GRChombo and I want to report a bug
+
+Please file an issue in GitHub detailing the exact version of the code you are using and provide sufficient detail for us to recreate the problem. You can also [[Contact us | Contact us]], but raising an issue is preferred if the problem is code related.
+
 DISCLAIMER: Whilst we have done our best to only include things which are well tested, we can't guarantee that everything works perfectly. Use of GRChombo is at your own risk!
 
 ## Contents
