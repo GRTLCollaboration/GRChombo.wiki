@@ -28,11 +28,11 @@ This in turn inherits most of the functionality from:
 
 Logically, all of the files related to level 1:BinaryBH should be in the specific Example folder [Examples/BinaryBH](https://github.com/GRChombo/GRChombo/tree/main/Examples/BinaryBH). However, there are a few exceptions:
 
-- The initial data class BinaryBH is considered sufficiently general to be included in the `Source` code of GRChombo rather than in the Example folder itself, so it is in [Source/InitialConditions/BlackHoles](https://github.com/GRChombo/GRChombo/tree/main/Source/InitialConditions/BlackHoles). For matter classes it is more likely that you will want to put the initial condition code in the Example folder itself, as it is more likely to be problem specific (as in [InitialScalarData](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/InitialScalarData.hpp) ).
+- The initial data class BinaryBH is considered sufficiently general (ie, it will be used in many examples *without modification*) to be included in the `Source` code of GRChombo rather than in the Example folder itself, so it is in [Source/InitialConditions/BlackHoles](https://github.com/GRChombo/GRChombo/tree/main/Source/InitialConditions/BlackHoles). For matter classes it is more likely that you will want to put the initial condition code in the Example folder itself, as it is more likely to be problem specific (as in [InitialScalarData](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/InitialScalarData.hpp) ).
 
-- Similarly many functions related to evolving the black holes, and tracking their punctures, are generally useful enough to be in `Source. See in particular the [Source/BlackHoles folder](https://github.com/GRChombo/GRChombo/tree/main/Source/BlackHoles).
+- Similarly many functions related to evolving the black holes, and tracking their punctures, are generally useful enough to be in `Source`. See in particular the [Source/BlackHoles folder](https://github.com/GRChombo/GRChombo/tree/main/Source/BlackHoles).
 
-- We often include tagging criteria in the Source code as they are reusable in many examples. See the [Source/TaggingCriteria folder](https://github.com/GRChombo/GRChombo/tree/main/Source/TaggingCriteria).
+- We often include tagging criteria in the Source code as they are reusable in many examples and provide a useful library of examples. See the [Source/TaggingCriteria folder](https://github.com/GRChombo/GRChombo/tree/main/Source/TaggingCriteria).
 
 Logically, all of the files related to level 2:GRChombo should be in the GRChombo/Source folder. However, there are exceptions:
 
@@ -41,8 +41,41 @@ Logically, all of the files related to level 2:GRChombo should be in the GRChomb
 
 Logically, all of the files related to level 3:Chombo should be in the Chombo/src folder. However, there are exceptions:
 
-- The ChomboParameters class is 
+- The SetupFunctions and ChomboParameters classes are included in [Source/GRChomboCore](https://github.com/GRChombo/GRChombo/blob/main/Source/GRChomboCore) as we have made some changes to the Chombo setup to suit our applications.
 
 - The AMRInterpolator (see [[Extraction and integration | Extraction and integration]]) is a functionality that logically belongs to the Chombo code, but it didn't exist, so we wrote it and it lives in [GRChombo/Source/AMRInterpolator](https://github.com/GRChombo/GRChombo/tree/main/Source/AMRInterpolator).
 
-- The BoundaryConditions code is a functionality that logically belongs to the Chombo code, but it didn't exist in the form we wanted, so we wrote our own and it lives in [GRChombo/Source/GRChomboCore/BoundaryConditions.cpp](https://github.com/GRChombo/GRChombo/blob/main/Source/GRChomboCore/BoundaryConditions.cpp).
+- The BoundaryConditions code is a functionality that logically belongs to the Chombo code, but it didn't exist in the form we wanted, so we wrote our own and it lives in [GRChombo/Source/GRChomboCore](https://github.com/GRChombo/GRChombo/blob/main/Source/GRChomboCore/BoundaryConditions.cpp).
+
+Note that the main Chombo file is AMR.cpp, which controls the overall program flow. You don't really need to understand this file - you can just trust it will use the functions you give it in your Example Level file at the right moment, but if you want to really understand what is going on it is worth taking a quick look. If your question is "when and why is my code doing this step?" the answer probably lies in here somewhere. 
+
+## Hooks and virtual functions
+
+Each part of the Chombo/GRChombo/BinaryBH Hierarchy has some awareness of the part above and below it. This is provided by, for example, AMRLevel providing a virtual function that does nothing, but gets overwritten in GRAMRLevel. Functions may also provide hooks for certain actions, again defined via overwriting virtual functions, at certain points.
+
+Example: 
+
+Go to [AMR.cpp](https://github.com/GRChombo/Chombo/blob/main/lib/src/AMRTimeDependent/AMR.cpp) and look for the calls to the postTimeStep function on each level, i.e. `m_amrlevels[ilev]->postTimeStep()`. Notice how they happen in a loop over all levels `ilev` of the hierarchy. This is used to tell each Level to do something after its final update at each timestep (ie, after synchronisation).
+
+Now go and find the the AMRLevel::posttimestep() function in Chombo's [AMRLevel.H](https://github.com/GRChombo/Chombo/blob/main/lib/src/AMRTimeDependent/AMRLevel.H). It does nothing. 
+
+Now look at [GRAMRLevel](https://github.com/GRChombo/GRChombo/blob/main/Source/GRChomboCore/GRAMRLevel.cpp) and find its postTimeStep function. This overwrites the virtual function in AMRLevel, so now the function does some coarse to fine averaging, and enforces the boundary conditions. It also contains a call to another virtual function `specificPostTimeStep()`, which is again just a blank virtual function - find it in [GRAMRLevel.hpp](https://github.com/GRChombo/GRChombo/blob/main/Source/GRChomboCore/GRAMRLevel.hpp).
+
+Now look at [BinaryBHLevel](https://github.com/GRChombo/GRChombo/blob/main/Examples/BinaryBH/BinaryBHLevel.cpp). You should find the function `BinaryBHLevel::specificPostTimeStep()` here, which overwrites the virtual one in GRAMRLevel and does some calculations and outputs. Now you know where it will be called in the whole AMR process, and in what order in the levels.
+
+This kind of exciting detective work is often required for finding the connections between functions. The command `grep` is your friend here.
+
+## A note on AMR (GRAMR/BHAMR) versus AMRLevel (GRAMRLevel/BinaryBHLevel)
+
+This is a key point which most users fail to grasp initially, and even experienced users mess up. It is always worth some extra thinking time, and probably also some outputting to check what is going on matches what you meant to do. (Don't ever feel ashamed to add a line `pout() << "I am here doing X on level " << m_level << endl;` to the code.)
+
+AMR controls the program flow for the entire hierarchy - it knows that, for example, 6 levels of refinement exist, with the coarsest level having a certain value of `dx`, etc.
+
+AMRLevel is then a class that exists for each of these six levels. So there are 6 copies of this that get called in turn, in an order that is determined by the AMR class. Any instructions in an AMRLevel class will happen on each level in turn, and won't affect the other levels unless you explicitly ask them to talk to each other. Usually they only know and can access data on the levels above and below them, but they can appeal to the AMR class for wider control (this is required to use the AMRInterpolator, for example). 
+
+So, for example, if you write in the postTimeStep() function a command to write out `"hello world"`, in the pout files, you will get this output on every level of the hierarchy, after each of its timesteps. This will be a lot of output.
+
+If instead you want something to *only* happen on the coarsest level, you will need to bracket it by an if statement that requires `if(m_level == 0){}'. An example of this is something like writing out a diagnostic. You don't want this to happen 6 times.
+
+If you want something to happen on *every* level but *only on every coarsest timestep*, you need to have an if statement that checks the timestep is a multiple of the coarsest one, i.e. ``if(at_level_timestep_multiple(0))`` as in the BinaryBHLevel. An example of this is something like calculating the values of a diagnostic variable across the whole grid (ie, on every level) for output only on the coarsest timestep. It would of course not crash the code to call this on every level timestep, but it would be a waste of computing time since it would only be output once, whereas on the 6th level there will be 2^6 timesteps (and therefore 2^6 calculating of the diagnostic) in between the output, which only relies on the final calculation of the values.
+
