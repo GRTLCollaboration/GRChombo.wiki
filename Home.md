@@ -2,11 +2,26 @@
 
 We have put together the following set of documentation which we hope will help you to get started using GRChombo.
 
+Here are some suggestions on where to start depending on what you want to know:
+
+* I want to know if GRChombo is the right code for my research project
+
+The current capabilities of the GRChombo code are detailed on the page [[Capabilities | Capabilities]]. There are more detailed descriptions of some key features in [[Existing tools | Existing tools]].
+
+* I want to know how to compile and run some examples, like a binary black hole merger
+
+You will need to follow the [[Getting started|Getting started]] part of the wiki. It is designed to be worked through sequentially and assumes only a basic knowledge of the command line. Note that although some guidance on laptop compilation is given, to run any kind of meaningful example you will need access to a high performance computing cluster.
+
+* I have some experience in numerical relativity and want to understand how to use and amend the code for my research project
+
+You will probably still need to follow the compilation instructions in [[Getting started|Getting started]] before moving on to the sections on [[Doing physics with GRChombo | Doing physics with GRChombo]]. These pages only give a broad outline of the structure of the code and some basic suggestions on how to structure new examples. If you need further guidance you should [[Contact us | Contact us]], and we will do our best to help. (However, note that the informal GRChombo motto is "if you want it, you build it".)
+
 DISCLAIMER: Whilst we have done our best to only include things which are well tested, we can't guarantee that everything works perfectly. Use of GRChombo is at your own risk!
 
 ## Contents
 
 * [[About GRChombo | About GRChombo]]
+  * [[Capabilities | Capabilities]]
   * [[License | License]]
   * [[Citation | Citation]]
   * [[Doxygen documentation | Doxygen documentation]]
