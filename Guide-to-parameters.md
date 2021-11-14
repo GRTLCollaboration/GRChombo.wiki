@@ -1,8 +1,6 @@
 Although many of the parameters in the `params.txt` file are self explanatory and commented, this page aims to provide a comprehensive description of all the non-problem-specific parameters available in the existing examples.
 A useful pdf guide on this topic from the latest GRChombo training day can be found in [[Useful resources | Useful resources]].
 
-More detailed information about load balancing using the grid parameters is provided on the [[performance optimisation | Performance optimisation]] page. These parameters are essential for using computing time efficiently, so this is highly recommended reading!
-
 For the purposes of this page, we will refer to the [params.txt](https://github.com/GRChombo/GRChombo/blob/main/Examples/BinaryBH/params.txt) in the current BinaryBH example. See also [[Running the BinaryBH example|Running the BinaryBH example]].
 
 ## Checking parameters are sensible
@@ -12,6 +10,8 @@ A useful feature in GRChombo is the ability to run a quick check on the validity
 This is done by passing the -check_params flag i.e. by running something like the following command:
 
 `mpiexec /path/to/exec.ex /path/to/params.txt -check_params`
+
+Note that the checks mostly just ensure that the simulation will run and in particular don't tell you if you are doing something very inefficient with regard to the parallelisation of the run. More detailed information about load balancing using the grid parameters is provided on the [[performance optimisation | Performance optimisation]] page. These parameters are essential for using computing time efficiently, so this is highly recommended reading!
 
 ## Updating parameters during a run
 
