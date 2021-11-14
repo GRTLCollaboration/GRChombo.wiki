@@ -4,8 +4,6 @@ We have put together the following set of documentation which we hope will help 
 
 DISCLAIMER: Whilst we have done our best to only include things which are well tested, we can't guarantee that everything works perfectly. Use of GRChombo is at your own risk!
 
-**UPDATE: A new update on 2 July 2020 will exceptionally break old code - please see [[this page | Updating old Examples for Diagnostic Variables changes]] for details.**
-
 ## Contents
 
 * [[About GRChombo | About GRChombo]]
