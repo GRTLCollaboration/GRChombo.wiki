@@ -20,4 +20,4 @@ Further details can be found at the [[Apparent horizon finder | Apparent horizon
 
 This tool is currently located in [Experimental Tools](https://github.com/GRChombo/Experimental_tools).
 
-Further details can be found on the [[Initial Condition Solver] | [Initial Condition Solver]] wiki page.
+Further details can be found on the [[Initial Condition Solver | [Initial Condition Solver]] wiki page.
