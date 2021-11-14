@@ -8,6 +8,8 @@ We have put together the following set of documentation which we hope will help 
 
 The current capabilities of the GRChombo code are detailed on the page [[Capabilities | Capabilities]]. There are more detailed descriptions of some key features in [[Existing tools | Existing tools]]. Note that GRChombo is not designed to be used as a "black box" numerical relativity code - you will need to be willing to take time to understand how the code works, and to write new tools for your specific application if required. The code is designed so as to be easy and robust to adapt to new problems, but that adaptability inevitability comes at a cost in terms of simplicity of use. 
 
+*If you are a supervisor planning to ask your student to work with GRChombo, please consider whether you have sufficient background in numerical relativity and C++ coding to support them properly. We are unable to provide in depth support and whilst we have done our best to make it accessible, the code is far from straightforward for new users, especially those without an HPC background.*
+
 * *I want to know how to compile and run some examples to see how it works, like a binary black hole merger*
 
 You will need to follow the [[Getting started|Getting started]] part of the wiki. It is designed to be worked through sequentially and assumes only a basic knowledge of the command line. at the level of a new PhD student (we've all been there...). Note that although some guidance on laptop compilation is given, to run any kind of meaningful example you will need access to a high performance computing cluster.
