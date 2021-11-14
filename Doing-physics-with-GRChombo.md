@@ -21,7 +21,8 @@ This section contains the following:
 5. A description of how to make a new Example and/or Source code, including hands on examples for certain cases.
   * [[Adding an example|Adding an example]]
 
-6. Details of the latest updates to help you keep your code up to date
+6. Details of the latest updates to help you keep your code up to date, and use of clang format to keep your code tidy 
+  * [[Using Clang Format | Using Clang Format]]
   * [[Updating your branches | Updating your branches]]
 
 7. A section with tips on optimising performance, in particular by achieving good load balancing
