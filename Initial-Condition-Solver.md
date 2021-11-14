@@ -6,7 +6,7 @@ Adding to the explanation below, some slides from a recent meeting (April 2020) 
 
 ## What is it?
 
-Any arbitrarily chosen data for the metric and sources will not necessarily be physical. The purpose of the initial condition solver is to generate data which is consistent with the Hamiltonian and Momentum constraints of GR.
+Any arbitrarily chosen data for the metric and sources will not necessarily be physical. The purpose of the initial condition solver is to generate data which is consistent with the Hamiltonian (and Momentum) constraints of GR.
 
 ## What does it do?
 
