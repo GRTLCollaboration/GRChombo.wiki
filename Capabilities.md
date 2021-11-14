@@ -1,0 +1,3 @@
+# GRChombo capabilities
+
+GRChombo can do...
