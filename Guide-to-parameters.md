@@ -17,7 +17,7 @@ Note that the checks mostly just ensure that the simulation will run and in part
 
 Most parameters can in principle be updated on restart from checkpoint, except those related to the Grid Setup and any initial conditions (which obviously require a restart from t=0). 
 
-However, one should take care when updating `block_factor` and `max_grid_size` as this can cause issues with regridding at later times (usually seen as the boxes becoming "stuck" at certain positions). Also changing the gauge or dissipation parameters will generally cause unphysical transients and so is not recommended.
+However, one should take care when updating `block_factor` and `max_grid_size` as this can cause issues with regridding at later times (usually seen as the boxes becoming "stuck" at certain positions). Also changing the gauge or dissipation parameters will generally cause unphysical transients and so is not recommended (although we do not prohibit it).
 
 ## Specific parameters
 
