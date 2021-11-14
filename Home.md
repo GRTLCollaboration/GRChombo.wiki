@@ -2,7 +2,7 @@
 
 We have put together the following set of documentation which we hope will help you to get started using GRChombo.
 
-Here are some suggestions on where to start depending on what you want to know:
+*Here are some suggestions on where to start depending on what you want to know:*
 
 * I want to know if GRChombo is the right code for my research project
 
