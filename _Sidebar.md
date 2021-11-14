@@ -3,6 +3,7 @@
 * [[Home|Home]]
 
 * [[About GRChombo | About GRChombo]]
+  * [[Capabilities | Capabilities]]
   * [[License | License]]
   * [[Citation | Citation]]
   * [[Doxygen documentation | Doxygen documentation]]
