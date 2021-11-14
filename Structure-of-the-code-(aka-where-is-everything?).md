@@ -20,16 +20,29 @@ This inherits most of the functionality from:
 
 This in turn inherits most of the functionality from:
 
-3. Chombo - overall program flow relevant to any hyperbolic initial value problem - key classes: AMR, AMRLevel, ChomboParameters . (See also most of the contents of the `src/AMRTimeDependent` folder.)
+3. Chombo - overall program flow relevant to any hyperbolic initial value problem with AMR - key classes: AMR, AMRLevel, ChomboParameters . (See also most of the contents of the `src/AMRTimeDependent` folder.)
 
    The functions that are specified at this level include things like setting up the initial AMR hierarchy and performing the AMR regridding and performing the Runge-Kutta update.
 
 ## Where to find the files
 
-Logically, all of the files related to level 1:KerrBH should be in the specific Example folder. However, there are exceptions:
+Logically, all of the files related to level 1:BinaryBH should be in the specific Example folder [Examples/BinaryBH](https://github.com/GRChombo/GRChombo/tree/main/Examples/BinaryBH). However, there are a few exceptions:
 
-- The initial data class BinaryBH is considered sufficiently general to be 
+- The initial data class BinaryBH is considered sufficiently general to be included in the `Source` code of GRChombo rather than in the Example folder itself, so it is in [Source/InitialConditions/BlackHoles](https://github.com/GRChombo/GRChombo/tree/main/Examples/BinaryBH](https://github.com/GRChombo/GRChombo/tree/main/Source/InitialConditions/BlackHoles). For matter classes it is more likely that you will want to put the initial condition code in the Example folder itself, as it is more likely to be problem specific (as in [InitialScalarData](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/InitialScalarData.hpp)).
+
+- Similarly many functions related to evolving the black holes, and tracking their punctures, are generally useful enough to be in `Source. See in particular the [Source/BlackHoles folder](https://github.com/GRChombo/GRChombo/tree/main/Source/BlackHoles).
+
+- We often include tagging criteria in the Source code as they are reusable in many examples. See the [Source/TaggingCriteria folder](https://github.com/GRChombo/GRChombo/tree/main/Source/TaggingCriteria).
 
 Logically, all of the files related to level 2:GRChombo should be in the GRChombo/Source folder. However, there are exceptions:
 
-- 
+- Some of the Example specific code is in here too if it is sufficiently general in use, as discussed above.
+- Some functions that logically belong in Chombo are here too, as discussed below.
+
+Logically, all of the files related to level 3:Chombo should be in the Chombo/src folder. However, there are exceptions:
+
+- The ChomboParameters class is 
+
+- The AMRInterpolator (see [[Extraction and integration | Extraction and integration]]) is a functionality that logically belongs to the Chombo code, but it didn't exist, so we wrote it and it lives in [GRChombo/Source/AMRInterpolator](https://github.com/GRChombo/GRChombo/tree/main/Source/AMRInterpolator).
+
+- The BoundaryConditions code is a functionality that logically belongs to the Chombo code, but it didn't exist in the form we wanted, so we wrote our own and it lives in [GRChombo/Source/GRChomboCore/BoundaryConditions.hpp](https://github.com/GRChombo/GRChombo/blob/main/Source/GRChomboCore/BoundaryConditions.hpp).
