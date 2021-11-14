@@ -38,7 +38,7 @@ Note, however, that for fluids one would need to implement flux conservative sch
 
 * Initial condition solver for the Hamiltonian constraint - see [[Initial Condition Solver | Initial Condition Solver]].
 
-* ADM masses and momenta - these are the subject of a PR in the branch feature/adm_mass.
+* ADM masses and momenta - these are the subject of a PR in the branch [feature/adm_mass](https://github.com/GRChombo/GRChombo/pull/121).
 
 ## Forthcoming features
 
