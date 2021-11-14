@@ -223,3 +223,7 @@ _Action required for PunctureTracker. See below._
      ```
   This should be preferred over the previous method of inputting the full UserVariables vector, although that remains supported for
   now.
+
+###  Update for Diagnostic Variables [#119](https://github.com/GRChombo/GRChombo/pull/119)
+
+Note that this update on 2 July 2020 exceptionally broke old code - please see [[this page | Updating old Examples for Diagnostic Variables changes]] for details.
