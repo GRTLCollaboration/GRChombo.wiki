@@ -22,7 +22,7 @@ This in turn inherits most of the functionality from:
 
 3. Chombo - overall program flow relevant to any hyperbolic initial value problem with AMR - key classes: AMR, AMRLevel, ChomboParameters . (See also most of the contents of the `src/AMRTimeDependent` folder.)
 
-   The functions that are specified at this level include things like setting up the initial AMR hierarchy and performing the AMR regridding and performing the Runge-Kutta update.
+   The functions that are specified at this level include things like setting up the initial AMR hierarchy and performing the AMR regridding and the Runge-Kutta update.
 
 ## Where to find the files
 
