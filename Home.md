@@ -1,6 +1,6 @@
 ## Welcome to the GRChombo wiki!
 
-We have put together the following set of documentation which we hope will help you to get started using GRChombo. A contents bar should be shown on the right hand side of the wiki to help you navigate the documentation.
+We have put together the following set of documentation which we hope will help you to get started using GRChombo. A contents bar should be shown on the right hand side of the wiki (or below if you are on a small screen) to help you navigate the documentation.
 
 **Here are some suggestions on where to start depending on what you want to know:**
 
