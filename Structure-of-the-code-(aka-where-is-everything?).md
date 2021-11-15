@@ -37,7 +37,7 @@ Logically, all of the files related to level 1:BinaryBH should be in the specifi
 Logically, all of the files related to level 2:GRChombo should be in the GRChombo/Source folder. However, there are exceptions:
 
 - Some of the Example specific code is in here too if it is sufficiently general in use, as discussed above.
-- Some functions that logically belong in Chombo are here too, as discussed below.
+- Some functions that morally belong in Chombo are here too, as discussed below.
 
 Logically, all of the files related to level 3:Chombo should be in the Chombo/src folder. However, there are exceptions:
 
