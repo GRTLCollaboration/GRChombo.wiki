@@ -79,4 +79,6 @@ If instead you want something to *only* happen once every coarse time-step, you 
 
 If you want something to happen on *every* level but *only at a time which is a multiple of the coarsest timestep*, you need to have an if statement that requires this, i.e. ``if(at_level_timestep_multiple(0))`` as in the BinaryBHLevel. An example of this is something like calculating the values of a diagnostic variable across the whole grid (ie, we need the calculation done for data on every level), where we plan to output only on the coarsest timestep. It would of course not crash the code to call this on every level postTimeStep, but it would be a big waste of computing time since the diagnostic would only be output once, whereas on the 6th level there will be 2^6 timesteps (and therefore 2^6 -1 redundant calculations of the diagnostic) in between the outputs. 
 
-Getting this wrong can significantly slow down the code, and can be a source of incorrect results where, for example, finest level data is not updated before output.
+Getting this wrong can significantly slow down the code, and can be a source of incorrect results where, for example, finest level data is not updated before output. 
+
+If you use the code a lot, at some point you will get it wrong, despite having now been warned about it. But at least it will make you feel less bad to know that others have done the same.
