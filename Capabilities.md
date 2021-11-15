@@ -18,7 +18,7 @@ Note, however, that for fluids one would need to implement flux conservative sch
 
 * Boundary conditions - GRChombo supports
     - periodic boundary conditions, 
-    - non periodic boundary conditions that allow outgoing waves (Sommerfeld), extrapolation at linear and zeroth order, and the enforcement of reflective symmetries (ie, because the domain is symmetric in x -> -x).
+    - non periodic boundary conditions that allow outgoing waves (Sommerfeld), extrapolation at linear and zeroth order, and the enforcement of reflective symmetries (e.g., because the domain is symmetric in x -> -x).
 
 * Finite differencing scheme - the code currently supports both 4th order and 6th order finite differencing in space. The latter has been found to be necessary for high fidelity BH waveforms. Time updates always use the 4th order Runge-Kutta scheme.
 
@@ -26,7 +26,7 @@ Note, however, that for fluids one would need to implement flux conservative sch
 
 * Diagnostics
 
-    - Tools for extraction of values at a given point on the grid and integration over surfaces - See [[Extraction and integration | Extraction and integration]]. Note that these tools take account of the AMR hierarchy and select data from the highest resolution grid. They also perform an interpolation at up to 4th order where the point does not fall exactly on grid point.
+    - Tools for extraction of values at a given point on the grid and integration over surfaces - See [[Extraction and integration | Extraction and integration]]. Note that these tools take account of the AMR hierarchy and select data from the highest resolution grid. They also perform an interpolation at up to 4th order where the point does not fall exactly at a cell centre.
 
     - Weyl scalar calculation and extraction - this is implemented both with and without matter contributions. See the BinaryBH example for a typical usage. Note that Cauchy Characteristic Extraction of gravitational waves is not currently implemented.
 
