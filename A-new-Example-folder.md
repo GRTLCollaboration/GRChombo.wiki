@@ -205,3 +205,7 @@ Note that this command will save `phi` into the n-th entry in the output state `
     };
 
 **Note that there is nothing that explicitly checks that the initial conditions that are input satisfy the constraint equations ** (although you can of course calculate the violation on the grid and output it in checkpoints). It is therefore up to you to use sensible and consistent initial conditions - i.e. something that satisfies the constraints. Usually if you do not, the code will crash after several timesteps. (See the [[Initial Condition Solver | Initial Condition Solver]].)
+
+### Next steps
+
+Now we need to write the classes that we called in ScalarFieldLevel.cpp above: MatterCCZ4RHS, MatterConstraints, ScalarField and Potential. These are functions that will be more widely used than just for this one example, and so they will live in the Source folder. They are discussed in [[Additions to Source code | Additions to Source code]].
