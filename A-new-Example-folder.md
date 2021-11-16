@@ -16,7 +16,7 @@ A new executable is created by changing references to “KerrBH” to “ScalarF
 
 The updates below should result in an identical executable, but simply one with a new name. It is useful to check that the code still compiles and runs after this step. Here we describe briefly the function of each file in which naming changes were required.
 
-### GNUmakefile
+### [GNUmakefile](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/GNUmakefile)
 
 This tells the compiler where to find the included files and what the name of the executable will start with when the `make all` command is executed. Thus `ebase` was changed and `src_dirs` was updated to include the new libraries that would be needed for the problem (in this case the folder Matter.)
 
@@ -25,7 +25,7 @@ This tells the compiler where to find the included files and what the name of th
     src_dirs := $(GRCHOMBO_SOURCE)/Matter   \
                 etc
 
-### Main_ScalarField.cpp
+### [Main_ScalarField.cpp](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/Main_ScalarField.cpp)
 
 This contains the main() function and the function which runs the AMR object (which controls the setup and running of the evolution on the AMR grid). We needed to amend the includes to include the right Level file (see later)
 
@@ -37,7 +37,7 @@ And update the code for the template to the DefaultLevelFactory and its naming:
     ...
     setupAMRObject(amr, scalar_field_level_fact);
 
-### ScalarFieldLevel.cpp
+### [ScalarFieldLevel.cpp](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/ScalarFieldLevel.cpp)
 
 This is the file in which the key problem specific tasks are included, and the main one you will need to edit. There is also an .hpp header file where some of the functions and aliases are defined. 
 
@@ -70,7 +70,7 @@ To put in new physical routines, one must update the ScalarFieldLevel.cpp file, 
 
 We also need to update the parameters and evolution variables, and add some auxiliary functions, including initial conditions.
 
-### ScalarFieldLevel.cpp
+### [ScalarFieldLevel.cpp](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/ScalarFieldLevel.cpp)
 
 This file tells Chombo which problem specific routines to run at each stage in the evolution. Three problem specific functions *need* to be defined in this class for the code to work:
 
@@ -95,22 +95,23 @@ We updated the initial conditions to use a newly created initial condition class
 
     BoxLoops::loop(InitialScalarData(m_p.initial_params, m_dx), m_state_new, m_state_new, FILL_GHOST_CELLS);
 
-The BoxLoops namespace basically tells the computer to go through all the cells in the grid on this Level and call the compute function of InitialScalarData at each one. the first m_state_new is the input data, and the second m_state_new argument is the place where the output is written.
+The BoxLoops namespace basically tells the computer to go through all the cells in the grid on this Level and call the `compute` function of InitialScalarData at each one. The first argument passes the class from which the compute function will run, the second argument is the input data, and the third argument is the place where the output is written - in this case both the input and output data is `m_state_new` which holds the values of all the evolution variables at the current timestep.
 
-We updated the Constraints to use the new version including matter, before each plot, in prePlotLevel(). Note that we have to create instances of our potential and scalar field classes, to use as inputs.
+We updated the Constraints to use a new class MatterConstraints, which is templated over the matter type. We tell it that the matter type will be `ScalarFieldWithPotential`, and pass it an instance of that class which has an appropriate potential set. This will be calculated before each plot, in prePlotLevel().
 
     Potential potential(m_p.potential_params);
     ScalarFieldWithPotential scalar_field(potential);
     BoxLoops::loop(MatterConstraints<ScalarFieldWithPotential>(scalar_field, m_dx, m_p.G_Newton),
                                                         m_state_new, m_state_new, SKIP_GHOST_CELLS);
 
-
-Note how the matter_t object ScalarFieldWithPotential must also be specified in angular brackets. We have used typedef in the header file ScalarFieldLevel.hpp to define:
+Note that we have used typedef in the header file [ScalarFieldLevel.hpp](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/ScalarFieldLevel.hpp) to define:
 
     // Typedef for scalar field
     typedef ScalarField<Potential> ScalarFieldWithPotential;
 
-This avoids having to write ScalarField<Potential> as the template argument, so we can just write
+This avoids having to write ScalarField<Potential> and having a double template object with lots of angle brackets.
+
+We also update CCZ4RHS in the same way, so we have
 
     MatterCCZ4RHS<ScalarFieldWithPotential> my_ccz4_matter(scalar_field, 
                                                 m_p.ccz4_params, m_dx, m_p.sigma, m_p.formulation, m_p.G_Newton); 
@@ -120,26 +121,33 @@ Finally, we add in a new tagging function [FixedGridsTaggingCriterion](https://g
     BoxLoops::loop(
         FixedGridsTaggingCriterion(m_dx, m_level, 2.0 * m_p.L, m_p.center), current_state, tagging_criterion);
 
-### SimulationParameters.hpp
+Clearly at this point we still need to write the classes Potential, ScalarField, MatterCCZ4RHS and MatterConstraints, but we can already think about how they might inherit from existing classes or use templating to make the code as reusable as possible. This will be discussed more in [[Additions to Source code|Additions to Source code]].
 
-We first needed to include the header files Potential.hpp and InitialScalarData.hpp so that the correct form for the structs is known.
-We added in all the problem specific parameters that we wanted to read in from the params.txt file, for example, to read in the scalar field amplitude for the initial conditions. This allows us to make changes to the inputs without recompiling the code.
+### [SimulationParameters.hpp](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/SimulationParameters.hpp)
+
+This file controls the read in of parameters from the parameter file, which will then be accessible as members of `m_p` in each Level class. Note that it inherits from `SimulationParametersBase.hpp`, which reads in the majority of parameters which are used in GR simulations. So this file is for problem specific parameters only.
+
+Here we first needed to include the header files `Potential.hpp` and `InitialScalarData.hpp` so that the correct form for the structs is known.
+
+We added in all the problem specific parameters that we wanted to read in from the `params.txt` file, for example, the initial conditions for the scalar field. This allows us to make changes to the initial conditions without recompiling the code.
+
+The variables are defined at the bottom:
 
     // Initial data for matter and potential
     double G_Newton;
     InitialScalarData::params_t initial_params;
     Potential::params_t potential_params;
 
-and we must also implement the reading in of these params
+We must also implement the reading in of these params (nearer the top):
 
     pp.load("G_Newton", G_Newton, 1.0);
     etc
 
-These required input values must also be added to params.txt, unless defaults are set (but even then it is good practise to add a line in params.txt and comment it out so the existence of the param is evident).
+These required input values must also be added to `params.txt`, unless defaults are set (but even then it is good practise to add a line in params.txt and comment it out so the existence of the parameter is evident).
 
-### UserVariables.hpp
+### [UserVariables.hpp](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/UserVariables.hpp)
 
-We updated the enum to include the new fields phi and Pi after the CCZ4 vars
+We updated the enum to include the new field variables `phi` and `Pi` (the time derivative of phi) after the CCZ4 vars
 
     c_phi = NUM_CCZ4_VARS, // matter field added
     c_Pi,                  //(minus) conjugate momentum
@@ -149,35 +157,42 @@ and in the namespace we add the strings
     "phi",
     "Pi"
 
-### DiagnosticVariables.hpp
+### [DiagnosticVariables.hpp](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/DiagnosticVariables.hpp)
 
-The diagnostic variables stayed as they were, but we could have added more here as for the evolution variables.
+The diagnostic variables stayed as they were, but we could have added more here as for the evolution variables, had we wanted to add specific outputs which are derived from evolution variables but not evolved, e.g. energy density.
 
-### InitialScalarData.hpp
+### [InitialScalarData.hpp](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/InitialScalarData.hpp)
 
 Initial conditions for the scalar field were written, to specify the values for phi and Pi across the grid at the start of the evolution.
 
-Note that this class is not templated over anything, as it is only done once at the start of the simulation, and is very problem specific.
+Note that this class is not templated over anything - it is highly specific to the problem and so unlikely to be reused without modification, and it clearly wouldn't make sense for a different matter type.
 
 This is a good example of how to write a new set of initial conditions. It should be relatively straightforward to copy. The keys steps are:
 
 1. Work out where you are on the grid
 
         Coordinates<data_t> coords(current_cell, m_dx, m_params.center);
-        data_t x = coords.x
+        data_t rr = coords.get_radius();
         etc
 
-2. Calculate the values you want based on the position
+   Note the use of `data_t` rather than `double` as the type of `rr` - this is a template name which allows vectorisation over the cells - basically data_t can either be a double or a vector of doubles depending on how we want to split up the grid. Any function that depends on `x` should be a data_t type since the grid is vectorised in the `x` direction. Note the difference with `y` and `z` dependent functions:
 
-        // calculate the field value
+      data_t x = coords.x;
+      double y = coords.y;
+      double z = coords.z;
+
+2. Calculate the value you want based on the position (note again it is a `data_t` type)
+
         data_t phi = m_params.amplitude *
                      (1.0 + 0.01 * rr2 * exp(-pow(rr / m_params.width, 2.0)));
 
-3. Save them into the output state
+3. Save the calculated variables into the correct output state
 
         // store the vars
         current_cell.store_vars(phi, c_phi);
         current_cell.store_vars(0.0, c_Pi);
+
+Note that this command will save `phi` into the n-th entry in the output state `m_state_new`, where n is the integer value of the `e_num` to which `c_phi` is set in UserVariables.hpp. The code will *not check if this is indeed the variable with the name phi*, so you need to make sure this is the case. A danger here is that if you accidentally set your output state to be `m_state_diagnostics`, clearly the n-th entry will *not* be `phi` (as it is not a diagnostic variable). Depending on whether a n-th diagnostic variable exists, the code may crash at runtime with a complaint about trying to access data that does not exist, or, which is worse, it may not complain at all and just write the value somewhere it should not.
 
 4. The header files provides a struct for input params which will be required for the initial conditions. This means they can be read in at runtime, rather than hard coded (which would mean that the code must be recompiled when they change).
 
@@ -189,4 +204,4 @@ This is a good example of how to write a new set of initial conditions. It shoul
         double width; //!< Width of bump in initial SF bubble
     };
 
-Note that there is nothing that explicitly checks that the initial conditions which are input satisfy the constraint equations (although you can of course calculate the violation on the grid and output it in checkpoints). But it is up to you to use sensible and consistent initial conditions. Usually if you do not, the code will crash after several timesteps.
+Note that there is nothing that explicitly checks that the initial conditions which are input satisfy the constraint equations (although you can of course calculate the violation on the grid and output it in checkpoints). It is therefore up to you to use sensible and consistent initial conditions - i.e. something that satisfies the constraints. Usually if you do not, the code will crash after several timesteps. (See the [[Initial Condition Solver | Initial Condition Solver]].)
