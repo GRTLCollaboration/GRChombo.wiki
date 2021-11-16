@@ -22,29 +22,29 @@ In addition, since one motivation for the work was to consider different self in
 
 You should look over the files and try to understand how they work. Some key points are noted below to guide you on the thought process, but the files themselves are heavily commented.
 
-### MatterCCZ4
+### MatterCCZ4RHS
 
-This class inherits from the CCZ4 class, which enables it to access the RHS update already implemented in the vacuum case. The benefit of inheriting, rather than rewriting the CCZ4 class, is clearly readability and modularity - should we wish to make a small amendment to the CCZ4 class (we spot a bug in one of the equations, for example), we only need to change the code in one place.
+This class inherits from the CCZ4RHS class, which enables it to access the RHS update already implemented in the vacuum case. The benefit of inheriting, rather than rewriting the CCZ4RHS class, is clearly readability and modularity - should we wish to make a small amendment to the CCZ4RHS class (we spot a bug in one of the equations, for example), we only need to change the code in one place.
 
-In order to make this code reusable for different matter types it was templated over a matter class, matter_t. This matter class must be able to compute the 3+1 components of the energy momentum (EM) tensor, and update the evolution of the matter fields, but these functions are specific to the matter class and thus not specified explicitly in MatterCCZ4.
+In order to make this code reusable for different matter types it was templated over a matter class, matter_t. This matter class must be able to compute the 3+1 components of the energy momentum (EM) tensor, and update the evolution of the matter fields, but these functions are specific to the matter class and thus not specified explicitly in MatterCCZ4RHS.
 
-The practical effect of this templating is that the class will not exist unless a matter type is specified in the angular brackets, for example, MatterCCZ4<ScalarField> would be specified so the compiler knows to build the class with matter_t = ScalarField.
+The practical effect of this templating is that the class will not exist unless a matter type is specified in the angular brackets, for example, MatterCCZ4RHS<ScalarField> would be specified so the compiler knows to build the class with matter_t = ScalarField.
 
 However, as we will see, ScalarField is itself templated over a Potential class, thus you will actually see
 
-    MatterCCZ4<ScalarField<> > //Default potential which sets V(\phi) = 0
+    MatterCCZ4RHS<ScalarField<> > //Default potential which sets V(\phi) = 0
 
 or
 
-    MatterCCZ4<ScalarField<Potential> > // User specified Potential class
+    MatterCCZ4RHS<ScalarField<Potential> > // User specified Potential class
 
-The compute function (which is what is called on each cell in the box) computes the rhs from CCZ4 for the CCZ4 variables, and then adds the changes to these resulting from the presence of the matter components, for any given energy momentum tensor. It then requests that the matter_t class adds in the rhs for the matter components (whatever they are).
+The compute function (which is what is called on each cell in the box by BoxLoops) computes the rhs from CCZ4 for the CCZ4 variables, and then adds the changes to these resulting from the presence of the matter components, for any given energy momentum tensor. It then requests that the matter_t class adds in the rhs for the matter components (whatever they are).
 
 ### ScalarField
 
 This is an example of a matter_t, which computes the energy momentum tensor for use in other classes. It also calculates the updates for the matter field variables phi and Pi, using the Klein Gordon equation in curved space, and specifies the struct for the matter variables.
 
-Again it is advisable to read through this class and try and understand the effect of each line. Most of the physics should be readily recognisable from Baumgarte & Shapiro Chapter 5. 
+Again it is advisable to read through this class and try and understand the effect of each line. Most of the physics should be readily recognisable from the Baumgarte & Shapiro Chapter 5 section on Scalar Fields. 
 
 It is templated over a potential which is defaulted to the DefaultPotential class. In this the self interaction potential of the field V(phi) is set to zero.
 
@@ -55,7 +55,3 @@ This class inherits from the CCZ4 constraints file, and simply adds in the contr
 It is thus also templated over a matter type matter_t, which in this case is ScalarField.
 
 Note that it allows the user to set the value of Newton's constant, which can be useful if one wishes to remove the backreaction of the field onto the metric, whilst still evolving the scalar field on a curved background, or evolve the scalar field with order 1 values, but adjust the physical density via the value of G.
-
-### PhiAndKTaggingCriterion
-
-We provide a new tagging criterion which is based on the gradients of the field phi and the trace of the extrinsic curvature K. See [[ AMR and tagging| AMR and tagging ]] for more details on tagging criteria.
