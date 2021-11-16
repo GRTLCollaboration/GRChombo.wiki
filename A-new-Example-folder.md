@@ -66,7 +66,7 @@ You should now check that everything still compiles and runs.
 
 ## Step 2: Updates to physical classes in Example/ScalarField folder
 
-To put these new routines together, one must update the ScalarFieldLevel.cpp file, which tells Chombo which problem specific routines to run at each stage in the evolution. Note that, as described in [[Structure of the code| Structure of the code (aka where is everything?)]] the overall program flow is specified in the AMR class which is a part of the Chombo code. At each stage there are hooks for users to enter physics specific routines, and it is these which are being specified in the ScalarFieldLevel class.
+To put in new physical routines, one must update the ScalarFieldLevel.cpp file, which tells Chombo which problem specific routines to run at each stage in the evolution. Note that, as described in [[Structure of the code| Structure of the code (aka where is everything?)]] the overall program flow is specified in the AMR class which is a part of the Chombo code. At each stage there are hooks for users to enter physics specific routines, and it is these which are being specified in the ScalarFieldLevel class.
 
 We also need to update the parameters and evolution variables, and add some auxiliary functions, including initial conditions.
 
