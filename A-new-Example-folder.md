@@ -1,6 +1,6 @@
 This page describes how to start marking a new example in GRChombo. You should have read [[Structure of the code| Structure of the code (aka where is everything?)]] before trying what follows.
 
-The first thing to do is to make a new Example folder in "Examples" for any case where the compiled code will differ from an existing Example (ie, not just a change in the parameters, but a change in the code). Normally you would start by duplicating the Example folder that is most similar to what you plan to do.
+The first thing to do is to make a new Example folder in "Examples" for any case where the compiled code will differ from an existing Example (ie, not just a change in the parameters, but a change in the actual compiled code). Normally you would start by duplicating the Example folder that is most similar to what you plan to do.
 
 As an example, we describe here the process of copying the KerrBH example to make the ScalarField example. This was quite a major change as it added a whole new matter class - often the changes required will be far fewer.
 
