@@ -1,4 +1,4 @@
-This page describes the addition of Source files relating to the ScalarField example. You should have read [[Structure of the code|Structure of the code]] and [[A new Example folder | A new Example folder]] before what follows.
+This page describes the addition of Source files relating to the ScalarField example. You should have read [[Structure of the code|Structure of the code (aka where is everything?)]] and [[A new Example folder | A new Example folder]] before what follows.
 
 If you are writing something that you or others are likely to reuse, it may be appropriate to write a new library file and put it into one of the Source folders.
 
@@ -12,7 +12,7 @@ Here we give some details on the Source files that were added for use in the Sca
 
 In this case, we wanted to update the bare CCZ4 equations for the vacuum case (with cosmological constant) to include a matter field. Many different types of matter are possible, but they result in the same update to the gravity field variables given the relevant Energy-Momentum (EM) tensor. In order to make the code reusable it was therefore sensible to split the update into two levels:
 
-* A class which, given a specific matter type matter_t (over which the class is templated), would calculate the relevant update (rhs) from the field equations. We called this MatterCCZ4. Clearly this needed to reuse a lot of the CCZ4 code, so it inherits from it.
+* A class which, given a specific matter type matter_t (over which the class is templated), would calculate the relevant update (rhs) from the field equations. We called this MatterCCZ4RHS. Clearly this needed to reuse a lot of the CCZ4RHS code, so it inherits from it.
 
 * A class for the matter type matter_t which would generate the EM tensor for the relevant matter type (in this case a scalar field), and also perform the correct evolution for the matter fields (in this case the evolution equations for phi and Pi which result from the Klein Gordon equation on a curved background).
 
@@ -22,7 +22,7 @@ In addition, since one motivation for the work was to consider different self in
 
 You should look over the files and try to understand how they work. Some key points are noted below to guide you on the thought process, but the files themselves are heavily commented.
 
-### MatterCCZ4RHS
+### [MatterCCZ4RHS](https://github.com/GRChombo/GRChombo/blob/main/Source/Matter/MatterCCZ4RHS.hpp)
 
 This class inherits from the CCZ4RHS class, which enables it to access the RHS update already implemented in the vacuum case. The benefit of inheriting, rather than rewriting the CCZ4RHS class, is clearly readability and modularity - should we wish to make a small amendment to the CCZ4RHS class (we spot a bug in one of the equations, for example), we only need to change the code in one place.
 
@@ -30,7 +30,7 @@ In order to make this code reusable for different matter types it was templated 
 
 The practical effect of this templating is that the class will not exist unless a matter type is specified in the angular brackets, for example, MatterCCZ4RHS<ScalarField> would be specified so the compiler knows to build the class with matter_t = ScalarField.
 
-However, as we will see, ScalarField is itself templated over a Potential class, thus you will actually see
+However, as we will see, ScalarField is itself templated over a [Potential](https://github.com/GRChombo/GRChombo/blob/main/Examples/ScalarField/Potential.hpp) class (which is included in the Example folder as it is problem specific), thus you will actually see
 
     MatterCCZ4RHS<ScalarField<> > //Default potential which sets V(\phi) = 0
 
@@ -38,17 +38,21 @@ or
 
     MatterCCZ4RHS<ScalarField<Potential> > // User specified Potential class
 
+or 
+
+   MatterCCZ4RHS<ScalarFieldWithPotential> // Uses the alias defined in ScalarFieldLevel.hpp
+
 The compute function (which is what is called on each cell in the box by BoxLoops) computes the rhs from CCZ4 for the CCZ4 variables, and then adds the changes to these resulting from the presence of the matter components, for any given energy momentum tensor. It then requests that the matter_t class adds in the rhs for the matter components (whatever they are).
 
-### ScalarField
+### [ScalarField](https://github.com/GRChombo/GRChombo/blob/main/Source/Matter/ScalarField.hpp)
 
 This is an example of a matter_t, which computes the energy momentum tensor for use in other classes. It also calculates the updates for the matter field variables phi and Pi, using the Klein Gordon equation in curved space, and specifies the struct for the matter variables.
 
 Again it is advisable to read through this class and try and understand the effect of each line. Most of the physics should be readily recognisable from the Baumgarte & Shapiro Chapter 5 section on Scalar Fields. 
 
-It is templated over a potential which is defaulted to the DefaultPotential class. In this the self interaction potential of the field V(phi) is set to zero.
+It is templated over a potential which is defaulted to the [DefaultPotential](https://github.com/GRChombo/GRChombo/blob/main/Source/Matter/DefaultPotential.hpp) class. In this the self interaction potential of the field V(phi) is set to zero.
 
-### MatterConstraints
+### [MatterConstraints](https://github.com/GRChombo/GRChombo/blob/main/Source/Matter/MatterConstraints.hpp)
 
 This class inherits from the CCZ4 constraints file, and simply adds in the contributions from the EM Tensor (for a given matter_t object) to the Hamiltonian and Momentum constraints. 
 
