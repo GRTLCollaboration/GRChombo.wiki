@@ -10,7 +10,7 @@ You can find more background about Brill waves in Miguel Alcubierre's book "Intr
 
 ## Coding 
 
-First, we prepare set some code up that we can manipulate. 
+First, we prepare to set some code up that we can manipulate. 
 
 * Get Fresh clone 
 
@@ -28,7 +28,7 @@ First, we prepare set some code up that we can manipulate.
     * a templated function over data_t called "compute" that takes as an argument Cell<data_t> current_cell
     * A constructor that takes an argument a_dx and writes it on m_dx
 
-    An example to start for this is : 
+    An example for the class described above: 
     
         #ifndef BRILLWAVE_HPP_
         #define BRILLWAVE_HPP_
