@@ -1,12 +1,12 @@
 This is a small tutorial to show how to change an already existing example. The
-prequisites for this are
+prerequisites for this are
 * You already compiled Chombo
 * Able to run and submit code on your computer/cluster
 * Know how to visualize data using visIT or other applications
 
 # Brill waves 
 
-Some more background information for Brill waves can be found in Miguel Alcubierre's book "Introduction to 3+1 Numerical Relativity" on page 395 in section 10.4.2. We will mostly follow their guidance, though for simplicity we instead solving for Psi we solve for chi. The result are not exactly the Brill waves as describe in the book, though that is not the aim of this exercise. 
+You can find more background about Brill waves in Miguel Alcubierre's book "Introduction to 3+1 Numerical Relativity" on page 395 in section 10.4.2. We will mostly follow their guidance, though, for simplicity, instead of solving Psi, we solve for chi. The result is not exactly the Brill waves described in the book, though that is not the aim of this exercise. 
 
 ## Coding 
 
