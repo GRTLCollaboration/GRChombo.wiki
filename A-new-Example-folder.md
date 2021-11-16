@@ -165,7 +165,7 @@ The diagnostic variables stayed as they were, but we could have added more here 
 
 Initial conditions for the scalar field were written, to specify the values for phi and Pi across the grid at the start of the evolution.
 
-Note that this class is not templated over anything - it is highly specific to the problem and so unlikely to be reused without modification, and it clearly wouldn't make sense for a different matter type.
+This class is not templated over anything - it is highly specific to the problem and so unlikely to be reused without modification, and it clearly wouldn't make sense for a different matter type.
 
 This is a good example of how to write a new set of initial conditions. It should be relatively straightforward to copy. The keys steps are:
 
@@ -175,7 +175,7 @@ This is a good example of how to write a new set of initial conditions. It shoul
         data_t rr = coords.get_radius();
         etc
 
-   Note the use of `data_t` rather than `double` as the type of `rr` - this is a template name which allows vectorisation over the cells - basically data_t can either be a double or a vector of doubles depending on how we want to split up the grid. Any function that depends on `x` should be a data_t type since the grid is vectorised in the `x` direction. Note the difference with `y` and `z` dependent functions:
+   Note the use of `data_t` rather than `double` as the type of `rr` - this is a template name which allows vectorisation over the cells - basically data_t can either be a double or a vector of doubles depending on how we want to split up the grid. Any function that depends on `x` should be a data_t type since the grid is vectorised in the `x` direction. There is a difference with `y` and `z` dependent functions:
 
       data_t x = coords.x;
       double y = coords.y;
@@ -192,7 +192,7 @@ This is a good example of how to write a new set of initial conditions. It shoul
         current_cell.store_vars(phi, c_phi);
         current_cell.store_vars(0.0, c_Pi);
 
-Note that this command will save `phi` into the n-th entry in the output state `m_state_new`, where n is the integer value of the `e_num` to which `c_phi` is set in UserVariables.hpp. The code will *not check if this is indeed the variable with the name phi*, so you need to make sure this is the case. A danger here is that if you accidentally set your output state to be `m_state_diagnostics`, clearly the n-th entry will *not* be `phi` (as it is not a diagnostic variable). Depending on whether a n-th diagnostic variable exists, the code may crash at runtime with a complaint about trying to access data that does not exist, or, which is worse, it may not complain at all and just write the value somewhere it should not.
+Note that this command will save `phi` into the n-th entry in the output state `m_state_new`, where n is the integer value of the `e_num` to which `c_phi` is set in UserVariables.hpp. **The code will not check if this is indeed the variable with the name phi**, so you need to make sure this is the case. A danger here is that if you accidentally set your output state to be `m_state_diagnostics`, clearly the n-th entry will *not* be `phi` (as it is not a diagnostic variable). Depending on whether a n-th diagnostic variable exists, the code may crash at runtime with a complaint about trying to access data that does not exist, or, which is worse, it may not complain at all and just write the value somewhere it should not.
 
 4. The header files provides a struct for input params which will be required for the initial conditions. This means they can be read in at runtime, rather than hard coded (which would mean that the code must be recompiled when they change).
 
@@ -204,4 +204,4 @@ Note that this command will save `phi` into the n-th entry in the output state `
         double width; //!< Width of bump in initial SF bubble
     };
 
-Note that there is nothing that explicitly checks that the initial conditions which are input satisfy the constraint equations (although you can of course calculate the violation on the grid and output it in checkpoints). It is therefore up to you to use sensible and consistent initial conditions - i.e. something that satisfies the constraints. Usually if you do not, the code will crash after several timesteps. (See the [[Initial Condition Solver | Initial Condition Solver]].)
+**Note that there is nothing that explicitly checks that the initial conditions that are input satisfy the constraint equations ** (although you can of course calculate the violation on the grid and output it in checkpoints). It is therefore up to you to use sensible and consistent initial conditions - i.e. something that satisfies the constraints. Usually if you do not, the code will crash after several timesteps. (See the [[Initial Condition Solver | Initial Condition Solver]].)
