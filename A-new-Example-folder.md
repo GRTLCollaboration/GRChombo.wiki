@@ -208,4 +208,4 @@ Note that this command will save `phi` into the n-th entry in the output state `
 
 ### Next steps
 
-Now we need to write the classes that we called in ScalarFieldLevel.cpp above: MatterCCZ4RHS, MatterConstraints, ScalarField and Potential. These are functions that will be more widely used than just for this one example, and so they will live in the Source folder. They are discussed in [[Additions to Source code | Additions to Source code]].
+Now we need to write the classes that we called in ScalarFieldLevel.cpp above: MatterCCZ4RHS, MatterConstraints, ScalarField (and its Potential input). These are functions that will be more widely used than just for this one example, and so they will live in the Source folder. They are discussed in [[Additions to Source code | Additions to Source code]].
