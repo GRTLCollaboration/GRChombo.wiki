@@ -75,13 +75,12 @@ First, we prepare to set some code up that we can manipulate.
         
 * Include this empty file in KerrBHLevel.cpp. Go to line 20 and substitute
 
-        #include "KerrBH.hpp"
+    #include "KerrBH.hpp"
 
 instead of 
 
     #include "BrillWave.hpp"
         
-
 * Next, change line 41 from
 
         make_compute_pack(SetValue(0.), KerrBH(m_p.kerr_params, m_dx));
@@ -255,6 +254,6 @@ and add the appropriate include.
  
         #include "ChiRelaxation.hpp"
 
-This should in theory give a spacetime that is consistent with GR, but the solver will take very long to give a good solution. It might need some further playing around to get a good quality spacetime. However, the idea of this guide was to introduce on how to change different parts of GRChombo, so we didn't spent much more time refining it. Feel free to add comments if you found good parameters for relaxation time/relaxation speed/max_level/maximum amplitude in q that will give a consistent simulation.
+These steps should give a spacetime consistent with GR, but the solver will take very long to provide a good solution (i.e., small hamiltonian constraint). It might need some further playing around to get a good quality spacetime. However, this guide's idea was to introduce how to change different parts of GRChombo, so we didn't spend much more time refining it. Feel free to add comments if you found suitable parameters for relaxation time/relaxation speed/max_level/maximum amplitude in q that will give a consistent simulation.
 
  
