@@ -73,11 +73,11 @@ First, we prepare to set some code up that we can manipulate.
     This is a simple initial data class that sets all values to zero.
 
         
-* Include this empty file in KerrBHLevel.cpp. Go to line 20 and substitute
+* Include this file in KerrBHLevel.cpp. Go to line 20 and replace
 
     #include "KerrBH.hpp"
 
-instead of 
+with 
 
     #include "BrillWave.hpp"
         
@@ -85,13 +85,13 @@ instead of
 
         make_compute_pack(SetValue(0.), KerrBH(m_p.kerr_params, m_dx));
         
-    with 
+    to 
     
         make_compute_pack(SetValue(0.), BrillWaveData(m_dx))
 
-* Best compile the code and check if everything compiles. (You can also run the code, but it will crash after the first step with all quantites zero)
+* Compile the code and check if everything compiles. (You can also run the code, but it will crash after the first step with all quantites being zero.)
 ----
-Now we can get started setting up the exact shape of the initial data we plan to then implement. 
+Now we can get started setting up the exact shape of the initial data we plan to implement. 
 
 * First we need coordinates that we can call. Add in the compute function
         
@@ -99,7 +99,7 @@ Now we can get started setting up the exact shape of the initial data we plan to
          ... 
         }
         
-    a intialisation of the coordinate class
+    an initialisation of the coordinate class
 
         Coordinates<data_t> coords(current_cell, m_dx);
             
@@ -110,9 +110,9 @@ Now we can get started setting up the exact shape of the initial data we plan to
         double z = coords.z;
         data_t rho2 = (x*x + y*y);
         
-    Note: We treat x differently on purpose (This is important for the optimising the code using vector operations)
+    Note: We treat x differently on purpose (This is important for code optimisation using vector operations).
         
-* We can now define variables needed for the Calculation 
+* We can now define variables needed for the calculation 
         
         data_t q; 
         data_t Psi4; // Psi to the power of four 
@@ -135,7 +135,7 @@ Now we can get started setting up the exact shape of the initial data we plan to
 
          q =  0.01 * rho2 * exp(-rho2-z*z);
 
-* We would need to Psi later on inside the code, for the moment we set it to one 
+* We would need to calculate Psi4 later on inside the code, for the moment we set it to one 
 
         Psi4 = 1;  
 
@@ -176,7 +176,7 @@ Now we can get started setting up the exact shape of the initial data we plan to
 
             BoxLoops::loop(ChiTaggingCriterion(m_dx), current_state, tagging_criterion);
             
-    to new fixed taggingcriterion 
+    to new fixed tagging criterion 
 
             const double L = 2.5;
             const std::array<double, CH_SPACEDIM> center = {0,0,0};
@@ -250,7 +250,7 @@ that will use the ChiRelaxation until time 2.5 with relaxation_speed of 0.01. To
                     $(GRCHOMBO_SOURCE)/InitialConditions/BlackHoles
 
 
-and add the appropriate include.
+and add the appropriate include
  
         #include "ChiRelaxation.hpp"
 
