@@ -6,19 +6,19 @@ Further details on the code, its developers and their work can be found on our w
 
 ## Current key features in the public code
 
-* Formulation of the Einstein Equations - GRChombo uses the standard BSSN formalism, with an option to turn on CCZ4 constraint damping if required. 
+* Formulation of the Einstein Equations - GRChombo uses the [CCZ4](https://inspirehep.net/literature/913488) formalism with constraint violation damping. The BSSN formulation can also be easily switched to.
 
 * Gauge choice - the moving puncture gauge is currently implemented to manage spacetime singularities, but the gauge class is templated over such that other gauges can be written to override this default choice.
 
 * Black hole spacetimes - the code supports binary data with two boosted, spinning black holes using Bowen-York initial data generated from a standalone version of the TwoPunctures code. The TwoPunctures code is kept in a [separate repository](https://github.com/GRChombo/TwoPunctures) for licensing reasons. Instructions are provided in the [README](https://github.com/GRChombo/GRChombo/blob/main/Examples/BinaryBH/README.md) explaining how to build the BinaryBH example with TwoPunctures. Code is provided to track the punctures and their paths can be plotted, but we do not have any explicit eccentricity reduction process so you will need to have initial data for circular orbits from another source if you require them (the set ups for common configurations can often be found in the literature, or by asking a friendly member of another NR code). 
 
-* Matter types - currently the only implemented matter types in the public code are complex and real scalar fields minimally coupled to gravity.
-It is straightforward in principle to adapt these to simulate other types of matter, provided that they can be described by fields with a value at each point on the grid, and a well defined evolution equation.
+* Matter types - currently the only implemented matter type in the public code is a real scalar field minimally coupled to gravity.
+It is straightforward in principle to adapt this to simulate other types of matter, provided that they can be described by fields with a value at each point on the grid, and a well defined evolution equation.
 Note, however, that for fluids one would need to implement flux conservative schemes and shock capturing tools. This has not yet been attempted, although the underlying code Chombo is well adapted to such methods.
 
 * Boundary conditions - GRChombo supports
-    - periodic boundary conditions, 
-    - non periodic boundary conditions that allow outgoing waves (Sommerfeld), extrapolation at linear and zeroth order, and the enforcement of reflective symmetries (e.g., because the domain is symmetric in x -> -x).
+    - periodic boundary conditions,
+    - non periodic boundary conditions that allow outgoing waves (Sommerfeld), holding the boundary values constant (static), extrapolation at linear and zeroth order, and the enforcement of reflective symmetries (e.g., because the domain is symmetric in x -> -x).
 
 * Finite differencing scheme - the code currently supports both 4th order and 6th order finite differencing in space. The latter has been found to be necessary for high fidelity BH waveforms. Time updates always use the 4th order Runge-Kutta scheme.
 
