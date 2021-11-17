@@ -17,28 +17,25 @@ by Vilenkin and Shellard in equation (3.1.2) and (3.1.3). All needed equations c
       git checkout b0606e8912e3b49e02962840e5c1c3ea50595735
 
 NOTE: We use a specific version of the code, to make sure this tutorial is up-to
-date. However, newer version of the code should not change fundamentally.
+date. However, it should also work with newer versions of the code (if it doesn't please let us know). 
+
 * Open InitialScalarData.hpp with your favourite text editor and change line 47 :
 
       data_t phi = m_params.amplitude * (1.0 + 0.01 * rr2 * exp(-pow(rr / m_params.width, 2.0)));
 
   to the profile of a domain wall
 
-      data_t phi = eta * tanh( pow(lambda/2.0, 0.5) * eta * x  );
-
-  and add before that all recommended values
-
+      data_t x = coords.x;
       data_t lambda = 10000;
       data_t eta = 0.01;
+      data_t phi = eta * tanh( pow(lambda/2.0, 0.5) * eta * x  );
 
-  and also get the x - coordinate from the coordinate class
-
-      data_t x = coords.x;
+  The first line gets the x - coordinate from the coordinate class, and the 2nd and 3rd lines define the parameters of the domain wall.
 
   NOTE: We write data_t instead of double since that allows us to speed our code up using vector registers.
 
-* For domain walls, we do also have to change the potential of the scalar field, which can be found in the file Potential.hpp.
-  Here we do have to change line 33
+* For domain walls, we also have to change the potential of the scalar field, which can be found in the file Potential.hpp.
+  Here we change line 33
 
       V_of_phi = 0.5 * pow(m_params.scalar_mass * vars.phi, 2.0);
 
@@ -46,7 +43,7 @@ date. However, newer version of the code should not change fundamentally.
 
       dVdphi = pow(m_params.scalar_mass, 2.0) * vars.phi;
 
-  to reflect the new potential mexican hat potential to :
+  to reflect the new potential Mexican hat potential to :
 
       V_of_phi = lambda / 4.0 * pow((vars.phi * vars.phi - eta*eta) , 2 );
       dVdphi = lambda * vars.phi * (vars.phi * vars.phi - eta*eta);
@@ -59,7 +56,7 @@ date. However, newer version of the code should not change fundamentally.
 
       max_level = 2
 
-  which allows the code use at most two levels of refinement, which makes our code fast to evaluate
+  which allows the code use at most two levels of refinement, which makes our code faster to evaluate
 
       hi_boundary = 0 0 0
       lo_boundary = 0 0 0
