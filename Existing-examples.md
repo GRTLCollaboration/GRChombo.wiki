@@ -1,6 +1,6 @@
 # Binary Black Hole example
 
-The initial conditions consist in a superposition of two boosted black holes. The example uses an approximation for low boosts to solve the Hamiltonian constraint which is accurate up to order P^4.
+The initial conditions consist in a superposition of two boosted black holes. The example uses [an approximation](https://inspirehep.net/literature/718808) for low boosts to solve the Hamiltonian constraint which is accurate up to order P^4.
 
 The example can optionally be run using initial data from our standalone version of the TwoPunctures code. The TwoPunctures code is kept in a [separate repository](https://github.com/GRChombo/TwoPunctures) for licensing reasons. Instructions are provided in the [README](https://github.com/GRChombo/GRChombo/blob/main/Examples/BinaryBH/README.md) explaining how to build the BinaryBH example with TwoPunctures.
 
@@ -8,7 +8,7 @@ See [[Running the BinaryBH example | Running the BinaryBH example]] for more det
 
 # Kerr BH example
 
-This is a stationary Kerr solution for high spin black holes, based on the semi isotropic Kerr-Schild coordinates proposed by Brandt and Seidel and revised by [Liu, Etienne and Shapiro](arxiv gr-qc/1001.4077).
+This is a stationary Kerr solution for high spin black holes, based on the semi isotropic Kerr-Schild coordinates proposed by Brandt and Seidel and revised by [Liu, Etienne and Shapiro](https://inspirehep.net/literature/841533).
 
 The evolution seen initially is simply the gauge evolution as the analytic initial data settles into the puncture gauge of the evolution - try visualising the conformal factor chi to see this.
 
