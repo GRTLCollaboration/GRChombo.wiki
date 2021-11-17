@@ -6,7 +6,7 @@ If you have developed a feature that you would like to share with other users, t
 - [[Contact us|Contact us]] to discuss adding it, or submit an issue to the issues log describing the feature
 - You should include details of tests you have done which confirm that the code works as expected, and preferably cite a peer reviewed publication in which it was used
 - Once we have agreed in principle that the feature should be included, we will give you access to create a new branch and put a clean version into it
-- You can then submit a pull request to the master branch, which will be reviewed by members of the collaboration
+- You can then submit a pull request to the `main` branch, which will be reviewed by members of the collaboration
 
 Note that running:
 
