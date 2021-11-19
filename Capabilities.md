@@ -52,3 +52,6 @@ The following are things for which we know code exists in some form with some me
 
 * Initial condition solver for the Hamiltonian and Momentum constraints - this will solve jointly the Hamiltonian and Momentum constraints for a minimally coupled scalar field, in black hole spacetimes and cosmological spacetimes with periodic boundary conditions.
 (GRChombo responsible members: J Aurrekoetxea/K Clough)
+
+* Cartoon formalism for dimensional reduction - allows simulation of higher dimensional spacetimes reduced to 3+1D or 2+1D using symmetries.
+(GRChombo responsible members: T Franca/P Figueras)
