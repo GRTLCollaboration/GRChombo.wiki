@@ -20,7 +20,7 @@ You will probably still need to follow the compilation instructions in [[Getting
 
 * *I use GRChombo and I want to report a bug*
 
-Please file an issue in GitHub detailing the exact version of the code you are using and provide sufficient detail for us to recreate the problem. You can also [[Contact us | Contact us]], but raising an issue is preferred if the problem is code related.
+Please file an issue in GitHub detailing the exact version of the code you are using (ideally identified with the commit hash) and provide sufficient detail for us to recreate the problem. You can also [[Contact us | Contact us]], but raising an issue is preferred if the problem is code related.
 
 If you updated an old version of the code to the latest version, you may want to check the latest [[updates | Updating your branches]] as a potential cause of your issues.
 
