@@ -2,12 +2,6 @@ A short guide on how to set up a black hole binary simulation on your computer. 
 
 Video with description: https://www.youtube.com/watch?v=6xOZxA_Oz-I&t=265s&ab_channel=GRChombo 
 
-Webpage: 
-https://www.grchombo.org/
-
-Github link: 
-https://github.com/GRChombo
-
 Docker-hub link:
 https://hub.docker.com/r/grchombo/grchombo
 
