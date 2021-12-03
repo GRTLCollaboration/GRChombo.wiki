@@ -13,6 +13,7 @@
   * [[Running examples | Running examples]]
   * [[Running the BinaryBH example | Running the BinaryBH example]]
   * [[Visualising outputs|Visualising outputs]]
+  * [[Getting started fast with docker | Getting started fast with docker ]]
 
 * [[Doing physics with GRChombo | Doing physics with GRChombo]]
   * [[Existing examples | Existing examples]]
