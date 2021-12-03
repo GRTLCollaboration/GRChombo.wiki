@@ -16,7 +16,6 @@ The keys steps, which are detailed in this section, are as follows:
 5. Visualise the hdf5 output
      * [[Visualising outputs|Visualising outputs]]
 
-Alternative setup using docker
-  * [[Getting started fast with docker |Getting started fast with docker ]]
+Alternative setup using docker : [[Getting started fast with docker |Getting started fast with docker ]]
 
 It is not unusual to have problems with steps 1 to 3, because the compilers can be fussy and vary from machine to machine. Some common issues are addressed in [[Compilation FAQ|Compilation FAQ]].
