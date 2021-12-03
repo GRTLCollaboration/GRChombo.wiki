@@ -6,8 +6,11 @@ Docker-hub link:
 https://hub.docker.com/r/grchombo/grchombo
 
 Docker commands: 
-docker pull grchombo/grchombo 
-docker run -v $(pwd):/settings -it grchombo/grchombo 
-
+```
+  docker pull grchombo/grchombo 
+  docker run -v $(pwd):/settings -it grchombo/grchombo 
+```
 For Windows command prompt 
-docker run -v /d/path/to/my/folder:/GRChombo/Examples/BinaryBH/hdf5 -it grchombo/grchombo
+```
+  docker run -v /d/path/to/my/folder:/GRChombo/Examples/BinaryBH/hdf5 -it grchombo/grchombo
+```
