@@ -1,5 +1,7 @@
 A short guide on how to set up a black hole binary simulation on your computer. Should take around 15 min to set it up on any system.  
 
+Video with description: https://www.youtube.com/watch?v=6xOZxA_Oz-I&t=265s&ab_channel=GRChombo 
+
 Webpage: 
 https://www.grchombo.org/
 
