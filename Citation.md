@@ -2,27 +2,20 @@ We would be grateful if, when using GRChombo, you cited our work.
 
 Note that we are currently submitting a publication to the Journal of Open Source Software (JOSS) to ensure that newer developers get credit for the code. Please check back again for the reference to the journal article, which we hope to have published shortly.
 
-For now, please cite our original code paper using the following bibtex reference:
+For now, please cite our JOSS paper using the following bibtex reference:
 
 ```
-@article{Clough:2015sqa,
-      author         = "Clough, Katy and Figueras, Pau and Finkel, Hal and
-                        Kunesch, Markus and Lim, Eugene A. and Tunyasuvunakool,
-                        Saran",
-      title          = "{GRChombo : Numerical Relativity with Adaptive Mesh
-                        Refinement}",
-      journal        = "Class. Quant. Grav.",
-      volume         = "32",
-      year           = "2015",
-      number         = "24",
-      pages          = "245011",
-      doi            = "10.1088/0264-9381/32/24/245011",
-      note           = "[Class. Quant. Grav.32,24(2015)]",
-      eprint         = "1503.03436",
-      archivePrefix  = "arXiv",
-      primaryClass   = "gr-qc",
-      reportNumber   = "KCL-PH-TH-2015-40",
-      SLACcitation   = "%%CITATION = ARXIV:1503.03436;%%"
+@article{Andrade2021,
+  doi = {10.21105/joss.03703},
+  url = {https://doi.org/10.21105/joss.03703},
+  year = {2021},
+  publisher = {The Open Journal},
+  volume = {6},
+  number = {68},
+  pages = {3703},
+  author = {Tomas Andrade and Llibert Areste Salo and Josu C. Aurrekoetxea and Jamie Bamber and Katy Clough and Robin Croft and Eloy de Jong and Amelia Drew and Alejandro Duran and Pedro G. Ferreira and Pau Figueras and Hal Finkel and Tiago Fran\c{c}a and Bo-Xuan Ge and Chenxia Gu and Thomas Helfer and Juha Jäykkä and Cristian Joana and Markus Kunesch and Kacper Kornet and Eugene A. Lim and Francesco Muia and Zainab Nazari and Miren Radia and Justin Ripley and Paul Shellard and Ulrich Sperhake and Dina Traykova and Saran Tunyasuvunakool and Zipeng Wang and James Y. Widdicombe and Kaze Wong},
+  title = {GRChombo: An adaptable numerical relativity code for fundamental physics},
+  journal = {Journal of Open Source Software}
 }
 ```
 
