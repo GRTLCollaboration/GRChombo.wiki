@@ -2,9 +2,9 @@ This is a miscellaneous page of tips and advice on using and installing PETSc fo
 
 ## Dial3 (E. de Jong)
 
-I've installed PETSc on dial3 in our shared scratch space, so for future reference, I'll just describe how to link it to Chombo and compile etc
+I've installed PETSc on dial3 in our shared scratch space, so it should be ready to use for anyone that's on our project. For future reference, I'll just describe how you link it to Chombo and compile your example. 
 
-1. I add the following lines to ~/.bashrc to signal where the petsc installation is:
+1. You should add the following lines to ~/.bashrc to signal where the PETSc installation is:
 
 ```
 export PETSC_DIR=/scratch/dp092/shared/pe-scripts/petsc-3.14.4
@@ -12,7 +12,7 @@ export PETSC_ARCH=x86-rome
 export PETSC_INSTALL=/scratch/dp092/shared/petsc_install
 ```
 
-2. I compile Chombo with the following Make.defs.local: most important change are the explicit links to petsc, its dependencies and the mpifort library:
+2. You can compile Chombo with the following Make.defs.local: most important change are the explicit links to petsc, its dependencies and the mpifort library:
 
 ```
 DIM           = 3
@@ -37,7 +37,7 @@ syslibflags    = -L/opt/cray/pe/libsci/21.04.1.1/CRAY/9.0/x86_64/lib -lsci_cray 
 cxxcppflags   := ${cxxcppflags} -DUSE_AHFINDER
 ```
 
-3. Finally I compile GRChombo with the following Makefile: most important change is addition of PETSc include directory to src_dirs:
+3. Finally, you can compile your example with the following Makefile (make sure you've set CHOMBO_HOME in your ~/.bashrc as usual): most important change is addition of PETSc include directory to src_dirs:
 
 ```
 # -*- Mode: Makefile -*-
