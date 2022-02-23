@@ -1,4 +1,4 @@
-Chombo outputs checkpoint and plot files in hdf5 format. There are several options for viewing and processing such files, but we generally use VisIt or yt.
+Chombo outputs checkpoint and plot files in hdf5 format. There are several options for viewing and processing such files, but we generally use VisIt, ParaView or yt.
 
 A useful pdf guide on this topic from the latest GRChombo training day can be found in [[Useful resources | Useful resources]].
 
@@ -54,6 +54,107 @@ See our tips for making good visualisations in [[Visualisation tips | Visualisat
 There are a number of example scripts for processing GRChombo files using the VisIt command line here:
 
 https://github.com/GRChombo/Postprocessing_tools/tree/master/VisItTools
+
+## Using ParaView
+
+[ParaView](https://www.paraview.org/) is an open-source and scalable 
+visualisation application similar to VisIt (it actually uses VisIt's Chombo 
+file reader underneath).
+
+You can download a prebuilt version of ParaView for your local machine 
+(Windows/macOS/Linux) from [here](https://www.paraview.org/download/). 
+* For Windows and macOS, these are in the form of executables 
+  (exe and dmg respectively).
+* For Linux, you can download and extract the tar file to a directory of your
+  choosing. The application can be run by changing to the the `bin` subdirectory
+  of the extracted folder and running the `paraview` executable, for example
+  ```bash
+  cd /path/to/ParaView-5.9.1-MPI-Linux-Python3.8-64bit/bin
+  ./paraview
+  ```
+Before downloading the latest version, read below on the guide to remote 
+visualisation as you may need to download an older version to make it work.
+
+### Remote visualisation
+
+Assuming you have just performed a simulation on a remote HPC cluster and wish
+to visualise the outputted HDF5 files, the best way to do this is to set up
+ParaView for remote visualisation (client/server mode). In order to do this, you
+will need to match the version on the cluster with your local version
+so check what version is available via modules (assuming your system uses some
+form of modules):
+```
+module avail paraview
+```
+and install the corresponding version locally. If ParaView is not installed, 
+ask the cluster administrator to install the latest version for you.
+
+Since ParaView relies on open ports in order to be able to connect between the
+client and server, and most HPC systems do not leave ports open for security 
+reasons, we will get around this by "tunnelling" the port with ssh.
+
+To do this, follow the steps below
+1. Open ParaView locally.
+2. Click the 'Connect' icon (<img src="https://gitlab.kitware.com/paraview/paraview/-/raw/3762f9acc03c221b1755b137820855edb148edc5/Qt/Components/Resources/Icons/pqConnect.svg" width=20>) 
+   near the top left (or via the menu option File → Connect). Click 'Add Server'
+   and set the fields to
+    | Field | Value |
+    | --- | --- |
+    | Name | localhost |
+    | Server Type | Client/Server |
+    | Host | localhost |
+    | Port | 11111 |
+    
+    Then click 'Configure' and set the 'Startup Type' field to 'Manual'. 
+    Click 'Save' and then click 'Close'
+3. SSH into the remote cluster and load the relevant ParaView module. Next
+   run the command
+   ```
+   pvserver
+   ```
+   which should print out something like
+   ```
+   Waiting for client...
+   Connection URL: cs://<hostname>:<remote port>
+   Accepting connection(s): <hostname>:<remote port>
+   ```
+   where `<remote port>` is usually something `11111`. Note that if loading a
+   particularly large file, you might want to run this command in parallel
+   with MPI in a job:
+   ```
+   mpiexec -n 8 pvserver
+   ```
+4. Set up the tunnel between the local `11111` port and `<remote port>` with 
+   the command
+   ```
+   ssh -NL 11111:localhost:<remote port> <username>@<hostname>
+   ```
+   It may ask you to authenticate in the usual way and then look as though it
+   has 'hung' (i.e. no prompt).
+5. Click the 'Connect' icon again and choose the server we configured in step 2
+   called `localhost`. It should then connect to the remote cluster and the 
+   output from your SSH session in step 3 will have the extra line
+   ```
+   Client connected.
+   ```
+   Using the menu options 'File → Open', you should be able to browse the remote
+   filesystem and select your HDF5 files.
+
+Note that you only need to do step 2 once. To run remote visualisation another
+time, simply repeat steps 1 and 3-5.		
+
+### Documentation and Tutorials
+
+The ParaView user and reference guide can be found 
+[here](https://docs.paraview.org/en/latest/). Make sure to select the correct
+version in the bottom left.
+
+There are also some tutorials that are linked to from the main ParaView website
+[here](https://www.paraview.org/tutorials/).
+
+As for VisIt above, there is also a YouTube video for a presentation given at 
+ATPESC [here](https://youtu.be/sXY72e3Ce4g).
+
 
 ## Using yt
 
