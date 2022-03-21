@@ -107,8 +107,16 @@ To do this, follow the steps below
     
     Then click 'Configure' and set the 'Startup Type' field to 'Manual'. 
     Click 'Save' and then click 'Close'
-3. SSH into the remote cluster and load the relevant ParaView module. Next
-   run the command
+3. SSH into the remote cluster and load the relevant ParaView module. The maximum 
+   number of threads that ParaView uses is controlled by the `VTK_SMP_MAX_THREADS` 
+   environment variable (similar to the `OMP_NUM_THREADS` environment variable for 
+   OpenMP programs such as GRChombo) so, in order to avoid accidentally using a 
+   very large number of threads, you should manually set this to a sensible value 
+   by running a command such as
+   ```bash
+   export VTK_SMP_MAX_THREADS=4
+   ```
+   Next, run the command
    ```
    pvserver
    ```
@@ -126,11 +134,18 @@ To do this, follow the steps below
    ```
 4. Set up the tunnel between the local `11111` port and `<remote port>` with 
    the command
-   ```
+   ```bash
    ssh -NL 11111:localhost:<remote port> <username>@<hostname>
    ```
    It may ask you to authenticate in the usual way and then look as though it
-   has 'hung' (i.e. no prompt).
+   has 'hung' (i.e. no prompt). If you are running `pvserver` in a job, and
+   you cannot ssh directly to the compute node on which the job is running
+   (as is likely the case),
+   you will need to tunnel the port via the login node which can be done with 
+   a command such as
+   ```bash
+   ssh -L 11111:localhost:11111 <username>@<login node hostname> ssh -L 11111:localhost:<remote port> -N <compute node hostname>
+   ```
 5. Click the 'Connect' icon again and choose the server we configured in step 2
    called `localhost`. It should then connect to the remote cluster and the 
    output from your SSH session in step 3 will have the extra line
