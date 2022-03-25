@@ -107,7 +107,8 @@ To do this, follow the steps below
     
     Then click 'Configure' and set the 'Startup Type' field to 'Manual'. 
     Click 'Save' and then click 'Close'
-3. SSH into the remote cluster and load the relevant ParaView module. The maximum 
+3. SSH into the remote cluster and load the relevant ParaView module. For versions 
+   5.10 or greater, the maximum 
    number of threads that ParaView uses is controlled by the `VTK_SMP_MAX_THREADS` 
    environment variable (similar to the `OMP_NUM_THREADS` environment variable for 
    OpenMP programs such as GRChombo) so, in order to avoid accidentally using a 
@@ -144,7 +145,7 @@ To do this, follow the steps below
    you will need to tunnel the port via the login node which can be done with 
    a command such as
    ```bash
-   ssh -L 11111:localhost:11111 <username>@<login node hostname> ssh -L 11111:localhost:<remote port> -N <compute node hostname>
+   ssh -L 11111:localhost:11111 <username>@<login node hostname> ssh -4 -L 11111:localhost:<remote port> -N <compute node hostname>
    ```
 5. Click the 'Connect' icon again and choose the server we configured in step 2
    called `localhost`. It should then connect to the remote cluster and the 
