@@ -6,19 +6,41 @@ Several members of our collaboration completed their PhDs whilst working on GRCh
 * [[Applications of Numerical Relativity Beyond Astrophysics ﻿| https://www.repository.cam.ac.uk/handle/1810/206446/browse?type=author&value=Tunyasuvunakool%2C+Saran]] by S Tunyasuvunakool
 * [[ Scalar fields in Numerical Relativity | https://arxiv.org/abs/1704.06811 ]] by K Clough
 
-The collaboration meets semi-regularly for a catch up and to plan future work. Once a year this includes a "Learn the code" day where more experienced members give training sessions on key aspects of the code. Some slides for the last meeting (held in April 2020) are provided below.
+The collaboration meets semi-regularly for a catch up and to plan future work. Once a year this includes a "Learn the code" day where more experienced members give training sessions on key aspects of the code. Some slides from previous meetings are provided below:
 
-* [Introduction](files/GRChombo_Intro.pdf "GRChombo intro") by K Clough
+### April 2020
 
-* [Parameters](files/GRChombo_ParametersGuide.pdf "GRChombo params") by A Drew
+* [Introduction](files/MeetingApril20/GRChombo_Intro.pdf "GRChombo intro") by K Clough
+
+* [Parameters](files/MeetingApril20/GRChombo_ParametersGuide.pdf "GRChombo params") by A Drew
  
-* [AMR](files/GRChombo_AMR.pdf "GRChombo AMR") by M Radia
+* [AMR](files/MeetingApril20/GRChombo_AMR.pdf "GRChombo AMR") by M Radia
 
-* [Building, Profiling and Debugging](files/GRChombo_building_basicprofiling_debugging.pdf "GRChombo Building, Profiling and Debugging") by M Radia (Google Slides with animations [[ here | https://docs.google.com/presentation/d/1vxwoTSgXyT2O4RzvDACD_kuABFV7LTP4U9ZAN2wlXSM/edit?usp=sharing ]])
+* [AH Finder](files/MeetingApril20/GRChombo_AHFinder.pdf "GRChombo AH Finder") by T Franca
 
-* [Load Balancing](files/GRChombo_LoadBalancing.pdf "GRChombo Load Balance") by T França
+* [Building, Profiling and Debugging](files/MeetingApril20/GRChombo_building_basicprofiling_debugging.pdf "GRChombo Building, Profiling and Debugging") by M Radia (Google Slides with animations [[ here | https://docs.google.com/presentation/d/1vxwoTSgXyT2O4RzvDACD_kuABFV7LTP4U9ZAN2wlXSM/edit?usp=sharing ]])
 
-* [Visualisation](files/GRChombo_Visualisation.pdf "GRChombo Visualisation") by C Joana
+* [Load Balancing](files/MeetingApril20/GRChombo_LoadBalancing.pdf "GRChombo Load Balance") by T França
+
+* [Visualisation](files/MeetingApril20/GRChombo_Visualisation.pdf "GRChombo Visualisation") by C Joana
+
+### April 2022
+
+* [Introduction](files/MeetingApril22/GRChombo_Intro.pdf "GRChombo intro") by K Clough
+
+* [Parameters](files/MeetingApril22/GRChombo_ParametersGuide.pdf "GRChombo params") by A Drew
+
+* [Building, Profiling and Debugging](files/MeetingApril22/GRChombo_building.pdf "GRChombo Building, Profiling and Debugging") by M Radia (Google Slides with animations [[ here | https://docs.google.com/presentation/d/1vxwoTSgXyT2O4RzvDACD_kuABFV7LTP4U9ZAN2wlXSM/edit?usp=sharing ]])
+
+* [Load Balancing](files/MeetingApril22/GRChombo_LoadBalancing.pdf "GRChombo Load Balance") by D Traykova
+
+* [Tagging](files/MeetingApril22/GRChombo_Tagging.pdf "GRChombo Tagging Criteria") by E de Jong
+
+* [AH Finder](files/MeetingApril22/GRChombo_AHFinder.pdf "GRChombo AH Finder") by T Franca
+
+* [Visualisation VisIt](files/MeetingApril22/GRChombo_VisVisIt.pdf "GRChombo Visualisation - yt and VisIt") by C Joana
+
+* [Visualisation Paraview](files/MeetingApril22/GRChombo_VisParaview.pdf "GRChombo Visualisation - yt and VisIt") by T Evstafyeva
 
 (Note that some of the advice in these may now be out of date, so in cases of conflict with the wiki, you should consider the wiki the most accurate.)
 
@@ -58,9 +80,10 @@ Most machines have their own webpages which give a guide to usage, and tell you 
 The Rosetta stone of job submission commands is here:
 https://slurm.schedmd.com/rosetta.pdf
 
-Some useful commands we have discovered:
+Some useful commands:
 
     - 'passwd' can be used to change your login password.
+    - 'grep' to search for text in your files 
 
 ## Git guide
 
