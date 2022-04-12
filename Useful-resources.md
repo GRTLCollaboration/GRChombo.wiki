@@ -31,7 +31,7 @@ The collaboration meets semi-regularly for a catch up and to plan future work. O
 
 * [Parameters](files/MeetingApril22/GRChombo_ParametersGuide.pdf "GRChombo params") by A Drew
 
-* [Building, Profiling and Debugging](files/MeetingApril22/GRChombo_building.pdf "GRChombo Building, Profiling and Debugging") by M Radia (Google Slides with animations [[ here | https://docs.google.com/presentation/d/1vxwoTSgXyT2O4RzvDACD_kuABFV7LTP4U9ZAN2wlXSM/edit?usp=sharing ]])
+* [Building, Profiling and Debugging](files/MeetingApril22/GRChombo_Building.pdf "GRChombo Building, Profiling and Debugging") by M Radia (Google Slides with animations [[ here | https://docs.google.com/presentation/d/1vxwoTSgXyT2O4RzvDACD_kuABFV7LTP4U9ZAN2wlXSM/edit?usp=sharing ]])
 
 * [Load Balancing](files/MeetingApril22/GRChombo_LoadBalancing.pdf "GRChombo Load Balance") by D Traykova
 
