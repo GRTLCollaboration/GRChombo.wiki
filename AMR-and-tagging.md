@@ -1,4 +1,2 @@
-The following pdf guide explains AMR and tagging in GRChombo:
-
-* [AMR by M Radia](files/GRChombo_AMR.pdf "GRChombo AMR")
+There is a pdf guide explaining AMR and tagging from a recent GRChombo training day in [[Useful resources | Useful resources]].
 
