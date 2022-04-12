@@ -5,6 +5,7 @@ Several members of our collaboration completed their PhDs whilst working on GRCh
 * [[ Numerical Simulations of Instabilities in GR | https://www.repository.cam.ac.uk/handle/1810/283135 ]] by M Kunesch
 * [[Applications of Numerical Relativity Beyond Astrophysics ﻿| https://www.repository.cam.ac.uk/handle/1810/206446/browse?type=author&value=Tunyasuvunakool%2C+Saran]] by S Tunyasuvunakool
 * [[ Scalar fields in Numerical Relativity | https://arxiv.org/abs/1704.06811 ]] by K Clough
+* [[ Exotic Compact Objects in Numerical Relativity | https://inspirehep.net/literature/1813886 ]] by T Helfer
 
 The collaboration meets semi-regularly for a catch up and to plan future work. Once a year this includes a "Learn the code" day where more experienced members give training sessions on key aspects of the code. Some slides from previous meetings are provided below:
 
@@ -30,9 +31,11 @@ The collaboration meets semi-regularly for a catch up and to plan future work. O
 
 * [Parameters](files/MeetingApril22/GRChombo_ParametersGuide.pdf "GRChombo params") by A Drew
 
-* [Building, Profiling and Debugging](files/MeetingApril22/GRChombo_building.pdf "GRChombo Building, Profiling and Debugging") by M Radia (Google Slides with animations [[ here | https://docs.google.com/presentation/d/1vxwoTSgXyT2O4RzvDACD_kuABFV7LTP4U9ZAN2wlXSM/edit?usp=sharing ]])
+* [Building, Profiling and Debugging](files/MeetingApril22/GRChombo_Building.pdf "GRChombo Building, Profiling and Debugging") by M Radia (Google Slides with animations [[ here | https://docs.google.com/presentation/d/1vxwoTSgXyT2O4RzvDACD_kuABFV7LTP4U9ZAN2wlXSM/edit?usp=sharing ]])
 
 * [Load Balancing](files/MeetingApril22/GRChombo_LoadBalancing.pdf "GRChombo Load Balance") by D Traykova
+
+* [Convergence Testing](files/MeetingApril22/GRChombo_Convergence.pdf "GRChombo Convergence testing") by R Croft
 
 * [Tagging](files/MeetingApril22/GRChombo_Tagging.pdf "GRChombo Tagging Criteria") by E de Jong
 
