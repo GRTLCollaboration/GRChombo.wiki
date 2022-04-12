@@ -2,7 +2,7 @@
 
 This tool is currently located in [Experimental Tools](https://github.com/GRChombo/Experimental_tools).
 
-Adding to the explanation below, some slides from a recent meeting (April 2020) by J Aurrekoetxea can be found [here](files/InitialConditionSolver.pdf "GRChombo Initial Condition Solver").
+Adding to the explanation below, some slides from a recent GRChombo training day can be found in [[Useful resources | Useful resources]].
 
 ## What is it?
 
