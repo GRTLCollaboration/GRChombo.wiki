@@ -224,7 +224,7 @@ ds = yt.load("/path/your/file/???.hdf5")
 dd = ds.r[:,:,:]                                         # Load the dict containing the flat array data
 
 gridcell_volume = dd['dx']**3 
-physical_cell_volume =  dd['dx']**3 * dd['chi']**(-1.5)  # physical cell volume taking into account the conformal factor "chi". 
+physical_cell_volume =  dd['dx']**3*dd['chi']**(-1.5)    # physical cell volume taking into account the conformal factor "chi". 
 total_volume = np.sum(physical_cell_volume)
 
 average_K = np.sum(dd['K'] * physical_cell_volume)/total_volume
