@@ -195,7 +195,8 @@ ds = yt.load(filename)                           # yt.load() automatically detec
 L, _, _ = ds.domain_with                         # extract the size of the grid 
 
 # Loading data
-data_flat = ds.r[:,:,:]                          # creates a dict with flat data (1D-array), it ignores duplicated datapoints from coarser levels.
+data_flat = ds.r[:,:,:]                          # creates a dict with flat data (1D-array), 
+                                                 #it ignores duplicated datapoints from coarser levels.
 data_grid = ds.r[::120j,::120j,::120j]           # creates a dict with grid data (3d-array with 120 points per side),
                                                  ## using 0th-interpolation order ('nearest') from the finest level.
 data_grid = ds.r[::120j,::120j, L/2]             # creates a dict with grid data (2d-array with 120 points per side),
