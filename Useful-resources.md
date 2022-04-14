@@ -35,8 +35,6 @@ The collaboration meets semi-regularly for a catch up and to plan future work. O
 
 * [Load Balancing](files/MeetingApril22/GRChombo_LoadBalancing.pdf "GRChombo Load Balance") by D Traykova
 
-* [Convergence Testing](files/MeetingApril22/GRChombo_Convergence.pdf "GRChombo Convergence testing") by R Croft
-
 * [Tagging](files/MeetingApril22/GRChombo_Tagging.pdf "GRChombo Tagging Criteria") by E de Jong
 
 * [AH Finder](files/MeetingApril22/GRChombo_AHFinder.pdf "GRChombo AH Finder") by T Franca
