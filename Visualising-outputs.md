@@ -181,3 +181,53 @@ http://yt-project.org/doc/index.html
 There are a number of example scripts for processing GRChombo files here:
 
 https://github.com/GRChombo/Postprocessing_tools/tree/master/YTAnalysisTools
+
+### Basics 
+
+The following script shows an example of the most basic commands: 
+
+```
+import yt 
+
+filename = "/your/path/BBH_000100.3d.hdf5"       # path to the checkpoint/plot file.
+ds = yt.load(filename)                           # yt.load() automatically detects that is a Chombo file and loads it. 
+
+L, _, _ = ds.domain_with                         # extract the size of the grid 
+
+# Loading data
+data_flat = ds.r[:,:,:]                          # creates a dict with flat data (1D-array), it ignores duplicated datapoints from coarser levels.
+data_grid = ds.r[::120j,::120j,::120j]           # creates a dict with grid data (3d-array with 120 points per side),
+                                                 ## using 0th-interpolation order ('nearest') from the finest level.
+data_grid = ds.r[::120j,::120j, L/2]             # creates a dict with grid data (2d-array with 120 points per side),
+                                                 ## using 0th-interpolation order ('nearest') from the finest level.
+
+
+print('shape flat: ',  data_flat["K"].shape)     # Here it has been used the var "K" as an example
+print('shape grid: ',  data_grid["K"].shape)
+print('shape slice: ',  data_slice["K"].shape)
+# Output: 
+# shape flat:  (15489664,)
+# shape grid:  (120, 120, 120)
+# shape slice:  (120, 120)
+
+```
+
+The command `ds.r[:,:,:]` creates a python-dictionary that contains the outputted variables  (e.g. "K", "chi", etc) and other useful grid-variables  (e.g. "x", "y", ..., "dx", ..., etc). 
+The following script shows an example of how to compute the averaged quantities of a variable of interest. 
+
+```
+import numpy as np
+
+# Loading data
+ds = yt.load("/path/your/file/???.hdf5")
+dd = ds.r[:,:,:]                                         # Load the dict containing the flat array data
+
+gridcell_volume = dd['dx']**3 
+physical_cell_volume =  dd['dx']**3 * dd['chi']**(-1.5)  # physical cell volume taking into account the conformal factor "chi". 
+total_volume = np.sum(physical_cell_volume)
+
+average_K = np.sum(dd['K'] * physical_cell_volume)/total_volume
+
+```
+
+yt contain many additional functionalities for both analysis and plotting. Have a look at their documentation for an in-depth description (link above).
