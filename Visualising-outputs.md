@@ -140,7 +140,7 @@ To do this, follow the steps below
    ```
    It may ask you to authenticate in the usual way and then look as though it
    has 'hung' (i.e. no prompt). If you are running `pvserver` in a job, and
-   you cannot ssh directly to the compute node on which the job is running
+   you cannot SSH directly to the compute node on which the job is running
    (as is likely the case),
    you will need to tunnel the port via the login node which can be done with 
    a command such as
@@ -157,7 +157,78 @@ To do this, follow the steps below
    filesystem and select your HDF5 files.
 
 Note that you only need to do step 2 once. To run remote visualisation another
-time, simply repeat steps 1 and 3-5.		
+time, simply repeat steps 1 and 3-5.
+
+### Remote visualisation (reverse connection)
+If you are having problems with the above method for remote visualisation with 
+ParaView, there is an alternative in the form of *reverse connections* where
+the remote server connects to the local client (rather than the above where the 
+local client connects to the server). If you are trying to use Catalyst Live
+with the ParaView Catalyst insitu instrumentation, this also uses a reverse
+connection so you will need to follow similar steps.
+
+As for the conventional client/server
+mode, you will need to have a version of ParaView installed on the remote system
+and the same version installed locally.
+
+To set up remote visualisation with reverse connections, follow the steps below
+1. Open ParaView locally
+2. Click the 'Connect' icon (<img src="https://gitlab.kitware.com/paraview/paraview/-/raw/3762f9acc03c221b1755b137820855edb148edc5/Qt/Components/Resources/Icons/pqConnect.svg" width=20>) 
+   near the top left (or via the menu option File → Connect). Click 'Add Server'
+   and set the fields to
+    | Field | Value |
+    | --- | --- |
+    | Name | localhost (reverse connection) |
+    | Server Type | Client/Server (reverse connection) |
+    | Port | 11111 |
+
+   Then click 'Configure' and set the 'Startup Type' field to 'Manual'. 
+   Click 'Save'.
+3. Connect to the server we have just configured by selecting it and then
+   clicking 'Connect'. A dialog box will appear which says
+   > Establishing connection to 'localhost (reverse connection)'
+   > Waiting for server to connect.
+4. Set up the tunnel between the local `11111` port and the remote port `xxxxx`
+   (this can usually be set to `11111` but we will leave it generic in the
+   following instructions) with the command
+   ```bash
+   ssh -NR 11111:localhost:xxxxx username@hostname
+   ```
+   It may ask for authentication and then look as though it has 'hung' (i.e. no
+   prompt) If you wish to run the ParaView server in a job, and you cannot SSH
+   directly to the compute node on which the job is running, you will need to
+   tunnel the port via the login node which can be done with a command such as
+   ```bash
+   ssh -R 11111:localhost:yyyyy <username>@<login node hostname> ssh -R yyyyy:localhost:xxxxx -N <compute node hostname>
+   ```
+   Note that these commands are virtually identical to the ones for the
+   conventional client/server tunnelling but the `-L` flag has changed to `-R`.
+5. SSH into the remote cluster and load the relevant ParaView module. For
+   versions 5.10 or greater, the maximum number of threads that ParaView uses is
+   controlled by the `VTK_SMP_MAX_THREADS` environment variable (similar to the
+   `OMP_NUM_THREADS` environment variable for OpenMP programs such as GRChombo)
+   so, in order to avoid accidentally using a very large number of threads, you
+   should manually set this to a sensible value by running a command such as
+   ```bash
+   export VTK_SMP_MAX_THREADS=4
+   ```
+   Next, run the command
+   ```
+   pvserver --reverse-connection --server-port=xxxxx
+   ```
+   or alternatively in parallel (preferably in a jobscript)
+   ```
+   mpiexec -n 4 pvserver --reverse-connection --server-port=xxxxx
+   ```
+   Assuming everything has worked, you should get the following output
+   ```
+   Connecting to client (reverse connection requested)...
+   Connection URL: csrc://localhost:xxxxx
+   Client connected.
+   ```
+   Using the menu options 'File → Open', you should be able to browse the remote
+   filesystem and select your HDF5 files.
+
 
 ### Documentation and Tutorials
 
