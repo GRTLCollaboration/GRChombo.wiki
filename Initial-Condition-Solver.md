@@ -46,7 +46,7 @@ If periodic boundary conditions are specified, the value of the trace of the ext
 
 5. The lapse is set to 1 and the shift components to zero.
 
-6. The scalar field is currently massless, although one could add a potential term in the file [here](https://github.com/GRChombo/Experimental_tools/blob/main/InitialConditionSolver/Source/SetLevelData.cpp)
+6. The scalar field is currently massless, although one could easily add a potential term in the file [here](https://github.com/GRChombo/Experimental_tools/blob/main/InitialConditionSolver/Source/SetLevelData.cpp) at line 317.
 
 ## What are the key files?
 
