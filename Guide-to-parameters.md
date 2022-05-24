@@ -74,12 +74,11 @@ For more information on GRChombo's implementation of the Berger-Rigoutsos AMR al
 ### Gauge conditions for CCZ4/BSSN
 * The included CCZ4 class uses the following slicing condition:
 
-<div align="center"><a href="https://www.codecogs.com/eqnedit.php?latex=\partial_t\alpha&space;=&space;-c\alpha^p(K-2\Theta)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\partial_t\alpha&space;=&space;-c\alpha^p(K-2\Theta)" title="\partial_t\alpha = -c\alpha^p(K-2\Theta)" /></a>
-</div>
+  $$\partial_t \alpha = a_1 \beta^k \partial_k \alpha - a_2 \alpha^{a_3}(K - 2\Theta)$$
 
-* `lapse_power` is the power, p. p = 1.0 corresponds to 1+log slicing.
-* `lapse_coeff` is the coefficient, c, on the right hand side. c = 2.0 corresponds to 1+log slicing.
-* `lapse_advec_coeff` is the coefficient of advection terms (i.e. those involving the shift vector and spatial derivatives) in the lapse condition. To use the "advective" version of 1+log slicing (which is covariant), set this to 1.0 and to use the more conventional version set it to 0.0.
+* `lapse_power` is the power $a_3$. $a_3$ = 1.0 corresponds to 1+log slicing.
+* `lapse_coeff` is the coefficient $a_2$ on the right hand side. $a_2$ = 2.0 corresponds to 1+log slicing.
+* `lapse_advec_coeff` is the coefficient of advection terms $a_1$ in the lapse condition. To use the "advective" version of 1+log slicing (which is covariant), set this to 1.0 and to use the more conventional version set it to 0.0.
 * The included CCZ4 class uses the following shift condition:
 
 <div align="center"><a href="https://www.codecogs.com/eqnedit.php?latex=\partial_t\beta^i=FB^i,\quad\partial_t&space;B^i=\partial_t\tilde{\Gamma}^i-\eta&space;B^i" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\partial_t\beta^i=FB^i,\quad\partial_t&space;B^i=\partial_t\tilde{\Gamma}^i-\eta&space;B^i" title="\partial_t\beta^i=FB^i,\quad\partial_t B^i=\partial_t\tilde{\Gamma}^i-\eta B^i" /></a>
