@@ -82,7 +82,7 @@ For more information on GRChombo's implementation of the Berger-Rigoutsos AMR al
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://latex.codecogs.com/svg.latex?%5Ccolor%7Bwhite%7D%20%20%5Cpartial_t%20%5Calpha%20%3D%20a_1%20%5Cbeta%5Ek%20%5Cpartial_k%20%5Calpha%20-%20a_2%20%5Calpha%5E%7Ba_3%7D(K%20-%0A%20%202%5CTheta)">
-    <img alt="Slicing condition: (Eq. (28) in https://arxiv.org/abs/2112.10567)" src="https://latex.codecogs.com/svg.latex?%20%20%5Cpartial_t%20%5Calpha%20%3D%20a_1%20%5Cbeta%5Ek%20%5Cpartial_k%20%5Calpha%20-%20a_2%20%5Calpha%5E%7Ba_3%7D(K%20-%0A%20%202%5CTheta)">
+    <img alt="Slicing condition: Eq. (28) in https://arxiv.org/abs/2112.10567" src="https://latex.codecogs.com/svg.latex?%20%20%5Cpartial_t%20%5Calpha%20%3D%20a_1%20%5Cbeta%5Ek%20%5Cpartial_k%20%5Calpha%20-%20a_2%20%5Calpha%5E%7Ba_3%7D(K%20-%0A%20%202%5CTheta)">
   </picture>
 </div>
 
@@ -98,7 +98,12 @@ For more information on GRChombo's implementation of the Berger-Rigoutsos AMR al
     + \partial_t\hat{\Gamma}^i - \eta B^i,
 $$ --> 
 
-<div align="center"><img style="background: white;" src="svg/1PXbQvPfnX.svg"></div>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://latex.codecogs.com/svg.latex?%5Ccolor%7Bwhite%7D%5Cpartial_t%5Cbeta%5Ei%20%3D%20b_1%5Cbeta%5Ek%5Cpartial_k%5Cbeta%5Ei%20%2B%20b_2%20B%5Ei%2C%5Cquad%0A%5Cpartial_tB%5Ei%20%3D%20b_1(%5Cbeta%5Ek%5Cpartial_kB%5Ei%20%0A%20%20%20%20-%20%5Cbeta%5Ek%5Cpartial_k%5Chat%7B%5CGamma%7D%5Ei)%20%20%0A%20%20%20%20%2B%20%5Cpartial_t%5Chat%7B%5CGamma%7D%5Ei%20-%20%5Ceta%20B%5Ei%2C">
+    <img alt="Shift conditions: Eqs. (30)-(31) in https://arxiv.org/abs/2112.10567" src="https://latex.codecogs.com/svg.latex?%5Cpartial_t%5Cbeta%5Ei%20%3D%20b_1%5Cbeta%5Ek%5Cpartial_k%5Cbeta%5Ei%20%2B%20b_2%20B%5Ei%2C%5Cquad%0A%5Cpartial_tB%5Ei%20%3D%20b_1(%5Cbeta%5Ek%5Cpartial_kB%5Ei%20%0A%20%20%20%20-%20%5Cbeta%5Ek%5Cpartial_k%5Chat%7B%5CGamma%7D%5Ei)%20%20%0A%20%20%20%20%2B%20%5Cpartial_t%5Chat%7B%5CGamma%7D%5Ei%20-%20%5Ceta%20B%5Ei%2C">
+  </picture>
+</div>
 
 * `shift_advec_coeff` is the coefficient of advection terms b₁ in the shift
   condition. You'll usually want to set this to 0.0 or 1.0.
