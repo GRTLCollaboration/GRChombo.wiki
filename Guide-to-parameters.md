@@ -81,8 +81,8 @@ For more information on GRChombo's implementation of the Berger-Rigoutsos AMR al
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://render.githubusercontent.com/render/math?math=%5Ccolor%7Bwhite%7D%20%20%5Cpartial_t%20%5Calpha%20%3D%20a_1%20%5Cbeta%5Ek%20%5Cpartial_k%20%5Calpha%20-%20a_2%20%5Calpha%5E%7Ba_3%7D(K%20-%0A%20%202%5CTheta)">
-    <img alt="Slicing condition: (Eq. (28) in https://arxiv.org/abs/2112.10567)" src="https://render.githubusercontent.com/render/math?math=%20%20%5Cpartial_t%20%5Calpha%20%3D%20a_1%20%5Cbeta%5Ek%20%5Cpartial_k%20%5Calpha%20-%20a_2%20%5Calpha%5E%7Ba_3%7D(K%20-%0A%20%202%5CTheta)">
+    <source media="(prefers-color-scheme: dark)" srcset="https://latex.codecogs.com/svg.latex?%5Ccolor%7Bwhite%7D%20%20%5Cpartial_t%20%5Calpha%20%3D%20a_1%20%5Cbeta%5Ek%20%5Cpartial_k%20%5Calpha%20-%20a_2%20%5Calpha%5E%7Ba_3%7D(K%20-%0A%20%202%5CTheta)">
+    <img alt="Slicing condition: (Eq. (28) in https://arxiv.org/abs/2112.10567)" src="https://latex.codecogs.com/svg.latex?%20%20%5Cpartial_t%20%5Calpha%20%3D%20a_1%20%5Cbeta%5Ek%20%5Cpartial_k%20%5Calpha%20-%20a_2%20%5Calpha%5E%7Ba_3%7D(K%20-%0A%20%202%5CTheta)">
   </picture>
 </div>
 
