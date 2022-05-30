@@ -74,19 +74,31 @@ For more information on GRChombo's implementation of the Berger-Rigoutsos AMR al
 ### Gauge conditions for CCZ4/BSSN
 * The included CCZ4 class uses the following slicing condition:
 
-  $$\partial_t \alpha = a_1 \beta^k \partial_k \alpha - a_2 \alpha^{a_3}(K - 2\Theta)$$
+  <!-- $$
+  \partial_t \alpha = a_1 \beta^k \partial_k \alpha - a_2 \alpha^{a_3}(K -
+  2\Theta)
+  $$ --> 
 
-* `lapse_power` is the power $a_3$. $a_3$ = 1.0 corresponds to 1+log slicing.
-* `lapse_coeff` is the coefficient $a_2$ on the right hand side. $a_2$ = 2.0 corresponds to 1+log slicing.
-* `lapse_advec_coeff` is the coefficient of advection terms $a_1$ in the lapse condition. To use the "advective" version of 1+log slicing (which is covariant), set this to 1.0 and to use the more conventional version set it to 0.0.
+<div align="center"><img style="background: white;" src="svg/lDLKMyOSzV.svg"></div>
+
+* `lapse_power` is the power a₃. a₃ = 1.0 corresponds to 1+log slicing.
+* `lapse_coeff` is the coefficient a₂ on the right hand side. a₂ = 2.0 corresponds to 1+log slicing.
+* `lapse_advec_coeff` is the coefficient of advection terms a₁ in the lapse condition. To use the "advective" version of 1+log slicing (which is covariant), set this to 1.0 and to use the more conventional version set it to 0.0.
 * The included CCZ4 class uses the following shift condition:
 
-<div align="center"><a href="https://www.codecogs.com/eqnedit.php?latex=\partial_t\beta^i=FB^i,\quad\partial_t&space;B^i=\partial_t\tilde{\Gamma}^i-\eta&space;B^i" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\partial_t\beta^i=FB^i,\quad\partial_t&space;B^i=\partial_t\tilde{\Gamma}^i-\eta&space;B^i" title="\partial_t\beta^i=FB^i,\quad\partial_t B^i=\partial_t\tilde{\Gamma}^i-\eta B^i" /></a>
-</div>
+<!-- $$
+\partial_t\beta^i = b_1\beta^k\partial_k\beta^i + b_2 B^i,\quad
+\partial_tB^i = b_1(\beta^k\partial_kB^i 
+    - \beta^k\partial_k\hat{\Gamma}^i)  
+    + \partial_t\hat{\Gamma}^i - \eta B^i,
+$$ --> 
 
-* `shift_advec_coeff` is the coefficient of advection terms in the shift condition. You'll usually want to leave this as 0.0.
-* `shift_Gamma_coeff` is the coefficient, F, on the right hand side of the first equation. The default is 0.75 which sets the speeds of the gauge modes to 1.0 asymptotically far away.
-* `eta` is the coefficient, eta, of the damping term in the second equation. For the hyperbolic Gamma-driver shift condition, set this to something on the order of 1/(2M) where M is the ADM mass of the spacetime.
+<div align="center"><img style="background: white;" src="svg/1PXbQvPfnX.svg"></div>
+
+* `shift_advec_coeff` is the coefficient of advection terms b₁ in the shift
+  condition. You'll usually want to set this to 0.0 or 1.0.
+* `shift_Gamma_coeff` is the coefficient b₂ on the right hand side of the first equation. The default is 0.75 which sets the speeds of the gauge modes to 1.0 asymptotically far away.
+* `eta` is the coefficient η of the damping term in the second equation. For the hyperbolic Gamma-driver shift condition, set this to something on the order of 1/(2M) where M is the ADM mass of the spacetime.
 
 ### CCZ4 and matter specific params
 For more information about CCZ4 and the conventions used, see [[ arXiv:1106.2254 | https://arxiv.org/abs/1106.2254 ]] and [[ arXiv:1307.7391 | https://arxiv.org/abs/1307.7391 ]].
