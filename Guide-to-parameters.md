@@ -58,9 +58,9 @@ For more information on GRChombo's implementation of the Berger-Rigoutsos AMR al
 
 ## Boundary Conditions parameters
 * `isPeriodic` is a vector of boolean values corresponding to whether the grid boundaries along each dimension are periodic or not. If one wants to have periodic boundary conditions it should be set to 1 1 1. However, GRChombo has also implemented fixed, sommerfeld, reflective and extrapolating boundary conditions in which case isPeriodic should be be 0 0 0 and the precise condition must be chosen by using the additional parameters below.
-* `hi_boundary` and `lo_boundary` are two 3d vectors that each component carries information about the boundary conditions of the coordinate at the high and low part of the simulation box. They should be set to 0 for static, 1 for sommerfeld, 2 for reflective and 3 for extrapolating. For example, if one wanted to have reflective boundary condition in z=0 with sommerfeld at x=y=0 and all fixed for x=y=z=L, the vectors should be set to lo_boundary = 1 1 2 and hi_boundary = 0 0 0.
+* `hi_boundary` and `lo_boundary` are two 3d vectors that each component carries information about the boundary conditions of the coordinate at the high and low part of the simulation box. They should be set to 0 for static, 1 for sommerfeld, 2 for reflective and 3 for extrapolating. For example, if one wanted to have reflective boundary condition in $z=0$ with sommerfeld at $x=y=0$ and all fixed for $x=y=z=L$, the vectors should be set to `lo_boundary = 1 1 2` and `hi_boundary = 0 0 0`.
    * `vars_asymptotic_values`: If Sommerfeld or extrapolating boundary conditions are chosen the user must specify the `num_nonzero_asymptotic_vars` and their names `nonzero_asymptotic_vars` and values `nonzero_asymptotic_values` in the corresponding order for those using Sommerfeld conditions. 
-   * `vars_parity`: If reflective boundary conditions are chosen the user must specify the parity of each variable at each boundary in vars_parity. 1,2,3 = odd x, y, z and 4,5,6 = odd xy, yz, xz. If a variable is even under all xyz directions it is set to `vars_parity = 0`. Each component of the vector corresponds to a variable in UserVariables.hpp. Note that the order should be the same as the one in UserVariables.hpp. The same should be provided for `DiagnosticVariables`.
+   * `vars_parity`: If reflective boundary conditions are chosen the user must specify the parity of each variable at each boundary in vars_parity. 1,2,3 = odd $x$, $y$, $z$ and 4,5,6 = odd $xy$, $yz$, $xz$. If a variable is even under all xyz directions it is set to `vars_parity = 0`. Each component of the vector corresponds to a variable in UserVariables.hpp. Note that the order should be the same as the one in UserVariables.hpp. The same should be provided for `DiagnosticVariables`.
    * If extrapolating boundaries are selected, the number of extrapolating variables `num_extrapolating_vars` and their names `extrapolating_vars` should be specified along with the order of extrapolation `extrapolation_order`. The remaining variables will be assumed to be Sommerfeld and so any asymptotic values for these must also be provided as above.
 
 ## Evolution parameters
@@ -74,41 +74,45 @@ For more information on GRChombo's implementation of the Berger-Rigoutsos AMR al
 ### Gauge conditions for CCZ4/BSSN
 * The included CCZ4 class uses the following slicing condition:
 
-  <!-- $$
-  \partial_t \alpha = a_1 \beta^k \partial_k \alpha - a_2 \alpha^{a_3}(K -
-  2\Theta)
-  $$ -->
+$$
+\partial_t \alpha = a_1 \beta^k \partial_k \alpha - a_2 \alpha^{a_3}(K -
+2\Theta)
+$$
 
+<!--
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://latex.codecogs.com/svg.latex?%5Ccolor%7Bwhite%7D%20%20%5Cpartial_t%20%5Calpha%20%3D%20a_1%20%5Cbeta%5Ek%20%5Cpartial_k%20%5Calpha%20-%20a_2%20%5Calpha%5E%7Ba_3%7D(K%20-%0A%20%202%5CTheta)">
     <img alt="Slicing condition: Eq. (28) in https://arxiv.org/abs/2112.10567" src="https://latex.codecogs.com/svg.latex?%20%20%5Cpartial_t%20%5Calpha%20%3D%20a_1%20%5Cbeta%5Ek%20%5Cpartial_k%20%5Calpha%20-%20a_2%20%5Calpha%5E%7Ba_3%7D(K%20-%0A%20%202%5CTheta)">
   </picture>
 </div>
+-->
 
-* `lapse_power` is the power a₃. a₃ = 1.0 corresponds to 1+log slicing.
-* `lapse_coeff` is the coefficient a₂ on the right hand side. a₂ = 2.0 corresponds to 1+log slicing.
-* `lapse_advec_coeff` is the coefficient of advection terms a₁ in the lapse condition. To use the "advective" version of 1+log slicing (which is covariant), set this to 1.0 and to use the more conventional version set it to 0.0.
+* `lapse_power` is the power $a_3$. $a_3$ = 1.0 corresponds to 1+log slicing.
+* `lapse_coeff` is the coefficient $a_2$ on the right hand side. $a_2$ = 2.0 corresponds to 1+log slicing.
+* `lapse_advec_coeff` is the coefficient of advection terms $a_1$ in the lapse condition. To use the "advective" version of 1+log slicing (which is covariant), set this to 1.0 and to use the more conventional version set it to 0.0.
 * The included CCZ4 class uses the following shift condition:
 
-<!-- $$
+$$
 \partial_t\beta^i = b_1\beta^k\partial_k\beta^i + b_2 B^i,\quad
 \partial_tB^i = b_1(\beta^k\partial_kB^i 
     - \beta^k\partial_k\hat{\Gamma}^i)  
     + \partial_t\hat{\Gamma}^i - \eta B^i,
-$$ --> 
+$$ 
 
+<!--
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://latex.codecogs.com/svg.latex?%5Ccolor%7Bwhite%7D%5Cpartial_t%5Cbeta%5Ei%20%3D%20b_1%5Cbeta%5Ek%5Cpartial_k%5Cbeta%5Ei%20%2B%20b_2%20B%5Ei%2C%5Cquad%0A%5Cpartial_tB%5Ei%20%3D%20b_1(%5Cbeta%5Ek%5Cpartial_kB%5Ei%20%0A%20%20%20%20-%20%5Cbeta%5Ek%5Cpartial_k%5Chat%7B%5CGamma%7D%5Ei)%20%20%0A%20%20%20%20%2B%20%5Cpartial_t%5Chat%7B%5CGamma%7D%5Ei%20-%20%5Ceta%20B%5Ei%2C">
     <img alt="Shift conditions: Eqs. (30)-(31) in https://arxiv.org/abs/2112.10567" src="https://latex.codecogs.com/svg.latex?%5Cpartial_t%5Cbeta%5Ei%20%3D%20b_1%5Cbeta%5Ek%5Cpartial_k%5Cbeta%5Ei%20%2B%20b_2%20B%5Ei%2C%5Cquad%0A%5Cpartial_tB%5Ei%20%3D%20b_1(%5Cbeta%5Ek%5Cpartial_kB%5Ei%20%0A%20%20%20%20-%20%5Cbeta%5Ek%5Cpartial_k%5Chat%7B%5CGamma%7D%5Ei)%20%20%0A%20%20%20%20%2B%20%5Cpartial_t%5Chat%7B%5CGamma%7D%5Ei%20-%20%5Ceta%20B%5Ei%2C">
   </picture>
 </div>
+-->
 
 * `shift_advec_coeff` is the coefficient of advection terms b₁ in the shift
   condition. You'll usually want to set this to 0.0 or 1.0.
 * `shift_Gamma_coeff` is the coefficient b₂ on the right hand side of the first equation. The default is 0.75 which sets the speeds of the gauge modes to 1.0 asymptotically far away.
-* `eta` is the coefficient η of the damping term in the second equation. For the hyperbolic Gamma-driver shift condition, set this to something on the order of 1/(2M) where M is the ADM mass of the spacetime.
+* `eta` is the coefficient $\eta$ of the damping term in the second equation. For the hyperbolic Gamma-driver shift condition, set this to something on the order of $1/(2M)$ where $M$ is the ADM mass of the spacetime.
 
 ### CCZ4 and matter specific params
 For more information about CCZ4 and the conventions used, see [[ arXiv:1106.2254 | https://arxiv.org/abs/1106.2254 ]] and [[ arXiv:1307.7391 | https://arxiv.org/abs/1307.7391 ]].
@@ -116,11 +120,11 @@ For more information about CCZ4 and the conventions used, see [[ arXiv:1106.2254
 * `kappa1`, `kappa2` and `kappa3` correspond to the 3 kappa values in [[ arXiv:1106.2254 | https://arxiv.org/abs/1106.2254 ]] for CCZ4. To run BSSN they must be set to zero (GRChombo enforces this at runtime if `formulation = 1`).
   * Constraint violating modes are damped for `kappa1` > 0 and `kappa2` > -1.
   * `kappa3 = 1` corresponds to a fully covariant formulation but, in general, is not stable for spacetimes with black holes or ones where black holes form dynamically in the evolution (although see below).
-* `covariantZ4 = 0` corresponds to the original CCZ4 system in [[ arXiv:1106.2254 | https://arxiv.org/abs/1106.2254 ]]. Setting it to 1, replaces `kappa1` with `kappa1/lapse` as described in equation 27 of [[ arXiv:1307.7391 | https://arxiv.org/abs/1307.7391 ]]. This allows the stable evolution of black hole spacetimes with `kappa3 = 1` which means you can keep spatial covariance.
-* `sigma` is the coefficient for Kreiss-Oliger numerical dissipation and should be `O(Δx/Δt)`. For details on GRChombo's implementation, see §3.2.3 of [[ Katy Clough's PhD thesis | https://arxiv.org/abs/1704.06811 ]]. It cannot be made arbitrarily large as above a certain value it affects the solution. In order to guarantee stability, it must not exceed `2Δx/Δt` (see Eq. (9.9.7) in [[ Alcubierre | https://link.springer.com/article/10.1007/s10714-011-1195-5``]]) but even close to that value it can cause instability. 
+* `covariantZ4 = 0` corresponds to the original CCZ4 system in [[ arXiv:1106.2254 | https://arxiv.org/abs/1106.2254 ]]. Setting it to 1, replaces $\kappa_1$ with $\kappa_1/\alpha$ as described in equation 27 of [[ arXiv:1307.7391 | https://arxiv.org/abs/1307.7391 ]]. This allows the stable evolution of black hole spacetimes with $\kappa_3 = 1$ which means you can keep spatial covariance.
+* `sigma` is the coefficient for Kreiss-Oliger numerical dissipation and should be $\mathcal{O}(\Delta x/\Delta t)$. For details on GRChombo's implementation, see §3.2.3 of [[ Katy Clough's PhD thesis | https://arxiv.org/abs/1704.06811 ]]. It cannot be made arbitrarily large as above a certain value it affects the solution. In order to guarantee stability, it must not exceed $2\Delta x/\Delta t$ (see Eq. (9.9.7) in [[ Alcubierre | https://link.springer.com/article/10.1007/s10714-011-1195-5``]]) but even close to that value it can cause instability. 
 *(PRO TIP: In general more dissipation is always helpful in reducing boundary errors, but if you see the "checkerboard of death" - an instability in which alternate cells are growing in opposite directions - you probably have it set too high.)*
 * `min_chi` and `min_lapse` set floors for these components of the CCZ4 evolution. In general these quantities should be positive definite. Note that for cosmological spacetimes, where the value of the lapse and shift are related to the scale factor and may change exponentially, these limits may need to be disabled or lowered.
-* `G_Newton` is the Gravitational Constant, G, in geometric units. The default is 1.0, but if you have a field with a very small energy density, you may wish to keep the field values of order 1 and absorb the smallness into G.
+* `G_Newton` is the Gravitational Constant, $G$, in geometric units. The default is 1.0, but if you have a field with a very small energy density, you may wish to keep the field values of order 1 and absorb the smallness into $G$.
 
 ## Extraction params
 
