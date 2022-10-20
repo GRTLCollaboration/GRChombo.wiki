@@ -4,6 +4,21 @@ Most of the changes we make are backwards compatible meaning that if you merge t
 
 Below we will try to list new features/enhancements and bugfixes, how to use them/take advantage of them and link to the relevant pull requests which will have more information in order from newest to oldest. We will also try to describe any more significant changes that require modifying existing examples in order to work.
 
+### Diagnostics variable tagging [#219](https://github.com/GRChombo/GRChombo/pull/219)
+* This just adds the ability to use diagnostics variables in the tagging
+  criterion.
+* There is a new virtual function with the signature
+  ```cpp
+  virtual void
+  GRAMRLevel::computeTaggingCriterion(FArrayBox &tagging_criterion,
+                                      const FArrayBox &current_state,
+                                      const FArrayBox &current_state_diagnostics);
+  ```
+  which can you overload in your examples' `PhysicsLevel` class.
+* You can continue using the old overload so there is no need to change your
+  examples if you don't want to use diagnostic variable tagging.
+
+
 ### Clang Format pre-commit hook [#198](https://github.com/GRChombo/GRChombo/pull/198)
 * There are now [instructions on the wiki](https://github.com/GRChombo/GRChombo/wiki/Using-Clang-Format) on how to set-up a pre-commit hook that will check your code is formatted correctly according to our Clang Format configuration before allowing you to commit changes.
 * In order to use it, you will need to be up-to-date with this PR.
