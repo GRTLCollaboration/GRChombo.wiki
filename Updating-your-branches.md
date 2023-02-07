@@ -4,6 +4,13 @@ Most of the changes we make are backwards compatible meaning that if you merge t
 
 Below we will try to list new features/enhancements and bugfixes, how to use them/take advantage of them and link to the relevant pull requests which will have more information in order from newest to oldest. We will also try to describe any more significant changes that require modifying existing examples in order to work.
 
+### Update GitHub actions [#221](https://github.com/GRChombo/GRChombo/pull/221)
+* The main user-facing change in this PR is that the version of `clang-format` used to enforce
+  the style of the code has been updated from v10 to v15 which formats very slightly differently.
+* You should upgrade your local version of `clang-format` to the new version.
+  Instructions on how to install `clang-format` can be found in the 
+  [wiki](https://github.com/GRChombo/GRChombo/wiki/Using-Clang-Format).
+
 ### Diagnostics variable tagging [#219](https://github.com/GRChombo/GRChombo/pull/219)
 * This just adds the ability to use diagnostics variables in the tagging
   criterion.
