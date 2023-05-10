@@ -9,7 +9,7 @@ Assuming this compiles with no errors, an executable will have been produced wit
 Normally you will not want to output the resulting hdf5 files to your home directory (where you would normally store the code), so you should amend the following lines in the params.txt file to give the (full, not relative) path to your scratch directory, where large temporary output files are stored, e.g.
 
     chk_prefix = /scratch/myname/BinaryBHchk_
-    plt_prefix = /scratch/myname/BinaryBHchk_
+    plt_prefix = /scratch/myname/BinaryBHplt_
 
 The executable can be run in parallel (e.g. on 4 processors) using a command like
 
