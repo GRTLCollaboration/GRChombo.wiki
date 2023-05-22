@@ -4,9 +4,9 @@ Note that some of the following instructions will only work with newer versions 
 
 ## Getting Clang Format
 
-We recommend installing `clang-format` using the Python package manager `pip` (see [here](https://packaging.python.org/tutorials/installing-packages/) if you don't have `pip` available). You should install the version that is current enforced by [the GitHub action](https://github.com/GRChombo/GRChombo/blob/main/.github/workflows/test-clang-format.yml) that checks it (currently v15 at time of writing). This can be done with a command such as
+We recommend installing `clang-format` using the Python package manager `pip` (see [here](https://packaging.python.org/tutorials/installing-packages/) if you don't have `pip` available). You should install the version that is current enforced by [the GitHub action](https://github.com/GRChombo/GRChombo/blob/main/.github/workflows/test-clang-format.yml) that checks it (currently v16 at time of writing). This can be done with a command such as
 ```bash
-python3 -m pip install --user clang-format==15.0.7
+python3 -m pip install --user clang-format==16.0.4
 ```
 Note that the `--user` flag means that `clang-format` will be installed to your home directory (specifically `$HOME/.local/bin`) rather than a system directory but you can of course omit this flag and install to a system directory if you prefer and have superuser permissions. Make sure the directory in which it is installed is in your `PATH` environment variable so you can run the command `clang-format` without having to specify the full path. This can be done by adding the line
 ```bash
