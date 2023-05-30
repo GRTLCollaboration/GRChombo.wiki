@@ -37,6 +37,7 @@
 * [[Tips and tricks|Tips and tricks]]
   * [[Compilation FAQ|Compilation FAQ]]
   * [[Debugging tools|Debugging tools]]
+  * [[Jobscript tips and examples | Jobscript tips and examples]]
   * [[Visualisation tips|Visualisation tips]]
   * [[Useful resources|Useful resources]]
 
