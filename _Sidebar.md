@@ -27,6 +27,7 @@
       * [[Structure of the code (aka where is everything?) | Structure of the code (aka where is everything?)]]
       * [[A new Example folder | A new Example folder]]
       * [[Additions to Source code | Additions to Source code]]
+      * [[Pull requests | Pull requests]]
       * [[Hands on example with domain walls|Hands on example with domain walls]]
       * [[Hands on example with Brill waves|Hands on example with Brill waves]]
   * [[Using Clang Format | Using Clang Format]]
