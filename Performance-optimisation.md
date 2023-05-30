@@ -17,7 +17,9 @@ There is also a minimum box size (block_factor), which we usually set to be equa
 
 ## Other tips for optimisation
 
-- Compile with DEBUG=FALSE and OPT=TRUE.
+- Compile with DEBUG=FALSE and OPT=TRUE
+- Sometimes running with a few spare processes can give a big speed up, rather than running with exactly 1 box per process.
+- Look at the jobscripts in [Jobscript tips and examples](https://github.com/GRChombo/GRChombo/wiki/Jobscript-tips-and-examples) for optimisation ideas when running
 - One can also compile with OPT=HIGH, which offers a significant speed up as it turns off the CH_assert() functions which check conditions are met, and initialises values to zero rather than to a large number. Note that this is *not a good idea* when debugging code as it will cause memory leaks rather than ordered exits with error messages (for example, if one accesses data outside the current box). But it should be used during production runs once code is stable.
 - Adjust fill_ratio to make regridding more or less aggressive - A high fill ratio will try to exactly fit tagged regions, a low fill ratio will allow boxes to be larger and contain untagged cells.
 - Minimise input/output - only write checkpoint files as often as you need them, and consider using plot files if you only need to view several quantities.
