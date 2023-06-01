@@ -280,5 +280,3 @@ workdir="$SLURM_SUBMIT_DIR"
 mpirun -ppn $mpi_tasks_per_node -np $SLURM_NTASKS $application $options
 
 ```
-
-etc
