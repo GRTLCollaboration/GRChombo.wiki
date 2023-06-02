@@ -8,7 +8,7 @@ In general we follow the conventions found in the style guide for C++ at https:/
 
 One of our key rules is that **variable names should not be abbreviated**. Everything should be called something recognisable, even if it takes longer to type. 
 
-All code should be commented frequently but concisely. Please provide references to a specific arXiv paper where you use a formula that is not generally know or which has several variants.  
+All code should be commented frequently but concisely. Please provide references to a specific arXiv paper where you use a formula that is not generally known or which has several variants.  
 
 ## Specific additions or differences to the standard C++ conventions
 
@@ -21,34 +21,47 @@ All code should be commented frequently but concisely. Please provide references
 * Function arguments a and underscore e.g. a_level
 * nth derivative is denoted by d + number e.g. d1.chi, d2.chi etc
 * Derivatives indices on tensors are located last, e.g. `d2_xy of A_ij` will be denoted as `d2.A[i][j][x][y]`. 
-* Specify tensor index types with upper case cap, e.g. h_UU is h^{ij}. If unmarked, the default is lower e.g. h is h_{ij}. (Note - one exception to rule is Gamma / chris.contracted which is U.)
+* Specify tensor index types with upper case cap, e.g. h_UU is $h^{ij}$. If unmarked, the default is lower e.g. h is $h_{ij}$. (Note - one exception to rule is Gamma / chris.contracted which is U.)
 * No abbreviations apart from:
-ptr
-int
-chris
-advec
-rhs
-deriv
-vars
-coeff
-phys
-conf
-div
-num
-Re
-Im
-* Zdot = \dot{Z} but Z_dot_stuff = Z . stuff
-* By default the quantities are the conformal ones (e.g. Gamma is \tilde \Gamma^i), phys = not conformal, conf = explicitly conformal
-* Operators on an object are not understored
+  ```
+  ptr
+  int
+  chris
+  advec
+  rhs
+  deriv
+  vars
+  coeff
+  phys
+  conf
+  div
+  num
+  Re
+  Im
+  ```
+* `Zdot` = $\dot{Z}$ but `Z_dot_stuff` = $Z\cdot \mathrm{stuff}$
+* By default the quantities are the conformal ones (e.g. Gamma is $\tilde{\Gamma}^i$), phys = not conformal, conf = explicitly conformal
+* Operators on an object are not underscored
 * Greek vars - the use of capital letters makes a difference, so Pi != pi.
 * User enums c_name. Otherwise caps and underscore - e.g. FILL_GHOST_CELLS
 
-## Git[hub] conventions
+## Git[Hub] conventions
 
-Here are some things that you should do when using the code in terms of Github:
+Here are some things that you should do when using the code in terms of Git[Hub]:
 
 * All branch names should be in lower case 
 * Any spaces in branch names should be replaced with underscores
 * Please use `enhancement/your_branch_name` for any general code improvements and modifications of existing features, `feature/your_branch_name` for any new features  and `simulation/your_branch_name` for any edits to the code for the purpose of simulations. `bugfix/ISSUE_NUMBER` can be used for bug fixes, and should be linked to an issue.
+* When writing commit messages, please try to follow [this style
+  guide](https://cbea.ms/git-commit/). In particular
+  * The _title_ of your commit message should be
+    * Ideally less than 50 characters
+    * Written in the imperative mood i.e. it should complete the sentence
+      "If applied, this commit will ..."
+    * Start with a capital letter but omit the full stop
+  * The _body_ of your commit message (if necessary) should
+    * Wrapped at 72 characters.
+    * Explain _what_ and _why_ you have made the change.
+    * Link to any relevant GitHub issues.
 * Rebase your commits! For example a commit that says "forgot a semi-colon" should not exist. The command is `git rebase -i`
 * For small pull requests the policy is to squash the commits into one, but for larger amendments (of more than say 1-2 files) commits should be left intact.
