@@ -50,19 +50,23 @@ All code should be commented frequently but concisely. Please provide references
 
 Here are some things that you should do when using the code in terms of Git[Hub]:
 
-* All branch names should be in lower case 
-* Any spaces in branch names should be replaced with underscores
+* All branch names should be in lower case.
+* Any spaces in branch names should be replaced with underscores.
 * Please use `enhancement/your_branch_name` for any general code improvements and modifications of existing features, `feature/your_branch_name` for any new features  and `simulation/your_branch_name` for any edits to the code for the purpose of simulations. `bugfix/ISSUE_NUMBER` can be used for bug fixes, and should be linked to an issue.
 * When writing commit messages, please try to follow [this style
-  guide](https://cbea.ms/git-commit/). In particular
+  guide](https://cbea.ms/git-commit/). In particular, 
   * The _title_ of your commit message should be
-    * Ideally less than 50 characters
+    * Ideally less than 50 characters.
     * Written in the imperative mood i.e. it should complete the sentence
-      "If applied, this commit will ..."
-    * Start with a capital letter but omit the full stop
+      "If applied, this commit will ...".
+    * Start with a capital letter but omit the full stop.
   * The _body_ of your commit message (if necessary) should
     * Wrapped at 72 characters.
     * Explain _what_ and _why_ you have made the change.
     * Link to any relevant GitHub issues.
-* Rebase your commits! For example a commit that says "forgot a semi-colon" should not exist. The command is `git rebase -i`
+* Rebase your commits to avoid lots of tiny ones! For example a commit that says
+  "forgot a semi-colon" should not exist. The command is 
+  ```bash
+  git rebase -i
+  ```
 * For small pull requests the policy is to squash the commits into one, but for larger amendments (of more than say 1-2 files) commits should be left intact.
