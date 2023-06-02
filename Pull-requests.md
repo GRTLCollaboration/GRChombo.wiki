@@ -6,7 +6,7 @@ permission, but if you are unsure contact Katy or Miren. It may take a little
 time for it to be reviewed, but always consider adding your code if you have
 made a nice new feature, and consider it an absolute moral obligation to report
 bugs (by creating a [new
-issue](https://github.com/GRChombo/GRChombo/issues/new/choose)) Although
+issue](https://github.com/GRChombo/GRChombo/issues/new/choose)). Although
 contributing back your changes might not naively seem like the absolute best use
 of your time, remember that if everyone contributes back their features and
 modifications, this saves time for others when they need them for a project
