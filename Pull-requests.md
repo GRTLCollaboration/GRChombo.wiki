@@ -15,7 +15,8 @@ later on; it is in everyone's collective interest!
 ## Step 1: Testing
 
 Thoroughly test your code and ensure as far as practically possible that it does
-not introduce any regressions. If you are pushing to a branch in this repo, then
+not introduce any regressions. If you are pushing to a branch in this repo 
+(see [below](#step-2-a-fresh-copy) on how to do this), then
 the tests are automatically run with multiple compilers every time you push new
 changes, although this is not sufficient on its own to ensure correctness of
 your new feature and that it does not introduce regressions.  For large new
@@ -33,8 +34,12 @@ easiest to start with a new branch based off this `main` branch and copy in your
 changes incrementally to this new branch. Make sure you
 have fetched/pulled the latest commits from the `main` branch on GitHub before
 starting. When pushing to GitHub, please push to this repository rather than
-your own fork (Contact [Katy](https://github.com/KAClough/) or
-[Miren](https://github.com/mirenradia) if you don't have permissions). 
+your own fork 
+
+> **Note**
+> Contact [Katy](https://github.com/KAClough/) or
+> [Miren](https://github.com/mirenradia) if you don't have the necessary
+> permissions to push to this repository.
 
 If you have a local clone of your fork, you can add the main public "upstream"
 repository as a new remote repository using the command
@@ -61,6 +66,10 @@ git push -u upstream enhancement/my_new_enhancement
 This local branch will be set to track a branch of the same name in the
 upstream repository (rather than on your fork).
 
+Alternatively, if you don't want to have to deal with multiple remote
+repositories, you can clone this repository to a separate directory to your
+fork.
+
 It is probably useful to make your changes in several staged commits, so that
 you can look back through the process of what you did. For example, if you plan
 to add a new file and then amend it, first add the file, then commit, then amend
@@ -79,12 +88,15 @@ do
 git commit
 ```
 which should open you into a text editor where you can separate out the short
-title of the commit from a more detailed description in the body (this is not
-always necessary for small changes). The default editor is usually `vim` but if
-you prefer a different editor you can change it using the command
-```bash
-git config --global core.editor "<my preferred text editor command>"
-```
+title of the commit (ideally <= 50 chars) from a more detailed description in
+the body (this is not always necessary for small changes).
+
+> **Note**
+> The default editor is usually `vim` but if
+> you prefer a different editor you can change it using the command
+> ```bash
+> git config --global core.editor "<my preferred text editor command>"
+> ```
 
 Small commits for minor changes (e.g. fixing a single typo)
 should be avoided. These can be rebased or squashed into one commit using an
@@ -100,26 +112,55 @@ Having said the advice above, don't be too fussy; it's better to get the
 
 ## Step 3: Compile and debug
 
-Unless your code was already up to date with the main branch, you probably now have issues with compilation that you need to fix. You should include a test for any major changes to confirm that the feature still behaves as expected. Looking at the existing tests will give you ideas on how to set these up, but ask for help if you aren't sure.
+Unless your code was already up-to-date with the main branch, you may now have
+compilation issues that you need to fix. You should add a new test for any major
+changes to confirm that the feature still behaves as expected and later changes
+don't introduce regressions. Looking at the existing tests will give you ideas
+on how to set these up, but ask for help if you aren't sure.
 
 ## Step 4: Tidy and comment the code
 
-All new code will be held to high standards of readability. You need to follow the design principles in [Adding an example](https://github.com/GRChombo/GRChombo/wiki/Adding-an-example), and the coding conventions in [Coding conventions](https://github.com/GRChombo/GRChombo/wiki/Coding-conventions) - in particular you will need to use [Clang Format](https://github.com/GRChombo/GRChombo/wiki/Using-Clang-Format). You should also draft documentation for the wiki for any major new features that need explaining. 
+All new code will be held to high standards of readability. You should follow
+the design principles in [Adding an
+example](https://github.com/GRChombo/GRChombo/wiki/Adding-an-example), and the
+coding conventions in [Coding
+conventions](https://github.com/GRChombo/GRChombo/wiki/Coding-conventions). In
+particular you will need to ensure code is formatted using [Clang
+Format](https://github.com/GRChombo/GRChombo/wiki/Using-Clang-Format). You
+should also draft documentation for the wiki for any major new features that
+need explaining. 
 
 ## Step 5: Create a pull request (PR)
 
-Open a new Pull request (PR) in GitHub in the public GRChombo repository, requesting to merge code from your new branch into the main branch. 
+Open a [new Pull request (PR)](https://github.com/GRChombo/GRChombo/compare) in
+this repository, requesting to merge code from your new branch into the `main`
+branch.
 
-This is a place for your new code to be reviewed by other members of the collaboration and optimised prior to inclusion. The format is mostly self explanatory, but will highlight the changes to the code you have made, and run basic tests on them.
+This is a place for your new code to be reviewed by other members of the
+collaboration and improved prior to inclusion. The format is mostly
+self-explanatory, but will highlight the changes to the code you have made, and
+show whether the automatically run unit tests have passed.
 More details on GitHub pull requests are given here:
-[Pull Requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests#:~:text=Pull%20requests%20let%20you%20tell,merged%20into%20the%20base%20branch.)
+[Pull Requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
 
-The main thing you need to do is write some text which explains what your amendment does, why it is needed, and how you have confirmed that it works as required. 
+The main thing you need to do is write some text which explains what your
+amendment does, why it is needed, and how you have confirmed that it works as
+required. You should also explain the reasoning behind any unusual approaches
+you may have taken.
 
-You can make the PR "draft" if you don't want anyone to look at it yet.
+You can make the PR
+[draft](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests#draft-pull-requests)
+if you don't want anyone to review it yet but might appreciate constructive
+comments.
 
 ## Step 6 : Review
 
-The code needs to be reviewed by someone else in the collaboration, and strictly it should not be someone from the same institution as you or who has collaborated on the same project that produced the code. It needs to be someone critical who can look at it with fresh eyes and really challenge whether it is good quality code. The person you want to review it should be tagged in the PR, if in doubt tag both @mirenradia and @KAClough and we will do it or delegate.
+The code needs to be reviewed by someone else in the collaboration, and strictly
+it should not be someone from the same institution as you or who has
+collaborated on the same project that produced the code. It needs to be someone
+critical who can look at it with fresh eyes and really challenge whether it is
+good quality code. The person you want to review it should be tagged in the PR,
+if in doubt tag both @mirenradia and @KAClough and we will do it or delegate.
 
-*TOP TIP: Don't take the review personally! Use it as a learning experience and really engage in the discussions to make the code as good as it can be. (Respectful) creative conflict is your friend.* 
+> **Note**
+> TOP TIP: Don't take the review personally! Use it as a learning experience and really engage in the discussions to make the code as good as it can be. (Respectful) creative conflict is your friend. 
