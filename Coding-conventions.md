@@ -54,7 +54,24 @@ Here are some things that you should do when using the code in terms of Git[Hub]
 * Any spaces in branch names should be replaced with underscores.
 * Please use `enhancement/your_branch_name` for any general code improvements and modifications of existing features, `feature/your_branch_name` for any new features  and `simulation/your_branch_name` for any edits to the code for the purpose of simulations. `bugfix/ISSUE_NUMBER` can be used for bug fixes, and should be linked to an issue.
 * When writing commit messages, please try to follow [this style
-  guide](https://cbea.ms/git-commit/). In particular, 
+  guide](https://cbea.ms/git-commit/). In particular,
+  * Rather than writing one long message using a command such as
+    ```bash
+    git commit -m "My really really really long single-line commit message that goes on for far too long"
+    ```
+    do
+    ```bash
+    git commit
+    ```
+    which should open you into a text editor where you can separate out the
+    short title of the commit from a more detailed description in the body (this
+    is not always necessary for small changes).
+    > :information_source: **Note**
+    > The default editor is usually `vim` but if
+    > you prefer a different editor you can change it using the command
+    > ```bash
+    > git config --global core.editor "<my preferred text editor command>"
+    > ```
   * The _title_ of your commit message should be
     * Ideally less than 50 characters.
     * Written in the imperative mood i.e. it should complete the sentence
