@@ -22,7 +22,7 @@ All code should be commented frequently but concisely. Please provide references
 * Function arguments a and underscore e.g. `a_level`
 * nth derivative is denoted by `d` + number e.g. `d1.chi`, `d2.chi` etc
 * Derivatives indices on tensors are located last, e.g. `d2_xy` of `A_ij` will be denoted as `d2.A[i][j][x][y]`. 
-* Specify tensor index types with upper case cap, e.g. `h_UU` is $h^{ij}$. If unmarked, the default is lower e.g. `h` is $h_{ij}$. (Note - one exception to rule is `Gamma` / `chris.contracted` which is U. - one more exception is `shift` which is also U.)
+* Specify tensor index types with upper case cap, e.g. `h_UU` is $h^{ij}$. If unmarked, the default is lower e.g. `h` is $h_{ij}$. (Note - two exceptions to rule are `Gamma` / `chris.contracted` and `shift` which are both U.)
 * No abbreviations apart from:
   ```
   ptr
