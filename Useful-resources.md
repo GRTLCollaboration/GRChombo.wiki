@@ -7,7 +7,7 @@ Several members of our collaboration completed their PhDs whilst working on GRCh
 * [Scalar fields in Numerical Relativity](https://inspirehep.net/literature/1594710) by K. Clough
 * [Exotic Compact Objects in Numerical Relativity](https://inspirehep.net/literature/1813886) by T. Helfer
 * [The role of strong gravity in the early universe](https://inspirehep.net/literature/2127265) by J. Aurrekoetxea
-* [Numerical modelling of gravitational wave sources in general relativity](https://doi.org/10.17863/CAM.98056) by M Radia
+* [Numerical modelling of gravitational wave sources in general relativity](https://doi.org/10.17863/CAM.98056) by M. Radia
 
 The collaboration meets semi-regularly for a catch up and to plan future work. Once a year this includes a "Learn the code" day where more experienced members give training sessions on key aspects of the code. Some slides from previous meetings are provided below:
 
