@@ -2,11 +2,12 @@
 
 Several members of our collaboration completed their PhDs whilst working on GRChombo, and their theses are a useful source of information about the code and how it is used in research:
 
-* [[ Numerical Simulations of Instabilities in GR | https://www.repository.cam.ac.uk/handle/1810/283135 ]] by M Kunesch
-* [[Applications of Numerical Relativity Beyond Astrophysics ﻿| https://www.repository.cam.ac.uk/handle/1810/206446/browse?type=author&value=Tunyasuvunakool%2C+Saran]] by S Tunyasuvunakool
-* [[ Scalar fields in Numerical Relativity | https://arxiv.org/abs/1704.06811 ]] by K Clough
-* [[ Exotic Compact Objects in Numerical Relativity | https://inspirehep.net/literature/1813886 ]] by T Helfer
-* [[ The role of strong gravity in the early universe | https://inspirehep.net/literature/2127265 ]] by J Aurrekoetxea
+* [Numerical Simulations of Instabilities in GR](https://doi.org/10.17863/CAM.30498) by M. Kunesch
+* [Applications of Numerical Relativity Beyond Astrophysics](https://doi.org/10.17863/CAM.7743) by S. Tunyasuvunakool
+* [Scalar fields in Numerical Relativity](https://inspirehep.net/literature/1594710) by K. Clough
+* [Exotic Compact Objects in Numerical Relativity](https://inspirehep.net/literature/1813886) by T. Helfer
+* [The role of strong gravity in the early universe](https://inspirehep.net/literature/2127265) by J. Aurrekoetxea
+* [Numerical modelling of gravitational wave sources in general relativity](https://doi.org/10.17863/CAM.98056) by M Radia
 
 The collaboration meets semi-regularly for a catch up and to plan future work. Once a year this includes a "Learn the code" day where more experienced members give training sessions on key aspects of the code. Some slides from previous meetings are provided below:
 
