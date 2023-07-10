@@ -11,13 +11,13 @@ The apparent horizon finder used PETSc. A page of miscellaneous tips on how to i
 ## Using PETSc with Mac
 This was done using macOS BigSur but may work for other macOS. Official PETSc install [website](https://petsc.org/release/install/download/).
 
-* Download PETSc from github
+Download PETSc from github
 
-`git clone -b release https://gitlab.com/petsc/petsc.git petsc`
+    git clone -b release https://gitlab.com/petsc/petsc.git petsc
 
-`git pull # obtain new release fixes (since a prior clone or pull)`
+    git pull # obtain new release fixes (since a prior clone or pull)
 
-* Configure PETSc (from the home of PETSc installation)
+Configure PETSc (from the home of PETSc installation)
 
 `./configure --with-cc="my_c_compiler" --with-cxx="my_c++_compiler" --with-fc="my_fortran_compiler" --with-hdf5-dir="my_hdf5_path"`
 
