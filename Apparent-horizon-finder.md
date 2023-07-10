@@ -14,7 +14,6 @@ This was done using macOS BigSur but may work for other macOS. Official PETSc in
 Download PETSc from github
 
     git clone -b release https://gitlab.com/petsc/petsc.git petsc
-
     git pull # obtain new release fixes (since a prior clone or pull)
 
 Configure PETSc (from the home of PETSc installation)
