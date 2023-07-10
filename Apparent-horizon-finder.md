@@ -24,3 +24,5 @@ This was done using macOS BigSur but may work for other macOS. Official PETSc in
 for example
 
 `./configure --with-cc=mpicc --with-cxx=mpicxx --with-fc=mpifort --with-hdf5-dir=/usr/local/Cellar/hdf5/1.12.2_2`
+
+* Successful configure should give a PETSC_DIR and PETSC_ARCH. PETSC_DIR is the home directory of the PETSc repository. Set both PETSC_DIR and PETSC_ARCH as environment variables in one of `~/.bashrc`, `~/.bash_profile`, `~/.zshrc` or `~/.zsh_profile` depending which sell you use (zshell is defualt on macOS Catalina / 10.15 or newer).
