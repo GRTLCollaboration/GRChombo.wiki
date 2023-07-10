@@ -19,7 +19,7 @@ This was done using macOS BigSur but may work for other macOS. Official PETSc in
 
 * Configure PETSc (from the home of PETSc installation)
 
-`./configure --with-cc=xxx --with-cxx=xxx --with-fc=xxx --with-hdf5-dir=xxx`
+`./configure --with-cc="my_c_compiler" --with-cxx="my_c++_compiler" --with-fc="my_fortran_compiler" --with-hdf5-dir="my_hdf5_path"`
 
 for example
 
