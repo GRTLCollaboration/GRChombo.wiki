@@ -57,27 +57,9 @@ Now compile compile Chombo in the usual way from `$CHOMBO_HOME` ( = `.../Chombo/
     make realclean
     make lib -j 8
 
-Edit `GNUmakefile` in the desired GRChombo Example directory, it should look something like 
+Edit `GNUmakefile` in the desired GRChombo Example directory, it should include something like 
 
 ```
-# -*- Mode: Makefile -*-
-
-### This makefile produces an executable for each name in the `ebase'
-###  variable using the libraries named in the `LibNames' variable.
-
-# Included makefiles need an absolute path to the Chombo installation
-# CHOMBO_HOME := Please set the CHOMBO_HOME locally (e.g. export CHOMBO_HOME=... in bash)
-
-#ifndef BOOST_ROOT
-#               $(error The EMDBH example requires BOOST_ROOT to be set to the root of the boost library directory.)
-#endif
-
-GRCHOMBO_SOURCE = ../../Source
-
-ebase := Main_EMDBH
-
-LibNames := AMRTimeDependent AMRTools BoxTools
-
 src_dirs := $(GRCHOMBO_SOURCE)/utils \
             $(GRCHOMBO_SOURCE)/simd  \
             $(GRCHOMBO_SOURCE)/CCZ4  \
