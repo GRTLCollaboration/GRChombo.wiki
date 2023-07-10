@@ -51,3 +51,11 @@ Change the `Make.defs.local` file in `Chombo/lib/`. Make sure to include
 
 * `syslibflags     = ${MPI_LINKFLAGS} -lblas -llapack -L${PETSC_DIR}/${PETSC_ARCH}/lib -lpetsc -framework Accelerate`
 * `cxxcppflags    := ${cxxcppflags} -DUSE_AHFINDER`
+
+Now compile compile Chombo in the usual way from `Chombo/lib`
+
+    make realclean
+  
+    make lib -j 8
+
+and make GRChombo the usual way (again using the `make realclean` option before `make all`).
