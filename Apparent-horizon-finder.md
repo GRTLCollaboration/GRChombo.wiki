@@ -55,7 +55,6 @@ Change the `Make.defs.local` file in `Chombo/lib/`. Make sure to include
 Now compile compile Chombo in the usual way from `Chombo/lib`
 
     make realclean
-  
     make lib -j 8
 
 and make GRChombo the usual way (again using the `make realclean` option before `make all`).
