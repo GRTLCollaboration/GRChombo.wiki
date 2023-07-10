@@ -68,7 +68,7 @@ src_dirs := $(GRCHOMBO_SOURCE)/utils \
             $(GRCHOMBO_SOURCE)/GRChomboCore  \
             $(GRCHOMBO_SOURCE)/TaggingCriteria  \
             $(GRCHOMBO_SOURCE)/AMRInterpolator  \
-            $(GRCHOMBO_SOURCE)/InitialConditions/my_initial_data  \
+            $(GRCHOMBO_SOURCE)/InitialConditions/path/to/initial/data  \
             $(GRCHOMBO_SOURCE)/BlackHoles \
             $(GRCHOMBO_SOURCE)/ApparentHorizonFinder \
             $(PETSC_DIR)/include \
