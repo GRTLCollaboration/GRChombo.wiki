@@ -47,12 +47,12 @@ or
 
 where the second option is only required if PETSC_DIR and PETSC_ARCH have not been set as environment variables.
 
-Change the `Make.defs.local` file in `Chombo/lib/`. Make sure to include
+Change the `Make.defs.local` file in `$CHOMBO_HOME` (= `.../Chombo/lib`). Make sure to include
 
 * `syslibflags     = ${MPI_LINKFLAGS} -lblas -llapack -L${PETSC_DIR}/${PETSC_ARCH}/lib -lpetsc -framework Accelerate`
 * `cxxcppflags    := ${cxxcppflags} -DUSE_AHFINDER`
 
-Now compile compile Chombo in the usual way from `Chombo/lib`
+Now compile compile Chombo in the usual way from `$CHOMBO_HOME` (= `.../Chombo/lib`)
 
     make realclean
     make lib -j 8
