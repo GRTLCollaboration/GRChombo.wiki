@@ -18,17 +18,20 @@ Download PETSc from github
 
 Configure PETSc (from the home of PETSc installation)
 
-`./configure --with-cc="my_c_compiler" --with-cxx="my_c++_compiler" --with-fc="my_fortran_compiler" --with-hdf5-dir="my_hdf5_path"`
+    ./configure --with-cc="my_c_compiler" --with-cxx="my_c++_compiler" --with-fc="my_fortran_compiler" --with-hdf5-dir="my_hdf5_path"
 
 for example
 
-`./configure --with-cc=mpicc --with-cxx=mpicxx --with-fc=mpifort --with-hdf5-dir=/usr/local/Cellar/hdf5/1.12.2_2`
+    ./configure --with-cc=mpicc --with-cxx=mpicxx --with-fc=mpifort --with-hdf5-dir=/usr/local/Cellar/hdf5/1.12.2_2
 
-* Successful configure should give a PETSC_DIR and PETSC_ARCH. PETSC_DIR is the home directory of the PETSc repository. Set both PETSC_DIR and PETSC_ARCH as environment variables in one of `~/.bashrc`, `~/.bash_profile`, `~/.zshrc` or `~/.zsh_profile` depending which shell you use (zshell is defualt on macOS Catalina / 10.15 or newer)
+Successful configuration should give `PETSC_DIR` and `PETSC_ARCH` paths. `PETSC_DIR` is the home directory of the PETSc repository. Set both `PETSC_DIR` and `PETSC_ARCH` as environment variables in one of `~/.bashrc`, `~/.bash_profile`, `~/.zshrc` or `~/.zsh_profile` depending which shell you use (zshell is defualt on macOS Catalina / 10.15 or newer)
 
-* Install PETSc with make
+Install PETSc with make
 
-`make all` or `make PETSC_DIR=${PETSC_DIR} PETSC_ARCH=${PETSC_ARCH} all` where the second option is only required if PETSC_DIR and PETSC_ARCH have not been set as environment variables.
+    make all 
+or 
+    make PETSC_DIR=${PETSC_DIR} PETSC_ARCH=${PETSC_ARCH} all
+where the second option is only required if PETSC_DIR and PETSC_ARCH have not been set as environment variables.
 
 * Check PETSc libraries are working with 
 
