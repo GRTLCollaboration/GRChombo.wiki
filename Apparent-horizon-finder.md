@@ -16,3 +16,11 @@ This was done using macOS BigSur but may work for other macOS. Official PETSc in
 `git clone -b release https://gitlab.com/petsc/petsc.git petsc`
 
 `git pull # obtain new release fixes (since a prior clone or pull)`
+
+* Configure PETSc (from the home of PETSc installation)
+
+`./configure --with-cc=xxx --with-cxx=xxx --with-fc=xxx --with-hdf5-dir=xxx`
+
+for example
+
+`./configure --with-cc=mpicc --with-cxx=mpicxx --with-fc=mpifort --with-hdf5-dir=/usr/local/Cellar/hdf5/1.12.2_2`
