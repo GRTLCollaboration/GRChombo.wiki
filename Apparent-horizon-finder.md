@@ -11,6 +11,7 @@ The apparent horizon finder used PETSc. A page of miscellaneous tips on how to i
 ## Using PETSc with Mac
 This was done using macOS BigSur but may work for other macOS. Official PETSc install [website](https://petsc.org/release/install/download/).
 
-* Download PETSc from github,
+* Download PETSc from github
+
 `git clone -b release https://gitlab.com/petsc/petsc.git petsc
 git pull # obtain new release fixes (since a prior clone or pull)`
