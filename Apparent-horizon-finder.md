@@ -57,4 +57,44 @@ Now compile compile Chombo in the usual way from `$CHOMBO_HOME` ( = `.../Chombo/
     make realclean
     make lib -j 8
 
-and make GRChombo the usual way (again using the `make realclean` option before `make all`).
+Edit `GNUmakefile` in the desired GRChombo Example directory, it should look something like 
+
+```
+# -*- Mode: Makefile -*-
+
+### This makefile produces an executable for each name in the `ebase'
+###  variable using the libraries named in the `LibNames' variable.
+
+# Included makefiles need an absolute path to the Chombo installation
+# CHOMBO_HOME := Please set the CHOMBO_HOME locally (e.g. export CHOMBO_HOME=... in bash)
+
+#ifndef BOOST_ROOT
+#               $(error The EMDBH example requires BOOST_ROOT to be set to the root of the boost library directory.)
+#endif
+
+GRCHOMBO_SOURCE = ../../Source
+
+ebase := Main_EMDBH
+
+LibNames := AMRTimeDependent AMRTools BoxTools
+
+src_dirs := $(GRCHOMBO_SOURCE)/utils \
+            $(GRCHOMBO_SOURCE)/simd  \
+            $(GRCHOMBO_SOURCE)/CCZ4  \
+            $(GRCHOMBO_SOURCE)/Matter  \
+            $(GRCHOMBO_SOURCE)/BoxUtils  \
+            $(GRCHOMBO_SOURCE)/GRChomboCore  \
+            $(GRCHOMBO_SOURCE)/TaggingCriteria  \
+            $(GRCHOMBO_SOURCE)/AMRInterpolator  \
+            $(GRCHOMBO_SOURCE)/InitialConditions/EMDBH  \
+            $(GRCHOMBO_SOURCE)/InitialConditions/EMDBH/1D_SOL \
+            $(GRCHOMBO_SOURCE)/Stars \
+            $(GRCHOMBO_SOURCE)/BlackHoles \
+            $(GRCHOMBO_SOURCE)/ApparentHorizonFinder \
+            $(PETSC_DIR)/include \
+            ${PETSC_DIR}/${PETSC_ARCH}/include
+
+include $(CHOMBO_HOME)/mk/Make.test
+```
+
+Make GRChombo the usual way (again using the `make realclean` option before `make all`).
