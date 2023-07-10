@@ -49,5 +49,5 @@ where the second option is only required if PETSC_DIR and PETSC_ARCH have not be
 
 Change the `Make.defs.local` file in `Chombo/lib/`. Make sure to include
 
-`syslibflags     = ${MPI_LINKFLAGS} -lblas -llapack -L${PETSC_DIR}/${PETSC_ARCH}/lib -lpetsc -framework Accelerate
-cxxcppflags    := ${cxxcppflags} -DUSE_AHFINDER`
+* `syslibflags     = ${MPI_LINKFLAGS} -lblas -llapack -L${PETSC_DIR}/${PETSC_ARCH}/lib -lpetsc -framework Accelerate
+* `cxxcppflags    := ${cxxcppflags} -DUSE_AHFINDER`
