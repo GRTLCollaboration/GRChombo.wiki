@@ -25,4 +25,17 @@ for example
 
 `./configure --with-cc=mpicc --with-cxx=mpicxx --with-fc=mpifort --with-hdf5-dir=/usr/local/Cellar/hdf5/1.12.2_2`
 
-* Successful configure should give a PETSC_DIR and PETSC_ARCH. PETSC_DIR is the home directory of the PETSc repository. Set both PETSC_DIR and PETSC_ARCH as environment variables in one of `~/.bashrc`, `~/.bash_profile`, `~/.zshrc` or `~/.zsh_profile` depending which sell you use (zshell is defualt on macOS Catalina / 10.15 or newer).
+* Successful configure should give a PETSC_DIR and PETSC_ARCH. PETSC_DIR is the home directory of the PETSc repository. Set both PETSC_DIR and PETSC_ARCH as environment variables in one of `~/.bashrc`, `~/.bash_profile`, `~/.zshrc` or `~/.zsh_profile` depending which shell you use (zshell is defualt on macOS Catalina / 10.15 or newer)
+
+* Install PETSc with make
+
+`make all` or `make PETSC_DIR=${PETSC_DIR} PETSC_ARCH=${PETSC_ARCH} all` where the second option is only required if PETSC_DIR and PETSC_ARCH have not been set as environment variables.
+
+* Check PETSc libraries are working with 
+
+`make check` or `make PETSC_DIR=${PETSC_DIR} PETSC_ARCH=${PETSC_ARCH} check` where the second option is only required if PETSC_DIR and PETSC_ARCH have not been set as environment variables.
+
+* Change the `Make.defs.local` file in `Chombo/lib/` make sure to include
+
+`syslibflags     = ${MPI_LINKFLAGS} -lblas -llapack -L${PETSC_DIR}/${PETSC_ARCH}/lib -lpetsc -framework Accelerate
+cxxcppflags    := ${cxxcppflags} -DUSE_AHFINDER`
