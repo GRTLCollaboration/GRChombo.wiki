@@ -83,7 +83,7 @@ Download PETSc from github
 
 Configure PETSc (from the home of PETSc installation)
 
-    ./configure --with-cc="my_c_compiler" --with-cxx="my_c++_compiler" --with-fc="my_fortran_compiler" --with-hdf5-dir="my_hdf5_path"
+    ./configure --with-cc=<mpi wrapper to C compiler> --with-cxx=<mpi wrapper to C++ compiler> --with-fc=<mpi wrapper to Fortran compiler> --with-hdf5-dir="my_hdf5_path"
 
 for example
 
@@ -115,31 +115,12 @@ where the second option is only required if PETSC_DIR and PETSC_ARCH have not be
 Change the `Make.defs.local` file in `$CHOMBO_HOME` ( = `.../Chombo/lib`). Make sure to include
 
 * `syslibflags     = ${MPI_LINKFLAGS} -lblas -llapack -L${PETSC_DIR}/${PETSC_ARCH}/lib -lpetsc -framework Accelerate`
-* `cxxcppflags    := ${cxxcppflags} -DUSE_AHFINDER`
+* `cxxcppflags    := ${cxxcppflags}`
+* `XTRACPPFLAGS    = -DUSE_AHFINDER -I${PETSC_DIR}/include -I${PETSC_DIR}/${PETSC_ARCH}/include`
 
 Now compile compile Chombo in the usual way from `$CHOMBO_HOME` ( = `.../Chombo/lib`)
 
     make realclean
     make lib -j 8
-
-Edit `GNUmakefile` in the desired GRChombo Example directory, it should include something like 
-
-```
-src_dirs := $(GRCHOMBO_SOURCE)/utils \
-            $(GRCHOMBO_SOURCE)/simd  \
-            $(GRCHOMBO_SOURCE)/CCZ4  \
-            $(GRCHOMBO_SOURCE)/Matter  \
-            $(GRCHOMBO_SOURCE)/BoxUtils  \
-            $(GRCHOMBO_SOURCE)/GRChomboCore  \
-            $(GRCHOMBO_SOURCE)/TaggingCriteria  \
-            $(GRCHOMBO_SOURCE)/AMRInterpolator  \
-            $(GRCHOMBO_SOURCE)/InitialConditions/path/to/initial/data  \
-            $(GRCHOMBO_SOURCE)/BlackHoles \
-            $(GRCHOMBO_SOURCE)/ApparentHorizonFinder \
-            $(PETSC_DIR)/include \
-            ${PETSC_DIR}/${PETSC_ARCH}/include
-
-include $(CHOMBO_HOME)/mk/Make.test
-```
 
 Make GRChombo the usual way (again using the `make realclean` option before `make all`).
