@@ -118,6 +118,8 @@ Change the `Make.defs.local` file in `$CHOMBO_HOME` ( = `.../Chombo/lib`). Make 
 * `cxxcppflags    := ${cxxcppflags}`
 * `XTRACPPFLAGS    = -DUSE_AHFINDER -I${PETSC_DIR}/include -I${PETSC_DIR}/${PETSC_ARCH}/include`
 
+Instead of adding the -I include flags here the directories could be included in the GNUmakefile in the GRChombo Example directory in the usual way.
+
 Now compile compile Chombo in the usual way from `$CHOMBO_HOME` ( = `.../Chombo/lib`)
 
     make realclean
