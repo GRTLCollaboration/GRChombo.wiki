@@ -2,6 +2,140 @@ In general you should start with an example hybrid MPI/OpenMP jobscript from you
 
 However, some example jobs for systems we use are collected here - to be copied at your own risk!
 
+### Archer2
+```bash
+#!/bin/bash --login
+#!
+#! Example SLURM job script for Archer2
+#! Last updated: Thu Jul 13 2023
+#!
+
+#!##############################################################################
+#! Change what you need
+#!##############################################################################
+
+#! Job Name and Files (also --job-name)
+#SBATCH -J JobName
+
+#! Singleton? Only run one job with this name at a time
+#SBATCH --dependency=singleton
+
+#! Wall clock limit:
+#SBATCH --time=12:00:00
+
+#! Number of nodes and MPI tasks per node:
+#SBATCH --nodes=4
+#! There are 128 physical cores per node, so
+#! the product of these numbers should be 128
+#SBATCH --ntasks-per-node=64
+#SBATCH --cpus-per-task=2
+
+#! Notification and type (choose NONE, BEGIN, END, FAIL, REQUEUE, ALL)
+#! NOT WORKING ON ARCHER2
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=l.arestesalo@qmul.ac.uk
+
+#!##############################################################################
+#! Probably fixed:
+#!##############################################################################
+
+#! Output and error (also --output, --error):
+#SBATCH -o output.%J.txt
+#SBATCH -e error.%J.txt
+
+#! Initial working directory (also --chdir):
+#! Archer requires this to be inside /work/
+#SBATCH -D ./
+
+#! Partition to use (only 'standard')
+#SBATCH --partition=standard
+#SBATCH --qos=standard
+
+#! Setup of execution environment
+#SBATCH --export=NONE
+#SBATCH --get-user-env
+#SBATCH --account=e775
+
+#! let OMP know how many threads
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+export OMP_PLACES=cores #! for archer2
+export SRUN_CPUS_PER_TASK=$SLURM_CPUS_PER_TASK #! necessary for hybrid jobs
+
+#!##############################################################################
+#! Load modules
+#!##############################################################################
+
+#! Nothing extra needed as flag '#SBATCH --get-user-env' above
+#! inherits the same modules loaded from '.bashrc' at login
+#! but anyway adding the relevant modules
+
+module load PrgEnv-cray # default cray environment
+module load cray-hdf5-parallel # parallel HDF5 libraries
+module load petsc # default petsc library
+
+# use large pages in normal Chombo
+# documentation here: https://docs.archer2.ac.uk/user-guide/scheduler/
+module load craype-hugepages2M
+
+# for whoever uses TwoPunctures
+module load gsl
+
+#! Use Chombo Timers (produces 'LB.txt' and the 'time.table.*' files)
+# export CH_TIMER=TRUE
+
+#!##############################################################################
+#! TO CHANGE
+#!##############################################################################
+
+EXEC="program"
+PARAMS="params.txt"
+OPTIONS=""
+WORKDIR="$SLURM_SUBMIT_DIR"
+
+CMD_BASE="time srun --hint=nomultithread --distribution=block:block"
+
+#!##############################################################################
+#! Print some useful job info
+#!##############################################################################
+
+cd $WORKDIR
+echo -e "\nRunning on master node: `hostname`"
+echo "Current directory: `pwd`"
+
+echo ID $SLURM_JOB_ID
+echo PROCID $SLURM_PROCID
+echo NAME $SLURM_JOB_NAME
+echo PARTITION $SLURM_JOB_PARTITION
+echo
+echo NODES $SLURM_JOB_NUM_NODES
+echo NODELIST $SLURM_JOB_NODELIST
+echo TASKS $SLURM_NTASKS
+echo TASKS_PER_NODE $SLURM_NTASKS_PER_NODE
+echo CPUS_PER_TASK $SLURM_CPUS_PER_TASK
+echo MEM_PER_NODE $SLURM_MEM_PER_NODE
+echo
+module list
+
+#!##############################################################################
+#! RUN
+#!##############################################################################
+
+#! uncomment to delete old checkpoints, update restart file and save pout files
+# source /work/pr1u1753/pr1u1753/$USER/restart_functions.sh
+# export FILES_TO_KEEP=2
+# update_before_running params.txt $FILES_TO_KEEP use_plot
+
+#! Run the program:
+CMD="$CMD_BASE $EXEC $PARAMS $OPTIONS"
+echo "Time: `date`" # print start time
+echo -e "\nExecuting command:\n==================\n$CMD\n"
+eval $CMD
+
+echo -e "Time: `date`\n" #! print finish time
+exit
+
+```
+
 ### CSD3 (Icelakes)
 ```bash
 #!/bin/bash
