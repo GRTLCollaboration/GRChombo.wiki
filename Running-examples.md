@@ -15,18 +15,11 @@ The executable can be run in parallel (e.g. on 4 processors) using a command lik
 
     mpirun -np 4 ./GRChombo_BinaryBH3d.Linux.64.mpiicpc.ifort.DEBUG.OPT.MPI.OPENMPCC.ex params.txt
 
-However, usually on a cluster you are required to submit a batch job, so that the simulation is queued and run on the compute nodes. So you would write a jobscript and submit that to the queue. There should be examples for MPI jobs in your cluster documentation, but as an example, it should look something like this:
+However, usually on a cluster you are required to submit a batch job, so that the simulation is queued and run on the compute nodes. So you would write a jobscript and submit that to the queue. There should be examples for MPI and hybrid OpenMP/MPI jobs in your cluster documentation. Note that you may also need to reload the module files within the jobscript, depending on how your cluster works. 
+Some examples for systems we use can be found [here](https://github.com/GRChombo/GRChombo/wiki/Jobscript-tips-and-examples).
+The number of cores you need will depend on the job and the memory per core on your cluster. If you run out of memory, you may want to switch to using several OpenMP threads per task, rather than running a pure MPI job. You submit the job with a command which depends on the scheduler, again for example:
 
-    #!/bin/sh
-    #BSUB -q mpi
-    #BSUB -n 64
-    #BSUB -W 12:00
-
-    mpirun ./GRChombo_BinaryBH3d.Linux.64.mpiicpc.ifort.DEBUG.OPT.MPI.OPENMPCC.ex params.txt
-
-You may also need to reload the module files within the jobscript, depending on how your cluster works. The number of cores you need will depend on the job and the memory per core on your cluster. If you run out of memory, you may want to switch to using several OpenMP threads per task, rather than running a pure MPI job. You submit the job with a command which depends on the scheduler, again for example:
-
-    bsub < jobscript.txt
+    sbatch jobscript.txt
 
 This should produce a lot of hdf5 files, which you can then view to check what has been simulated (see [[Visualising outputs|Visualising outputs]]).
 
