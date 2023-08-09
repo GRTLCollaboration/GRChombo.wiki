@@ -1,14 +1,22 @@
-Here we give some brief instructions on using the Apparent Horizon finder. 
+Here we give some brief instructions on using the Apparent Horizon finder feature of the code. More detailed (but potentially out of date) instructions are given in the Further Resources section below.
 
-# Compilation
+## Compilation
 
 Note that using this feature requires an update to the compilation, in particular to use PETSc libraries. A page of miscellaneous tips on how to install/use this for machines we have used is given at [[ Use and install PETSc | Use and install PETSc]].
 
-# ...
+## Updates to the Example files
 
-This
+xxx
 
-# Further resources
+## Updates to params.txt
+
+xxx
+
+## Processing the outputs
+
+xxx
+
+## Further resources
 
 The following Google drive link (more up to date) or pdf slides illustrate how to use the apparent horizon finder in more detail (thanks to Tiago França for these!)
 
