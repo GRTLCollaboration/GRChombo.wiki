@@ -14,7 +14,7 @@ export PETSC_INSTALL=/path/to/petsc_install
 
 If you are unlucky, you may need to build [PETSc](https://petsc.org/release/overview/) yourself using the instructions on their website.  A page of miscellaneous tips on how to install/use this for machines we have used is given at [[ Use and install PETSc | Use and install PETSc]].
 
-Now you will need to change the `Make.defs.local` file in Chombo - see the instructions [here](https://github.com/GRChombo/GRChombo/wiki/Compiling-Chombo).
+Now you will need to change the `Make.defs.local` file in Chombo (the one mentioned in the instructions [here](https://github.com/GRChombo/GRChombo/wiki/Compiling-Chombo)).
 
 The main changes are to add a link to PETSc in the `syslibflags', i.e.
 
