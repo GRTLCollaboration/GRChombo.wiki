@@ -4,7 +4,7 @@ Here we give some brief instructions on using the Apparent Horizon finder featur
 
 Note that using this feature requires an update to the compilation, in particular to use [PETSc](https://petsc.org/release/overview/) libraries. 
 
-If you are very lucky, the module file on your cluster may just work automatically, so you can simply `module load <YourPETScModule>`. You will then need to check if the `PETSC_INSTALL` and `PETSC_ARCH' environment variables are set by loading the module, which you can see by doing `module show <YourPETScModule>' or just typing `echo $PETSC_INSTALL` and seeing if anything comes up. If they are not set you need to set them explicitly, i.e. add the following to your `.bashrc':
+If you are very lucky, the module file on your cluster may just work automatically, so you can simply `module load <YourPETScModule>`. You will then need to check if the `PETSC_INSTALL` and `PETSC_ARCH` environment variables are set by loading the module, which you can see by doing `module show <YourPETScModule>' or just typing `echo $PETSC_INSTALL` and seeing if anything comes up. If they are not set you need to set them explicitly, i.e. add the following to your `.bashrc`:
 
 ```
 export PETSC_DIR=/path/to/petsc-3.14.4
@@ -14,7 +14,7 @@ export PETSC_INSTALL=/path/to/petsc_install
 
 If you are unlucky, you may need to build [PETSc](https://petsc.org/release/overview/) yourself using the instructions on their website.  A page of miscellaneous tips on how to install/use this for machines we have used is given at [[ Use and install PETSc | Use and install PETSc]].
 
-Now you will need to change the `Make.defs.local' file in Chombo - see the instructions [here](https://github.com/GRChombo/GRChombo/wiki/Compiling-Chombo).
+Now you will need to change the `Make.defs.local` file in Chombo - see the instructions [here](https://github.com/GRChombo/GRChombo/wiki/Compiling-Chombo).
 
 The main changes are to add a link to PETSc in the `syslibflags', i.e.
 
@@ -59,7 +59,7 @@ For the use of chi contours to initialise, see the KerrBH example `Main_KerrBH.c
 
 To actually call the AHFinder, we need to add code where it should run, which is usually in the `specificPostTimestep()` function, on a specific level.
 
-Here we add:
+Therefore in the ExampleLevel.cpp file, in the `specificPostTimestep()` function, we add:
 
 ```
 #ifdef USE_AHFINDER
@@ -93,7 +93,11 @@ to specify the initial guess for the radius of the AH surface, as it is a single
 
 ## Processing the outputs
 
-xxx
+Output will be a ‘coords’ file for each AH and for each step, containing the coordinates of the AH surface, and a ‘stats’ file for each AH, containing the physical information about it (e.g. its area and spin) for all timesteps. These datafilee can simply be plotted using gnu plot or python as usual.
+
+An example for plotting and visualising the surfaces can be found [here](https://github.com/GRChombo/Postprocessing_tools/blob/feature/ah_finder_tools/AHFinder/plotAH.py).
+
+An example of running the AHFinder on existing hdf5 files is [here](https://github.com/GRChombo/Postprocessing_tools/tree/feature/ah_finder_tools/ChomboTools/ReprocessFiles/AHFinder).
 
 ## Further resources
 
