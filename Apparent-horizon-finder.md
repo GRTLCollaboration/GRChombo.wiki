@@ -38,14 +38,46 @@ The first thing to do is to add
 $(PETSC_INSTALL)/include
 ```
 
-to the list of `src_dirs` in any relevant Example `GNUmakefile`.
+to the list of `src_dirs` in any relevant Example `GNUmakefile`, and `${GRCHOMBO_SOURCE}/ApparentHorizonFinder$`, `${GRCHOMBO_SOURCE}/AMRInterpolator$` and `${GRCHOMBO_SOURCE}/BlackHoles$` if not already included. 
 
+You will then need to set up the AHFinder in the `Main_MyExample.cpp` file. Make sure the AMR class used is `BHAMR` not `GRAMR` and that an AMRInterpolator is being set up. This should be the case if you are working from recent versions of the code, but if not see the most recent Examples (e.g. KerrBH) to see how this is done there.
 
+You also need to add a block of code to initialise the AHFinder:
 
+```
+#ifdef USE_AHFINDER
+    if (sim_params.AH_activate)
+    {
+        AHSurfaceGeometry sphere(sim_params.kerr_params.center);
+        bh_amr.m_ah_finder.add_ah(sphere, sim_params.AH_initial_guess,
+                                  sim_params.AH_params);
+    }
+#endif
+```
+
+For the use of chi contours to initialise, see the KerrBH example `Main_KerrBH.cpp` file.
 
 ## Updates to params.txt
 
-xxx
+Look at the KerrBH and BinaryBH example for the list of AH parameters that need to be added. Many are commented out and the default value is given. More information can be found in `AHParams.hpp` file in the `ApparentHorizonFinder` Source folder.
+
+The majority of the AHFinder params are loaded in the `SimulationParametersBase' class, so assuming you inherit from this you will not need to explicitly load them. However, since it is example specific, you will need to add an initial guess for the horizons in your `SimulationParameters` class - for example in the KerrBH case we add:
+
+```
+#ifdef USE_AHFINDER
+        pp.load("AH_initial_guess", AH_initial_guess, 0.5 * kerr_params.mass);
+#endif
+```
+
+and 
+
+```
+#ifdef USE_AHFINDER
+    double AH_initial_guess;
+#endif
+```
+
+to specify the initial guess for the radius of the AH surface, as it is a single surface. In the BinaryBH example you can see how to add multiple surfaces where there are two BHs.
 
 ## Processing the outputs
 
