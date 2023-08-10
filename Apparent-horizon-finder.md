@@ -4,7 +4,7 @@ Here we give some brief instructions on using the Apparent Horizon finder featur
 
 Note that using this feature requires an update to the compilation, in particular to use [PETSc](https://petsc.org/release/overview/) libraries. 
 
-If you are very lucky, the module file on your cluster may just work automatically, so you can simply `module load <YourPETScModule>'. You will then need to check if the `PETSC_INSTALL` and `PETSC_ARCH' environment variables are set by loading the module, which you can see by doing `module show <YourPETScModule>' or just typing `echo $PETSC_INSTALL` and seeing if anything comes up. If they are not set you need to set them explicitly, i.e. add the following to your `.bashrc':
+If you are very lucky, the module file on your cluster may just work automatically, so you can simply `module load <YourPETScModule>`. You will then need to check if the `PETSC_INSTALL` and `PETSC_ARCH' environment variables are set by loading the module, which you can see by doing `module show <YourPETScModule>' or just typing `echo $PETSC_INSTALL` and seeing if anything comes up. If they are not set you need to set them explicitly, i.e. add the following to your `.bashrc':
 
 ```
 export PETSC_DIR=/path/to/petsc-3.14.4
