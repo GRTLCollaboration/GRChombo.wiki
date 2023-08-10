@@ -93,7 +93,7 @@ to specify the initial guess for the radius of the AH surface, as it is a single
 
 ## Processing the outputs
 
-Output will be a ‘coords’ file for each AH and for each step, containing the coordinates of the AH surface, and a ‘stats’ file for each AH, containing the physical information about it (e.g. its area and spin) for all timesteps. These datafilee can simply be plotted using gnu plot or python as usual.
+Output will be a ‘coords’ file for each AH and for each step, containing the coordinates of the AH surface, and a ‘stats’ file for each AH, containing the physical information about it (e.g. its area and spin) for all timesteps. These data files can simply be plotted using gnuplot or python as usual.
 
 An example for plotting and visualising the surfaces can be found [here](https://github.com/GRChombo/Postprocessing_tools/blob/feature/ah_finder_tools/AHFinder/plotAH.py).
 
