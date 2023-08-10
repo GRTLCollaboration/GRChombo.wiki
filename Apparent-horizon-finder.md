@@ -40,7 +40,7 @@ $(PETSC_INSTALL)/include
 
 to the list of `src_dirs` in any relevant Example `GNUmakefile`, and `${GRCHOMBO_SOURCE}/ApparentHorizonFinder$`, `${GRCHOMBO_SOURCE}/AMRInterpolator$` and `${GRCHOMBO_SOURCE}/BlackHoles$` if not already included. 
 
-You will then need to set up the AHFinder in the `Main_MyExample.cpp` file. Make sure the AMR class used is `BHAMR` not `GRAMR` and that an AMRInterpolator is being set up. This should be the case if you are working from recent versions of the code, but if not see the most recent Examples (e.g. KerrBH) to see how this is done there.
+You will then need to set up the AHFinder in the `Main_MyExample.cpp` file. Make sure the AMR class used is `BHAMR` not `GRAMR` and that an AMRInterpolator is being set up. This should be the case if you are working from recent versions of the code, but if not see the most recent Examples (e.g. KerrBH) to see how this is done there. You may also need to `#include "BHAMR.hpp"` in the ExampleLevel.hpp file and dynamically cast the `m_gr_amr` object to it. Again see the KerrBH files as an example. 
 
 You also need to add a block of code to initialise the AHFinder:
 
@@ -57,9 +57,21 @@ You also need to add a block of code to initialise the AHFinder:
 
 For the use of chi contours to initialise, see the KerrBH example `Main_KerrBH.cpp` file.
 
+To actually call the AHFinder, we need to add code where it should run, which is usually in the `specificPostTimestep()` function, on a specific level.
+
+Here we add:
+
+```
+#ifdef USE_AHFINDER
+    if (m_p.AH_activate && m_level == m_p.AH_params.level_to_run)
+        m_bh_amr.m_ah_finder.solve(m_dt, m_time, m_restart_time);
+#endif
+```
+Note that the solve function automatically manages multiple surfaces if they are specified initially, and as mergers (again see the BinaryBH example).
+
 ## Updates to params.txt
 
-Look at the KerrBH and BinaryBH example for the list of AH parameters that need to be added. Many are commented out and the default value is given. More information can be found in `AHParams.hpp` file in the `ApparentHorizonFinder` Source folder.
+Look at the KerrBH and BinaryBH example for the list of AH parameters that need to be added. The naming should be mostly self explanatory - note that many are commented out and the default value is given. More information on their usage can be found in `AHParams.hpp` file in the `ApparentHorizonFinder` Source folder.
 
 The majority of the AHFinder params are loaded in the `SimulationParametersBase' class, so assuming you inherit from this you will not need to explicitly load them. However, since it is example specific, you will need to add an initial guess for the horizons in your `SimulationParameters` class - for example in the KerrBH case we add:
 
@@ -85,7 +97,7 @@ xxx
 
 ## Further resources
 
-The following Google drive link (more up to date) or pdf slides illustrate how to use the apparent horizon finder in more detail (thanks to Tiago França for these!)
+The following Google drive link (more up to date) or pdf slides illustrate how to use the apparent horizon finder in more detail (thanks to Tiago França for these!) There are also some more advanced tips on using the AHFinder.
 
 * [[ AHFinder Google Slides | https://docs.google.com/presentation/d/1RkgPjCUXENbYomGCSGbEbOEXJDcQq7WMe2EdwIIT_3M/edit?usp=sharing ]]
 * [AHFinder PDF slides](files/MeetingApril2022/GRChombo_AHFinder.pdf "GRChombo AHFinder")
