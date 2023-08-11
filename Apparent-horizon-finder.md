@@ -93,7 +93,36 @@ to specify the initial guess for the radius of the AH surface, as it is a single
 
 ## Processing the outputs
 
-Output will be a ‘coords’ file for each AH and for each step, containing the coordinates of the AH surface, and a ‘stats’ file for each AH, containing the physical information about it (e.g. its area and spin) for all timesteps. These data files can simply be plotted using gnuplot or python as usual.
+Output will be a ‘coords’ file for each AH and for each step, containing the coordinates of the AH surface, and a ‘stats’ file for each AH, containing the physical information about it (e.g. its area and spin) for all timesteps. These data files can simply be plotted using gnuplot or python as usual, e.g. for the Kerr outputs one can use
+
+```
+import numpy as np
+from pylab import savefig
+import matplotlib.pyplot as plt
+import matplotlib.cm as cm
+
+stats = np.loadtxt('data/stats_AH1.dat')
+timedata = stats[:,0]
+dt = timedata[1] - timedata[0]
+Spin = stats[:,5]
+Mass = stats[:,3]
+DeltaSpin = Spin-Spin[0]
+DeltaMass = Mass-Mass[0]
+
+plt.plot(timedata,DeltaSpin,color=cm.Reds(8./10.,1.),
+         label='$a - a(t=0)$')
+plt.plot(timedata,DeltaMass,color=cm.Blues(7./10.,1),ls='--',
+         label=r'$M - M(t=0)$')
+plt.ylim(-0.00015,0.00015)
+plt.legend(ncol=2,fontsize=14, bbox_to_anchor=(0., 0.95, 1., 0.102), loc='lower left')
+plt.xlabel(r'$t/M$', fontsize=14)
+plt.savefig('DeltaMassAndSpin.png',dpi=256, bbox_inches='tight',pad_inches = 0.1)
+plt.close()
+```
+
+To produce a plot like this:
+
+![DeltaMassAndSpin](https://github.com/GRChombo/GRChombo/assets/22890069/fa4ad8dc-ebbf-4b3c-bdc3-4c671ab5c70c)
 
 An example for plotting and visualising the surfaces can be found [here](https://github.com/GRChombo/Postprocessing_tools/blob/feature/ah_finder_tools/AHFinder/plotAH.py).
 
