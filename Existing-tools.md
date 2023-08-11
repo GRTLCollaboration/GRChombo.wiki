@@ -1,6 +1,6 @@
 Various essential NR tools are included as part of the code, including those required for a stable simulation - checking constraints, checking for Nans, removing the trace of A_{ij} at each step. 
 
-Additional tools provided will be listed here. Currently the main tool is the routine for extracting and interpolating data during the simulation, but we expect to add other features shortly.
+Additional tools provided will be listed here. Currently the main tool is the routine for extracting and interpolating data during the simulation, and the Apparent Horizon Finder.
 
 ## Extraction routine
 
@@ -10,9 +10,7 @@ One can look at the BasicAMRInterpolatorTest to see how it works in principle. H
 
 Again it is probably easiest to look at an example to see how it is used.
 
-## Apparent horizon finder (in development)
-
-A draft version of this tool is currently located in the branch `feature/ah_finder`, and we expect to add it to the public code soon. Use of this branch is at your own risk!
+## Apparent horizon finder
 
 Further details can be found at the [[Apparent horizon finder | Apparent horizon finder]] page.
 
