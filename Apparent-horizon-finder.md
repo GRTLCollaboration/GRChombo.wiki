@@ -93,7 +93,21 @@ to specify the initial guess for the radius of the AH surface, as it is a single
 
 ## Processing the outputs
 
-Output will be a ‘coords’ file for each AH and for each step, containing the coordinates of the AH surface, and a ‘stats’ file for each AH, containing the physical information about it (e.g. its area and spin) for all timesteps. These data files can simply be plotted using gnuplot or python as usual, e.g. for the Kerr outputs one can use
+The AHFinder outputs some useful commentary into the `pout.*` files, along the lines of:
+
+```
+Setting Original Guess to f=0.244239
+Solver converged. Horizon FOUND.
+mass = 0.500228
+spin = 1.55618e-05
+Setting Original Guess to f=0.244239
+Solver converged. Horizon FOUND.
+mass = 0.500228
+spin = 1.55618e-05
+BHs #0 and #1 at distance = 12.2138 > minimum distance = 1.95392. Skipping solve for merger...
+```
+
+Data is also output in a ‘coords’ file for each AH and for each step, containing the coordinates of the AH surface, and a ‘stats’ file for each AH, containing the physical information about it (e.g. its area and spin) for all timesteps. These data files can simply be plotted using gnuplot or python as usual, e.g. for the Kerr stats one can use
 
 ```
 import numpy as np
