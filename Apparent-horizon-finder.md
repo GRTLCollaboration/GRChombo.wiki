@@ -32,7 +32,13 @@ Then `make realclean` before making Chombo again as usual per the instructions [
 
 ## Updates to the Example files
 
-The first thing to do is to add
+To build the GRChombo example with Apparent Horizon Finder, set the environment variable `AH_FINDER_SOURCE` to the location of the ApparentHorizonFinder subdirectory, e.g. in your `.bash_profile` or `.bashrc` set
+
+```
+export AH_FINDER_SOURCE=${GRCHOMBO_SOURCE}/ApparentHorizonFinder
+```
+
+Further, add
 
 ```
 $(PETSC_INSTALL)/include
@@ -73,7 +79,7 @@ Note that the solve function automatically manages multiple surfaces if they are
 
 Look at the KerrBH and BinaryBH example for the list of AH parameters that need to be added. The naming should be mostly self explanatory - note that many are commented out and the default value is given. More information on their usage can be found in `AHParams.hpp` file in the `ApparentHorizonFinder` Source folder.
 
-The majority of the AHFinder params are loaded in the `SimulationParametersBase' class, so assuming you inherit from this you will not need to explicitly load them. However, since it is example specific, you will need to add an initial guess for the horizons in your `SimulationParameters` class - for example in the KerrBH case we add:
+The majority of the AHFinder params are loaded in the `SimulationParametersBase` class, so assuming you inherit from this you will not need to explicitly load them. However, since it is example specific, you will need to add an initial guess for the horizons in your `SimulationParameters` class - for example in the KerrBH case we add:
 
 ```
 #ifdef USE_AHFINDER
