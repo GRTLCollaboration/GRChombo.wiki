@@ -4,7 +4,7 @@ Here we give some brief instructions on using the Apparent Horizon finder featur
 
 Note that using this feature requires an update to the compilation, in particular to use [PETSc](https://petsc.org/release/overview/) libraries. 
 
-If you are very lucky, the module file on your cluster may just work automatically, so you can simply `module load <YourPETScModule>`. You will then need to check if the `PETSC_INSTALL` and `PETSC_ARCH` environment variables are set by loading the module, which you can see by doing `module show <YourPETScModule>` or just typing `echo $PETSC_INSTALL` and seeing if anything comes up. If they are not set you need to set them explicitly, i.e. add the following to your `.bashrc`:
+If you are very lucky, the module file on your cluster may just work automatically, so you can simply `module load <YourPETScModule>`. You will then need to check if the `PETSC_INSTALL` and `PETSC_ARCH` environment variables are set by loading the module, which you can see by doing `module show <YourPETScModule>`, or just typing `echo $PETSC_INSTALL` and seeing if anything comes up. If they are not set you need to set them explicitly, i.e. add the following to your `.bashrc`:
 
 ```
 export PETSC_DIR=/path/to/petsc-3.14.4
@@ -32,15 +32,17 @@ Then `make realclean` before making Chombo again as usual per the instructions [
 
 ## Updates to the Example files
 
-To build the GRChombo example with Apparent Horizon Finder, it needs to be able to find the PETSc files. This may be done automatically when you load the module, but if not you may need to add the path to your PETSc installation in the GNUMakefile, e.g. by adding:
+To build the GRChombo example with Apparent Horizon Finder, it needs to be able to find the PETSc files. 
+
+This may be done automatically when you load the module, but if not, you may need to add the path to your PETSc installation in the GNUMakefile, e.g by adding:
 
 ```
 $(PETSC_INSTALL)/include
 ```
 
-to the list of `src_dirs` in any relevant Example `GNUmakefile`. If the files cannot be found you will get compilation errors complaining about not being able to find files like `petsc.h`. Note that you also need to add `${GRCHOMBO_SOURCE}/ApparentHorizonFinder$`, `${GRCHOMBO_SOURCE}/AMRInterpolator$` and `${GRCHOMBO_SOURCE}/BlackHoles$` if not already included (remembering to add a backslash to to line above when you extend the list). 
+to the list of `src_dirs` in any relevant Example `GNUmakefile`. If the files cannot be found you will get compilation errors complaining about not being able to find files like `petsc.h`. Note that you also need to add `${GRCHOMBO_SOURCE}/ApparentHorizonFinder$`, `${GRCHOMBO_SOURCE}/AMRInterpolator$` and `${GRCHOMBO_SOURCE}/BlackHoles$` if not already included (remembering to add a backslash to the line above when you extend the list). 
 
-You will then need to set up the AHFinder in the `Main_MyExample.cpp` file. Make sure the AMR class used is `BHAMR` not `GRAMR` and that an AMRInterpolator is being set up. This should be the case if you are working from recent versions of the code, but if not see the most recent Examples (e.g. KerrBH) to see how this is done there. You may also need to `#include "BHAMR.hpp"` in the ExampleLevel.hpp file and dynamically cast the `m_gr_amr` object to it. Again see the KerrBH files as an example. 
+You will then need to set up the AHFinder in the `Main_MyExample.cpp` file. Make sure the AMR class used is `BHAMR` not `GRAMR` and that an AMRInterpolator is being set up. This should be the case if you are working from recent versions of the code, but if not, see the most recent Examples (e.g. KerrBH) to see how this is done there. You may also need to `#include "BHAMR.hpp"` in the ExampleLevel.hpp file and dynamically cast the `m_gr_amr` object to it. Again, see the KerrBH files as an example. 
 
 You also need to add a block of code to initialise the AHFinder:
 
@@ -55,7 +57,7 @@ You also need to add a block of code to initialise the AHFinder:
 #endif
 ```
 
-For the use of chi contours to initialise, see the KerrBH example `Main_KerrBH.cpp` file.
+For the use of $\chi$ contours to initialise, see the KerrBH example `Main_KerrBH.cpp` file.
 
 To actually call the AHFinder, we need to add code where it should run, which is usually in the `specificPostTimestep()` function, on a specific level.
 
@@ -107,7 +109,7 @@ spin = 1.55618e-05
 BHs #0 and #1 at distance = 12.2138 > minimum distance = 1.95392. Skipping solve for merger...
 ```
 
-Data is also output in a ‘coords’ file for each AH and for each step, containing the coordinates of the AH surface, and a ‘stats’ file for each AH, containing the physical information about it (e.g. its area and spin) for all timesteps. These data files can simply be plotted using gnuplot or python as usual, e.g. for the Kerr stats one can use
+Data is also output in a ‘coords’ file for each AH and for each step, containing the coordinates of the AH surface, and a ‘stats’ file for each AH, containing the physical information about it (e.g. its area and spin) for all timesteps. These data files can simply be plotted using `gnuplot` or `python` as usual, e.g. for the KerrBH example, one can use
 
 ```
 import numpy as np
