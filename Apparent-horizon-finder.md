@@ -32,19 +32,13 @@ Then `make realclean` before making Chombo again as usual per the instructions [
 
 ## Updates to the Example files
 
-To build the GRChombo example with Apparent Horizon Finder, set the environment variable `AH_FINDER_SOURCE` to the location of the ApparentHorizonFinder subdirectory, e.g. in your `.bash_profile` or `.bashrc` set
-
-```
-export AH_FINDER_SOURCE=${GRCHOMBO_SOURCE}/ApparentHorizonFinder
-```
-
-Further, add
+To build the GRChombo example with Apparent Horizon Finder, it needs to be able to find the PETSc files. This may be done automatically when you load the module, but if not you may need to add the path to your PETSc installation in the GNUMakefile, e.g. by adding:
 
 ```
 $(PETSC_INSTALL)/include
 ```
 
-to the list of `src_dirs` in any relevant Example `GNUmakefile`, and `${GRCHOMBO_SOURCE}/ApparentHorizonFinder$`, `${GRCHOMBO_SOURCE}/AMRInterpolator$` and `${GRCHOMBO_SOURCE}/BlackHoles$` if not already included. 
+to the list of `src_dirs` in any relevant Example `GNUmakefile`. If the files cannot be found you will get compilation errors complaining about not being able to find files like `petsc.h`. Note that you also need to add `${GRCHOMBO_SOURCE}/ApparentHorizonFinder$`, `${GRCHOMBO_SOURCE}/AMRInterpolator$` and `${GRCHOMBO_SOURCE}/BlackHoles$` if not already included (remembering to add a backslash to to line above when you extend the list). 
 
 You will then need to set up the AHFinder in the `Main_MyExample.cpp` file. Make sure the AMR class used is `BHAMR` not `GRAMR` and that an AMRInterpolator is being set up. This should be the case if you are working from recent versions of the code, but if not see the most recent Examples (e.g. KerrBH) to see how this is done there. You may also need to `#include "BHAMR.hpp"` in the ExampleLevel.hpp file and dynamically cast the `m_gr_amr` object to it. Again see the KerrBH files as an example. 
 
