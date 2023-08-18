@@ -1,52 +1,84 @@
 Here we give some brief instructions on using the Apparent Horizon finder feature of the code. More detailed (but potentially out of date) instructions are given in the Further Resources section below.
 
-## Compilation
+## Building with the AH Finder
 
-Note that using this feature requires an update to the compilation, in particular to use [PETSc](https://petsc.org/release/overview/) libraries. 
+Note that using this feature requires modifications to the build system, in
+particular to use the [PETSc](https://petsc.org/release/overview/) library. 
 
-If you are very lucky, the module file on your cluster may just work automatically, so you can simply `module load <YourPETScModule>`. You will then need to check if the `PETSC_INSTALL` and `PETSC_ARCH` environment variables are set by loading the module, which you can see by doing `module show <YourPETScModule>`, or just typing `echo $PETSC_INSTALL` and seeing if anything comes up. If they are not set you need to set them explicitly, i.e. add the following to your `.bashrc`:
+### PETSc setup
 
+If you are very lucky, the module file on your cluster may just work
+automatically, so you can simply do
+```bash
+module load <YourPETScModule>
 ```
+If this doesn't work, check to see if the `PETSC_DIR` and `PETSC_ARCH`
+environment modules are set by it by either checking
+```bash
+module show <YourPETScModule>
+```
+or trying
+```bash
+echo $PETSC_DIR
+```
+and similarly for `$PETSC_ARCH`. Note that depending on how PETSc has been build,
+this last variable might need to be the empty string anyway.
+
+
+If these variables aren't set by the module, you can set them appropriately in
+your shell initialization scripts (e.g. `.bashrc`), for example
+```bash
 export PETSC_DIR=/path/to/petsc-3.14.4
-export PETSC_ARCH=x86-rome
-export PETSC_INSTALL=/path/to/petsc_install
+export PETSC_ARCH=linux-x86-rome
 ```
+We will assume these variables are set correctly below.
 
 If you are unlucky, you may need to build [PETSc](https://petsc.org/release/overview/) yourself using the instructions on their website.  A page of miscellaneous tips on how to install/use this for machines we have used is given at [[ Use and install PETSc | Use and install PETSc]].
 
-Now you will need to change the `Make.defs.local` file in Chombo (the one mentioned in the instructions [here](https://github.com/GRChombo/GRChombo/wiki/Compiling-Chombo)).
+### Make.defs.local modifications
 
-The main changes are to add a link to PETSc in the `syslibflags', i.e.
+You may need to make the following three changes to your Chombo `Make.defs.local` 
+file (the one mentioned in the instructions
+[here](Compiling-Chombo)).
 
-```
-syslibflags = -L${PETSC_INSTALL}/lib -lpetsc
-```
 
-You should also add the line:
+1. Add the PETSc include paths so the compiler knows where to look for the PETSc
+   header files. This can be done by adding the following to the `XTRACPPFLAGS`
+   variable:
+   ```make
+   XTRACPPFLAGS = -I${PETSC_DIR}/include -I${PETSC_DIR}/${PETSC_ARCH}/include
+   ```
+   Note that this might not be necessary if your PETSc module appends to the
+   `CPATH` environment variable.
+2. Link with the PETSc libraries by adding the following to the `syslibflags`
+   variable:
+   ```make
+    syslibflags = <other library flags> -L${PETSC_DIR}/${PETSC_ARCH}/lib -lpetsc
+   ```
+   Note that the `-L${PETSC_DIR}/${PETSC_ARCH}/lib` bit might not be necessary
+   if your PETSc module suitably updates the `LIBRARY_PATH` environment
+   variable.
+3. Enable the AH Finder code path by defining the `USE_AHFINDER` macro. This can
+   be done by adding the following to the `XTRACPPFLAGS` variable
+   ```make
+   XTRACPPFLAGS = <other preprocessor flags> -DUSE_AHFINDER
+   ```
+   so after steps 1 and 3, it will look something like
+   ```make
+   XTRACPPFLAGS = -I${PETSC_DIR}/include -I${PETSC_DIR}/${PETSC_ARCH}/include -DUSE_AHFINDER
+   ```
+   assuming there aren't any other flags passed to this variable.
 
-```
-cxxcppflags := ${cxxcppflags} -DUSE_AHFINDER
-```
 
-Then `make realclean` before making Chombo again as usual per the instructions [here](https://github.com/GRChombo/GRChombo/wiki/Compiling-Chombo). We wish you the best of luck.
+Then `make realclean` before making Chombo again as usual per the instructions [here](Compiling-Chombo). We wish you the best of luck.
 
 ## Updates to the Example files
 
-To build the GRChombo example with Apparent Horizon Finder, it needs to be able to find the PETSc files. 
-
-This may be done automatically when you load the module, but if not, you may need to add the path to your PETSc installation in the GNUMakefile, e.g by adding:
-
-```
-$(PETSC_INSTALL)/include
-```
-
-to the list of `src_dirs` in any relevant Example `GNUmakefile`. If the files cannot be found you will get compilation errors complaining about not being able to find files like `petsc.h`. Note that you also need to add `${GRCHOMBO_SOURCE}/ApparentHorizonFinder$`, `${GRCHOMBO_SOURCE}/AMRInterpolator$` and `${GRCHOMBO_SOURCE}/BlackHoles$` if not already included (remembering to add a backslash to the line above when you extend the list). 
-
-You will then need to set up the AHFinder in the `Main_MyExample.cpp` file. Make sure the AMR class used is `BHAMR` not `GRAMR` and that an AMRInterpolator is being set up. This should be the case if you are working from recent versions of the code, but if not, see the most recent Examples (e.g. KerrBH) to see how this is done there. You may also need to `#include "BHAMR.hpp"` in the ExampleLevel.hpp file and dynamically cast the `m_gr_amr` object to it. Again, see the KerrBH files as an example. 
+You will then need to set up the AHFinder in the `Main_MyExample.cpp` file. Make sure the AMR class used is `BHAMR` not `GRAMR` and that an `AMRInterpolator` is being set up. This should be the case if you are working from recent versions of the code, but if not, see the most recent Examples (e.g. KerrBH) to see how this is done there. You may also need to `#include "BHAMR.hpp"` in the ExampleLevel.hpp file and dynamically cast the `m_gr_amr` object to it. Again, see the KerrBH files as an example.q
 
 You also need to add a block of code to initialise the AHFinder:
 
-```
+```cpp
 #ifdef USE_AHFINDER
     if (sim_params.AH_activate)
     {
@@ -63,7 +95,7 @@ To actually call the AHFinder, we need to add code where it should run, which is
 
 Therefore in the ExampleLevel.cpp file, in the `specificPostTimestep()` function, we add:
 
-```
+```cpp
 #ifdef USE_AHFINDER
     if (m_p.AH_activate && m_level == m_p.AH_params.level_to_run)
         m_bh_amr.m_ah_finder.solve(m_dt, m_time, m_restart_time);
@@ -77,7 +109,7 @@ Look at the KerrBH and BinaryBH example for the list of AH parameters that need 
 
 The majority of the AHFinder params are loaded in the `SimulationParametersBase` class, so assuming you inherit from this you will not need to explicitly load them. However, since it is example specific, you will need to add an initial guess for the horizons in your `SimulationParameters` class - for example in the KerrBH case we add:
 
-```
+```cpp
 #ifdef USE_AHFINDER
         pp.load("AH_initial_guess", AH_initial_guess, 0.5 * kerr_params.mass);
 #endif
@@ -85,7 +117,7 @@ The majority of the AHFinder params are loaded in the `SimulationParametersBase`
 
 and 
 
-```
+```cpp
 #ifdef USE_AHFINDER
     double AH_initial_guess;
 #endif
@@ -111,7 +143,7 @@ BHs #0 and #1 at distance = 12.2138 > minimum distance = 1.95392. Skipping solve
 
 Data is also output in a ‘coords’ file for each AH and for each step, containing the coordinates of the AH surface, and a ‘stats’ file for each AH, containing the physical information about it (e.g. its area and spin) for all timesteps. These data files can simply be plotted using `gnuplot` or `python` as usual, e.g. for the KerrBH example, one can use
 
-```
+```python
 import numpy as np
 from pylab import savefig
 import matplotlib.pyplot as plt
