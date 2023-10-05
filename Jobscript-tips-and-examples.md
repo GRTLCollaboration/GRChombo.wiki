@@ -307,7 +307,7 @@ srun --distribution=block:block ./your_executable params.txt
 #!/bin/bash -l
 
 #! How many nodes
-#SBATCH --nodes 62
+#SBATCH --nodes 6
 ### NB cosma7 has 28 cores per node so product of these = 28
 #SBATCH --ntasks-per-node=14 ## Total tasks will be this * number of nodes
 #SBATCH --cpus-per-task=2 ## Equal to number of OMP threads per task (set below)
