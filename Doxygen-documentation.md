@@ -1,5 +1,5 @@
-Automatically generated Doxygen documentation for the code can be found [[here | http://grchombo.github.io/Doxygen/html/index.html]]. However, this cannot be guaranteed to be up-to-date so we advise generating your own from a checked out version of the source code.
-
+Automatically generated Doxygen documentation for the code can be found
+[here](https://grtlcollaboration.github.io/Doxygen/html/index.html).
 ### Installing Doxygen
 
 You will first need to check if [Doxygen](https://www.doxygen.nl/index.html) is installed on your system and, if not, install it. To check if it is available, you can try the command
