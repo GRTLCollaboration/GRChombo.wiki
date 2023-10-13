@@ -122,7 +122,7 @@ Instead of adding the `-I` include flags here the directories could be included 
 
 Now compile compile Chombo in the usual way from `$CHOMBO_HOME` ( = `.../Chombo/lib`)
 
-    make realclean
+    make clean
     make lib -j 8
 
 Make GRChombo the usual way (again using the `make realclean` option before `make all`).
