@@ -1,12 +1,6 @@
 You should checkout the adapted Chombo 3.2 version from [[this git repository | https://github.com/GRChombo/Chombo]] (currently GRChombo will not compile
 with the standard 3.2 version of Chombo).
 
-Set the shell environment variable `CHOMBO_HOME` as the path to the Chombo library. Usually the command for this is something like:
-
-    export CHOMBO_HOME=/path/to/Chombo/lib/
-
-This can also be added to the `.bashrc` or `.profile` file in your home directory so it is set automatically each time you login.
-
 The variables used by the Chombo build system can be set by creating a file `Make.defs.local` in the directory
 
     Chombo/lib/mk/
