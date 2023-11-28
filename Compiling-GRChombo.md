@@ -6,6 +6,12 @@ Clone the GRChombo repository locally using
 
 If you plan to make significant changes to the code, we recommend you create your own fork, so that you can store your updates to the code. Please do not create branches in the GRChombo repository unless you have contacted us about an update.
 
+Set the shell environment variable `CHOMBO_HOME` as the path to the Chombo library. Usually the command for this is something like:
+
+    export CHOMBO_HOME=/path/to/Chombo/lib/
+
+This can also be added to the `.bashrc` or `.profile` file in your home directory so it is set automatically each time you login.
+
 Go to `Examples/BinaryBH` and run
 
     make all
