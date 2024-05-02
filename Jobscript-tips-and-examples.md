@@ -370,6 +370,7 @@ mpirun -ppn $mpi_tasks_per_node -np $SLURM_NTASKS $application $options
 #! How many tasks
 #SBATCH --ntasks=64
 #! How many CPUs per tasks should be allocated (for OpenMP threading)
+#! The product of this and ntasks should be 128 * nodes
 #SBATCH --cpus-per-task=2
 #SBATCH -J job_name
 #SBATCH -o output.out
