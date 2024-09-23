@@ -8,6 +8,23 @@ The example also provides a lineout extraction from the simulation.
 
 ## Initial data
 
+In this example, we are choosing the scalar field as
+
+$` A \Sin(\frac{2 \pi n x}{L}) `$,
+
+where $`A`$, $`n`$ and $`L`$ are the amplitude, mode and length of the simulation box, respectively.
+
+With the quadratic potential
+
+$` V(\phi) = \frac{m^2}{2} \phi^2 `$
+
+and the choice where mass of scalar field $`m`$ equals to mode $'n'$, the energy density,
+
+$`\rho = \frac{1}{2} (\partial_x \phi)^2 + V(\phi) = \frac{A^2 m^2}{2} `$,
+
+This makes the constraints initially satisfied.
+
+
 ## Lineout extraction
 
 ## Running the example
