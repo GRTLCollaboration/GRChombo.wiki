@@ -10,60 +10,60 @@ The example also provides a lineout extraction from the simulation.
 
 Here is an example jobscript for the Cosma8 machine (see your cluster docs for a template for your own system):
 
-`#!/bin/bash -l`
+`#!/bin/bash -l
 
-`#! How many nodes`
-`#SBATCH --nodes 1`
-`### NB cosma8 has 128 cores per node so product of these = 128`
-`#SBATCH --ntasks-per-node=64 ## Total tasks will be this * number of nodes`
-`#SBATCH --cpus-per-task=2 ## Equal to number of OMP threads per task (set below)`
-`#! How many CPUs per tasks should be allocated (for OpenMP threading)`
-`#SBATCH -J CosmoEx_cheap`
-`#SBATCH -o out_%J.out`
-`#SBATCH -e err_%J.err`
-`#SBATCH -p cosma8`
-`#SBATCH -A <account name>`
-`#SBATCH --exclusive`
-`#SBATCH -t 01:00:00`
-`#SBATCH --mail-type=NONE                          # notifications for job done & fail`
-`#SBATCH --mail-user=NONE`
+#! How many nodes
+#SBATCH --nodes 1
+### NB cosma8 has 128 cores per node so product of these = 128
+#SBATCH --ntasks-per-node=64 ## Total tasks will be this * number of nodes
+#SBATCH --cpus-per-task=2 ## Equal to number of OMP threads per task (set below)
+#! How many CPUs per tasks should be allocated (for OpenMP threading)
+#SBATCH -J CosmoEx_cheap
+#SBATCH -o out_%J.out
+#SBATCH -e err_%J.err
+#SBATCH -p cosma8
+#SBATCH -A <account name>
+#SBATCH --exclusive
+#SBATCH -t 01:00:00
+#SBATCH --mail-type=NONE                          # notifications for job done & fail
+#SBATCH --mail-user=NONE
 
-`module purge`
-`## Cosma 8`
-`module load gnu_comp/7.3.0`
-`module load intel_comp/2022.1.2`
-`module load compiler/2022.0.2 mkl/2022.0.2 mpi/2021.5.1`
-`module load parallel_hdf5/1.12.0`
+module purge
+## Cosma 8
+module load gnu_comp/7.3.0
+module load intel_comp/2022.1.2
+module load compiler/2022.0.2 mkl/2022.0.2 mpi/2021.5.1
+module load parallel_hdf5/1.12.0
 
-`#!Print info`
-`module list`
-`pwd`
-`date`
+#!Print info
+module list
+pwd
+date
 
-`#! Are you using OpenMP?`
-`export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK`
+#! Are you using OpenMP?
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 
-`#! Number of nodes and tasks per node allocated by SLURM (do not change):`
-`mpi_tasks_per_node=$(echo "$SLURM_TASKS_PER_NODE" | sed -e  's/^\([0-9][0-9]*\).*$/\1/')`
+#! Number of nodes and tasks per node allocated by SLURM (do not change):
+mpi_tasks_per_node=$(echo "$SLURM_TASKS_PER_NODE" | sed -e  's/^\([0-9][0-9]*\).*$/\1/')
 
-`#! Number of nodes and tasks per node allocated by SLURM (do not change):`
-`numnodes=$SLURM_JOB_NUM_NODES`
-`numtasks=$SLURM_NTASKS`
+#! Number of nodes and tasks per node allocated by SLURM (do not change):
+numnodes=$SLURM_JOB_NUM_NODES
+numtasks=$SLURM_NTASKS
 
-`#! Number of MPI tasks to be started by the application per node and in total (do not change):`
-`np=$[${numnodes}*${mpi_tasks_per_node}]`
+#! Number of MPI tasks to be started by the application per node and in total (do not change):
+np=$[${numnodes}*${mpi_tasks_per_node}]
 
-`#! Full path to application executable: `
-`application="Main_Cosmo3d_ch.Linux.64.mpiicpc.ifort.OPTHIGH.MPI.OPENMPCC.COSMA8.Intel2022.ex"`
-`#! Run options for the application:`
-`options="params_cheap.txt"`
+#! Full path to application executable:
+application="Main_Cosmo3d_ch.Linux.64.mpiicpc.ifort.OPTHIGH.MPI.OPENMPCC.COSMA8.Intel2022.ex"
+#! Run options for the application:
+options="params_cheap.txt"
 
-`#! Work directory (i.e. where the job will run):`
-`workdir="$SLURM_SUBMIT_DIR"`
+#! Work directory (i.e. where the job will run):
+workdir="$SLURM_SUBMIT_DIR"
 
-`# Run the program`
+# Run the program
 
-`mpirun -ppn $mpi_tasks_per_node -np $SLURM_NTASKS $application $options`
+mpirun -ppn $mpi_tasks_per_node -np $SLURM_NTASKS $application $options`
 
 Checking the outputs
 Viewing data in VisIt
