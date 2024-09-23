@@ -6,7 +6,21 @@ The example simulates expanding FLRW spacetime with a sinusoidal scalar field an
 
 The example also provides a lineout extraction from the simulation.
 
+## Running the example
 
+Go to Examples/Cosmo and type:
+
+`make all`
+
+If the example compiles with no errors, there should be an executable will have been produced with a name which depends on your compiler options but will look something like:
+
+`Main_Cosmo3d_ch.Linux.64.mpiicpc.ifort.OPTHIGH.MPI.OPENMPCC.COSMA8.Intel2022.ex`
+
+Normally you will not want to output the resulting hdf5 files to your home directory (where you would normally store the code), so you should amend the following line in the params.txt file to give the (full, not relative) path to your data directory, where large output files are stored, e.g.
+
+```
+output_path = "/full/path/to/your/data/directory/"
+```
 
 Here is an example jobscript for the Cosma8 machine (see your cluster docs for a template for your own system):
 
