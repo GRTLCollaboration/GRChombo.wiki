@@ -103,7 +103,8 @@ The resulting plots should be as follows
 
 The first graph (plot_efold.pdf) is a plot of the e-folding number over time in the code unit. The plot shows that the example simulates a decelerated expanding universe.
 
-![](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/plot_efold.pdf)
+<object data="https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/plot_efold.pdf" type="application/pdf" width="100%"> 
+</object>
 
 The second plot (plot_rho_mean.pdf) is the mean energy density across the grid as a function of e-folding number.
 
