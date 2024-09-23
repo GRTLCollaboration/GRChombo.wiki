@@ -1,6 +1,6 @@
 # Unphysical scenario
 
-This page describes running the Cosmo example using the parameters found in this parameter file.
+This page describes running the Cosmo example using the parameters found in [this parameter file](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/params_cheap.txt).
 
 The example simulates expanding FLRW spacetime with a sinusoidal scalar field and quadratic potential. The mass of scalar field is chosen to be equal to the wave number such that the constraints are satisfied initially. 
 
