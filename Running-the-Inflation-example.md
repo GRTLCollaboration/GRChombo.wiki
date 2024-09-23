@@ -16,11 +16,13 @@ If the example compiles with no errors, there should be an executable will have 
 
 `Main_Cosmo3d_ch.Linux.64.mpiicpc.ifort.OPTHIGH.MPI.OPENMPCC.COSMA8.Intel2022.ex`
 
-Normally you will not want to output the resulting hdf5 files to your home directory (where you would normally store the code), so you should amend the following line in the params.txt file to give the (full, not relative) path to your data directory, where large output files are stored, e.g.
+Normally you will not want to output the resulting hdf5 files to your home directory (where you would normally store the code), so you should uncomment and amend the following line in the params.txt file to give the (full, not relative) path to your data directory, where large output files are stored, e.g.
 
 ```
 output_path = "/full/path/to/your/data/directory/"
 ```
+
+To run the example, you are required to submit a batch job so that the simulation is queued and run on the compute nodes. The jobscript should be written and submitted to the queue. There should be examples for MPI and hybrid OpenMP/MPI jobs in your cluster documentation. Note that you may also need to reload the module files within the jobscript, depending on how your cluster works. Some examples for systems we use can be found [here](https://github.com/GRChombo/GRChombo/wiki/Jobscript-tips-and-examples). The number of cores you need will depend on the job and the memory per core on your cluster. If you run out of memory, you may want to switch to using several OpenMP threads per task, rather than running a pure MPI job. 
 
 Here is an example jobscript for the Cosma8 machine (see your cluster docs for a template for your own system):
 
@@ -81,7 +83,11 @@ workdir="$SLURM_SUBMIT_DIR"
 mpirun -ppn $mpi_tasks_per_node -np $SLURM_NTASKS $application $options
 ```
 
-#Checking the outputs
+The job could be submitted with a command which depends on the scheduler, again for example:
+
+`sbatch jobscript.sh`
+
+## Checking the outputs
 Viewing data in VisIt
 See Visualising Ouputs for further details on visualising with VisIt.
 
