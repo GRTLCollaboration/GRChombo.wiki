@@ -6,6 +6,10 @@ The example simulates expanding FLRW spacetime with a sinusoidal scalar field an
 
 The example also provides a lineout extraction from the simulation.
 
+## Initial data
+
+## Lineout extraction
+
 ## Running the example
 
 Go to Examples/Cosmo and type:
