@@ -90,9 +90,7 @@ The job could be submitted with a command which depends on the scheduler, again 
 ## Checking the outputs
 ### Viewing data in VisIt
 
-The example should produce a bunch of hdf5 files, which you can then view to check what has been simulated (see [[Visualising outputs|Visualising outputs]]).
-
-See [Visualising Ouputs](https://github.com/GRTLCollaboration/GRChombo/wiki/Visualising-outputs) for further details on visualising with VisIt.
+The example should produce a bunch of hdf5 files, which you can then view to check what has been simulated (see [[Visualising outputs|Visualising outputs]] for further details).
 
 One could see the evolution of chi, the conformal factor of the metric, which could also convert to e-folding number $`\text{ln}(a) = \text{ln}\left(\frac{1}{\sqrt{\chi}}\right)`$. 
 
