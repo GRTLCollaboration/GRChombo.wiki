@@ -71,7 +71,7 @@ mpirun -ppn $mpi_tasks_per_node -np $SLURM_NTASKS $application $options
 Viewing data in VisIt
 See Visualising Ouputs for further details on visualising with VisIt.
 
-One could see the evolution of chi, the conformal factor of the metric, which could also convert to e-folding number $`(\text{ln}(a) = \text{ln}(\left\frac{1}{\sqrt{\chi}}\right))`$. 
+One could see the evolution of chi, the conformal factor of the metric, which could also convert to e-folding number $`(\text{ln}(a) = \text{ln}\left(\frac{1}{\sqrt{\chi}}\right))`$. 
 
 Plots from data files
 
