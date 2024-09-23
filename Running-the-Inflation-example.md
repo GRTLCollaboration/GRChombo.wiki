@@ -10,7 +10,7 @@ The example also provides a lineout extraction from the simulation.
 
 Here is an example jobscript for the Cosma8 machine (see your cluster docs for a template for your own system):
 
-`#!/bin/bash -l
+```#!/bin/bash -l
 
 #! How many nodes
 #SBATCH --nodes 1
@@ -63,7 +63,7 @@ workdir="$SLURM_SUBMIT_DIR"
 
 # Run the program
 
-mpirun -ppn $mpi_tasks_per_node -np $SLURM_NTASKS $application $options`
+mpirun -ppn $mpi_tasks_per_node -np $SLURM_NTASKS $application $options```
 
 Checking the outputs
 Viewing data in VisIt
