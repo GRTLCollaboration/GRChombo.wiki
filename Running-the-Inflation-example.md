@@ -89,7 +89,7 @@ The job could be submitted with a command which depends on the scheduler, again 
 
 ## Checking the outputs
 Viewing data in VisIt
-See Visualising Ouputs for further details on visualising with VisIt.
+See [Visualising Ouputs](https://github.com/GRTLCollaboration/GRChombo/wiki/Visualising-outputs) for further details on visualising with VisIt.
 
 One could see the evolution of chi, the conformal factor of the metric, which could also convert to e-folding number $`\left(\text{ln}(a) = \text{ln}\left(\frac{1}{\sqrt{\chi}}\right)\right)`$. 
 
