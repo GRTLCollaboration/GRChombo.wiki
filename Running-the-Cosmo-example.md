@@ -1,4 +1,4 @@
-# Unphysical scenario
+# Unphysical scenario (under construction...)
 
 This page describes running the Cosmo example using the parameters found in [this parameter file](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/params_cheap.txt).
 
@@ -8,21 +8,32 @@ The example also provides a lineout extraction from the simulation.
 
 ## Initial data
 
-In this example, we are choosing the scalar field as
+In this example, we are choosing the scalar field profile (see, InitialScalarData.hpp) as
 
 $` A \Sin(\frac{2 \pi n x}{L}) `$,
 
 where $`A`$, $`n`$ and $`L`$ are the amplitude, mode and length of the simulation box, respectively.
 
-With the quadratic potential
+With the quadratic potential (see Potential.hpp)
 
 $` V(\phi) = \frac{m^2}{2} \phi^2 `$
 
-and the choice where mass of scalar field $`m`$ equals to mode $'n'$, the energy density,
+and the choice where $`n = m`$, the energy density,
 
-$`\rho = \frac{1}{2} (\partial_x \phi)^2 + V(\phi) = \frac{A^2 m^2}{2} `$,
+$`\rho = \frac{1}{2} (\partial_x \phi)^2 + V(\phi) = \frac{A^2 m^2}{2} `$.
 
-This makes the constraints initially satisfied.
+This makes constraints are initially satisfied.
+
+The example is set up by solving A from Friedmann’s equation in FLRW spacetime
+
+$` H^2 = \frac{8  \pi G \rho}{3} = \frac{8  \pi G}{3} \left(\frac{A^2 m^2}{2}\right)  `$
+
+where $`n=1`$, the Hubble’s length $`L_H ~ 1/H = 1`$.
+
+The initial data for extrinsic curvature $`K`$ is calculated and stored as can be seen in `InitialK.hpp`. Note that we also assign values of initial `Pi = 0`, `lapse = chi = h11 = h22 = h33 = 1` in `InitialScalarData.hpp`
+
+All diagnostics are written in `CosmoDiagnostics.hpp`
+
 
 
 ## Lineout extraction
