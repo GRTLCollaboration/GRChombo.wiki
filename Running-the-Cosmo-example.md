@@ -7,6 +7,7 @@ The example simulates expanding FLRW spacetime with a sinusoidal scalar field an
 The example also provides a lineout extraction from the simulation.
 
 ## Initial data
+![plot_rho_mean](https://github.com/user-attachments/assets/61bb9909-9727-4dc7-8dc3-a9829b739d2e)
 
 In this example, we are choosing the scalar field profile (see, InitialScalarData.hpp) as
 
