@@ -7,7 +7,6 @@ The example simulates expanding FLRW spacetime with a sinusoidal scalar field an
 The example also provides a lineout extraction from the simulation.
 
 ## Initial data
-![plot_rho_mean](https://github.com/user-attachments/assets/61bb9909-9727-4dc7-8dc3-a9829b739d2e)
 
 In this example, we are choosing the scalar field profile (see, InitialScalarData.hpp) as
 
@@ -138,6 +137,7 @@ The resulting plots should be as follows
 The first graph ([plot_efold.pdf](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/plot_efold.pdf)) is a plot of the e-folding number over time in the code unit. The plot shows that the example simulates a decelerated expanding universe.
 
 The second plot ([plot_rho_mean.pdf](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/plot_rho_mean.pdf)) is the mean energy density across the grid as a function of e-folding number.
+![plot_rho_mean](https://github.com/user-attachments/assets/61bb9909-9727-4dc7-8dc3-a9829b739d2e)
 
 The last figure ([plot_lineout.pdf](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/plot_lineout.pdf)) is a lineout extraction of energy density along x-axis of the simulation grid. The plot extracts 10 data points using AMRInterpolator to interpolate data. 
 
