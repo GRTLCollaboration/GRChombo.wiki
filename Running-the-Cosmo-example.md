@@ -28,7 +28,7 @@ The example is set up by solving A from Friedmann’s equation in FLRW spacetime
 
 $` H^2 = \frac{8  \pi G \rho}{3} = \frac{8  \pi G}{3} \left(\frac{A^2 m^2}{2}\right)  `$
 
-where $`n=1`$, the Hubble’s length $`L_H ~ 1/H = 1`$.
+where $`n=1`$, the Hubble’s length $`L_H \sim 1/H = 1`$.
 
 The initial data for extrinsic curvature $`K`$ is calculated and stored as can be seen in `InitialK.hpp`. Note that we also assign values of initial `Pi = 0`, `lapse = chi = h11 = h22 = h33 = 1` in `InitialScalarData.hpp`
 
@@ -138,10 +138,17 @@ The resulting plots should be as follows
 
 The first graph ([plot_efold.pdf](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/plot_efold.pdf)) is a plot of the e-folding number over time in the code unit. The plot shows that the example simulates a decelerated expanding universe.
 
+![plot_efold](https://github.com/user-attachments/assets/71f877bb-f9e1-40e4-8b9f-22323e31dda3)
+
+
 The second plot ([plot_rho_mean.pdf](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/plot_rho_mean.pdf)) is the mean energy density across the grid as a function of e-folding number.
-![plot_rho_mean](https://github.com/user-attachments/assets/61bb9909-9727-4dc7-8dc3-a9829b739d2e)
+
+![plot_rho_mean](https://github.com/user-attachments/assets/217f768c-6ed8-4d48-88cb-4723b5a992de)
+
 
 The last figure ([plot_lineout.pdf](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/plot_lineout.pdf)) is a lineout extraction of energy density along x-axis of the simulation grid. The plot extracts 10 data points using AMRInterpolator to interpolate data. 
+
+![plot_lineout](https://github.com/user-attachments/assets/76bdf847-2717-4f2f-9bb2-5dbe34759397)
 
 Note that your job will output files like pout.0 for each processor. Looking at these files during the run allows you to see how fast it is going. More output can be produced by setting
 
