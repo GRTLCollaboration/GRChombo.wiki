@@ -10,19 +10,19 @@ The example also provides a lineout extraction from the simulation.
 
 In this example, we are choosing the scalar field profile (see, InitialScalarData.hpp) as
 
-$` A \Sin(\frac{2 \pi n x}{L}) `$,
+$` A \sin(\frac{2 \pi n x}{L}) `$,
 
 where $`A`$, $`n`$ and $`L`$ are the amplitude, mode and length of the simulation box, respectively.
 
 With the quadratic potential (see Potential.hpp)
 
-$` V(\phi) = \frac{m^2}{2} \phi^2 `$
+$` V(\phi) = \frac{1}{2} m^2 \phi^2 `$
 
 and the choice where $`n = m`$, the energy density,
 
 $`\rho = \frac{1}{2} (\partial_x \phi)^2 + V(\phi) = \frac{A^2 m^2}{2} `$.
 
-This makes constraints are initially satisfied.
+This made constraints initially satisfied.
 
 The example is set up by solving A from Friedmann’s equation in FLRW spacetime
 
@@ -34,9 +34,11 @@ The initial data for extrinsic curvature $`K`$ is calculated and stored as can b
 
 All diagnostics are written in `CosmoDiagnostics.hpp`
 
-
-
 ## Lineout extraction
+
+As one might want to do a lineout extraction from their simulations, one way to do that is provided with this example.
+A class called `CustomExtraction` has been added to do the extraction of the values of components at specified points through `AMRInterlopator` (see `CustomExtraction.hpp`). The given class is written to extract the data along x-axis and output them to `lineout.dat`. One could do a fancier lineout rather than just along an axis by modifying the class as one wishes and specifying a starting point of extraction in `CosmoLevel.cpp` at `specificPostTimeStep()`.
+
 
 ## Running the example
 
