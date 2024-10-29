@@ -1,14 +1,12 @@
-# Unphysical scenario
+## Physical scenario
 
 This page describes running the Cosmo example using the parameters found in [this parameter file](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/params_cheap.txt).
 
-The example simulates expanding FLRW spacetime with a sinusoidal scalar field and quadratic potential. The mass of scalar field is chosen to be equal to the wave number such that the constraints are satisfied initially. All diagnostics for this particular cosmological simulation are specified in `CosmoDiagnostics.hpp`. As a guide of how a lineout extraction could be done, the example also shows how to extract values of energy density along the x-axis of the grid.
+The example is not very physically motivated but provides a good starting point for developing cosmological examples with some useful examples of how to implement diagnostics. It simulates an expanding FLRW spacetime with a scalar field that has a sinusoidal dependence in the x direction and a quadratic potential. The mass of scalar field is chosen to be equal to the wave number such that the constraints are satisfied initially (in a more general case one would need to solve the constraints numerically). 
 
-Note that, although the default parameters were not set to make regriding happen, an example of possible tagging criteria is already provided with this example at `Source/TaggingCriteria/CosmoHamTaggingCriterion.hpp`. This tagging criterion tags the value of the sum of the magnitude of every term in the Hamiltonian constraint. If one wants to turn the regriding on, one could change relevant parameter(s) under the Grid's parameters section in params file.
+### Initial data
 
-## Initial data
-
-In this example, we are choosing the scalar field profile (see, InitialScalarData.hpp) as
+In this example, we are choosing the scalar field profile (see, `InitialScalarData.hpp`) as
 
 $` A \sin(2 n \pi x/L) `$,
 
@@ -22,25 +20,29 @@ and the choice where $`n = m`$, the energy density,
 
 $`\rho = \frac{1}{2} (\partial_x \phi)^2 + V(\phi) = \frac{A^2 m^2}{2} `$.
 
-This made constraints initially satisfied.
+This is spatially constant, which makes it easier to make sure that the constraints are initially satisfied.
 
-The example is set up by solving A from Friedmann’s equation in FLRW spacetime
+The example is set up by solving A from Friedmann’s equation in an FLRW spacetime
 
 $` H^2 = \frac{8  \pi G \rho}{3} = \frac{8  \pi G}{3} \left(\frac{A^2 m^2}{2}\right)  `$
 
-where $`n=1`$, the Hubble’s length $`L_H \sim 1/H = 1`$.
+where $`n=1`$, the Hubble length $`L_H \sim 1/H = 1`$. 
 
-The initial data for extrinsic curvature $`K`$ is calculated and stored as can be seen in `InitialK.hpp`. Note that we also assign values of initial `Pi = 0`, `lapse = chi = h11 = h22 = h33 = 1` in `InitialScalarData.hpp`
+The initial data for extrinsic curvature $`K`$ that satisfies the Hamiltonian constraint is calculated from this (note that $K=-3H$ and stored on the grid as can be seen in `InitialK.hpp`. Note that we also assign values of initial `Pi = 0`, `lapse = chi = h11 = h22 = h33 = 1` in `InitialScalarData.hpp`.
 
-## Lineout extraction
+### Diagnostics
 
-As one might want to do a lineout extraction from their simulations, one way to do that is provided with this example.
-A class called `CustomExtraction` has been added to do the extraction of the values of components at specified points through `AMRInterlopator` (see `CustomExtraction.hpp`). The given class is written to extract the data along x-axis and output them to `lineout.dat`. One could do a fancier lineout rather than just along an axis by modifying the class as one wishes and specifying a starting point of extraction in `CosmoLevel.cpp` at `specificPostTimeStep()`. The number of extracted points, `lineout_num_points`, could be specified in `params.txt`.
+All diagnostics for this particular cosmological simulation are specified in `CosmoDiagnostics.hpp`. As a guide of how a lineout could be done (extracting data on points along a line), the example also shows how to extract values of energy density along the x-axis of the grid.
 
+A class called `CustomExtraction` has been added to do the extraction of the values of components at specified points using the `AMRInterpolator` which interpolates data at any coordinates on the grid, using data from the finest available AMR level (see `CustomExtraction.hpp`). The given class is written to extract the data along x-axis and output it to `lineout.dat`. One could do a fancier lineout rather than just along an axis by modifying the class. It is possible to specify a starting point of the extraction in `CosmoLevel.cpp` at `specificPostTimeStep()`. The number of extracted points, `lineout_num_points`, can be specified in `params.txt`.
+
+### Regridding
+
+Note that with the default parameters regriding should not happen, but an example of a possible tagging criteria is already provided with this example at `Source/TaggingCriteria/CosmoHamTaggingCriterion.hpp`. This tagging criterion tags the value of the sum of the magnitude of every term in the Hamiltonian constraint - this is usually a good choice to focus regridding in areas of strong curvature or high density. If one wants to turn the regridding on, one could change relevant parameter(s) under the Grid parameters section in params file, or modify this tagging criterion. In this example, the density and curvature are quite uniform, and so it doesn't make sense to regrid any particular areas.
 
 ## Running the example
 
-Go to Examples/Cosmo and type:
+Go to `Examples/Cosmo` and type:
 
 `make all`
 
@@ -115,20 +117,21 @@ workdir="$SLURM_SUBMIT_DIR"
 mpirun -ppn $mpi_tasks_per_node -np $SLURM_NTASKS $application $options
 ```
 
-The job could be submitted with a command which depends on the scheduler, again for example:
+The job can be submitted with a command which depends on the scheduler, again for example:
 
 `sbatch jobscript.sh`
 
 ## Checking the outputs
+
 ### Viewing data in VisIt
 
-The example should produce a bunch of hdf5 files, which you can then view to check what has been simulated (see [[Visualising outputs|Visualising outputs]] for further details).
+The example should produce a series of hdf5 files, which you can then view to check what has been simulated (see [[Visualising outputs|Visualising outputs]] for further details).
 
-One could see the evolution of chi, the conformal factor of the metric, which could also convert to e-folding number $`\text{ln}(a) = \text{ln}\left(\frac{1}{\sqrt{\chi}}\right)`$. 
+One could check the evolution of chi, the conformal factor of the metric, which could also convert to e-folding number $`\text{ln}(a) = \text{ln}\left(\frac{1}{\sqrt{\chi}}\right)`$. 
 
 ### Plots from data files
 
-Some dull plots could also be generated by Python script provided in the directory via the command
+Some simple plots could also be generated by Python script provided in the directory via the command
 
 `$ python3 plot.py `
 
