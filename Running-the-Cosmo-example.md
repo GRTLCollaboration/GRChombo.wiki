@@ -160,15 +160,15 @@ in the params.txt file. These files will also tell you how many boxes are being 
 
 More information on load balancing is given in the section on [performance optimisation](https://github.com/GRChombo/GRChombo/wiki/Performance-optimisation) in the main GRChombo wiki. This is highly recommended reading.
 
-### Example of load balancing runs
-The following examples are taken from the jobs running on Cosma8.
+### Expected performance
+The following examples are taken from the jobs running on the [Cosma8](https://dirac.ac.uk/memory-intensive-durham) system.
 
-- Running with [params_cheap.txt](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/params_cheap.txt) on  a node of Cosma8
+- Running with [params_cheap.txt](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/params_cheap.txt)
 
-This params file specifies the grid size as $`16^3`$ with `box_size = 8`. Therefore, the grid is divided into $`(16/8)^3 = 8 `$ cells. Running this on 64 cores will assign a cell to 8 cores. If we have a peek at pout.0, we will have a, sort of, running speed of around 1xxx M/hr at level 0. With this speed, the job will finish within a couple of minutes. 
+This params file specifies the grid size as $`16^3`$ with `box_size = 8`. Therefore, the grid is divided into $`(16/8)^3 = 8 `$ cells. Running this on 8 processes we have one box per rank, and if we check `pout.0`, we should have a running speed of around 1000 M/hr. With this speed, the job will finish within a couple of minutes - this is not a realistic job size but provides a quick test that everything is working ok.
 
-- Running with [params.txt](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/params.txt) on 8 nodes of Cosma8
+- Running with [params.txt](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/params.txt)
 
-This params file specifies the grid size as $`128^3`$ with `box_size = 16`. Therefore, the grid is divided into $`(128/16)^3 = 512 `$ cells. Running this on 512 cores will assign each cell to each core. If we have a peek at pout.0, we will have a, sort of, running speed of around 1xx M/hr at level 0. With this speed, the job will finish within an hour. 
+This params file specifies the grid size as $`128^3`$ with `box_size = 16`. Therefore, the grid is divided into $`(128/16)^3 = 512 `$ cells. Running this on 512 processes will assign one box to each rank. If we check `pout.0`, we should find a running speed of around 100 M/hr at level 0. With this speed, the job will finish within an hour. Using half the number of processes would mean there would be twice as many boxes per rank, and so we would expect the speed to roughly halve too (although this is only approximate). 
 
-
+It is well worth checking that you can get these expected speeds on any new system in order to check that things are working properly. Cosma8 is a very fast system, but most systems should give the same order of magnitude. If you are getting speeds of 1-10M/hr with a similar number of processes, something is wrong (probably a memory bottleneck, or a bad compiler option).
