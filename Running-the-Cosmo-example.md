@@ -2,9 +2,9 @@
 
 This page describes running the Cosmo example using the parameters found in [this parameter file](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/params_cheap.txt).
 
-The example simulates expanding FLRW spacetime with a sinusoidal scalar field and quadratic potential. The mass of scalar field is chosen to be equal to the wave number such that the constraints are satisfied initially. 
+The example simulates expanding FLRW spacetime with a sinusoidal scalar field and quadratic potential. The mass of scalar field is chosen to be equal to the wave number such that the constraints are satisfied initially. All diagnostics for this particular cosmological simulation are specified in `CosmoDiagnostics.hpp`. As a guide of how a lineout extraction could be done, the example also shows how to extract values of energy density along the x-axis of the grid.
 
-The example also provides a lineout extraction from the simulation.
+Note that, although the default parameters were not set to make regriding happen, an example of possible tagging criteria is already provided with this example at `Source/TaggingCriteria/CosmoHamTaggingCriterion.hpp`. This tagging criterion tags the value of the sum of the magnitude of every term in the Hamiltonian constraint. If one wants to turn the regriding on, one could change relevant parameter(s) under the Grid's parameters section in params file.
 
 ## Initial data
 
@@ -31,8 +31,6 @@ $` H^2 = \frac{8  \pi G \rho}{3} = \frac{8  \pi G}{3} \left(\frac{A^2 m^2}{2}\ri
 where $`n=1`$, the Hubble’s length $`L_H \sim 1/H = 1`$.
 
 The initial data for extrinsic curvature $`K`$ is calculated and stored as can be seen in `InitialK.hpp`. Note that we also assign values of initial `Pi = 0`, `lapse = chi = h11 = h22 = h33 = 1` in `InitialScalarData.hpp`
-
-All diagnostics are written in `CosmoDiagnostics.hpp`
 
 ## Lineout extraction
 
