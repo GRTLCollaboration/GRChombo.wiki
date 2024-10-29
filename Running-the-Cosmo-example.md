@@ -1,4 +1,4 @@
-# Unphysical scenario (under construction...)
+# Unphysical scenario
 
 This page describes running the Cosmo example using the parameters found in [this parameter file](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/params_cheap.txt).
 
@@ -10,7 +10,7 @@ The example also provides a lineout extraction from the simulation.
 
 In this example, we are choosing the scalar field profile (see, InitialScalarData.hpp) as
 
-$` A \sin(\frac{2 \pi n x}{L}) `$,
+$` A \sin(\frac{2 n \pi x}{L}) `$,
 
 where $`A`$, $`n`$ and $`L`$ are the amplitude, mode and length of the simulation box, respectively.
 
@@ -148,6 +148,7 @@ The last figure ([plot_lineout.pdf](https://github.com/GRTLCollaboration/GRChomb
 
 ![plot_lineout](https://github.com/user-attachments/assets/1ac4f048-3d21-4e2e-8d7a-32b83553f00b)
 
+## Load balancing
 Note that your job will output files like pout.0 for each processor. Looking at these files during the run allows you to see how fast it is going. More output can be produced by setting
 
     verbose = 1
@@ -157,5 +158,14 @@ in the params.txt file. These files will also tell you how many boxes are being 
 **Note that Chombo does not adjust the box sizes automatically based on the number of processes you choose so you almost certainly need to adjust them for your specific application and job configuration to avoid wasting resources and/or achieve good speeds.** 
 
 More information on load balancing is given in the section on [performance optimisation](https://github.com/GRChombo/GRChombo/wiki/Performance-optimisation) in the main GRChombo wiki. This is highly recommended reading.
+
+### Example of load balancing runs
+The following examples are taken from the jobs running on Cosma8.
+
+- Running with [params_cheap.txt](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/params_cheap.txt) on  a node of Cosma8
+This params file specifies the grid size as `$16^3$` with `box_size = 8`. Therefore, the grid is divided into `$(16/8)^3 = 8 $` cells. Running this on 64 cores will assign a cell to 8 cores. If we have a peek at pout.0, we will have a computing speed of around 1xxx M/hr at level 0. With this speed, the job will finish within a couple of minuits. 
+
+- Running with [params.txt](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/params.txt) on nodes of Cosma8
+This params file specifies the grid size as `$128^3$` with `box_size = 16`. Therefore, the grid is divided into `$(128/16)^3 = 512 $` cells. Running this on 512 cores will assign each cell to each core. If we have a peek at pout.0, we will have a computing speed of around 1xx M/hr at level 0. With this speed, the job will finish within an hour. 
 
 
