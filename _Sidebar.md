@@ -12,7 +12,7 @@
   * [[Compiling GRChombo | Compiling GRChombo]]
   * [[Running examples | Running examples]]
   * [[Running the BinaryBH example | Running the BinaryBH example]]
-  * [[Running the Cosmo example | Running the Cosmo example]]
+  * [[Running the ScalarFieldCosmo example | Running the ScalarFieldCosmo example]]
   * [[Visualising outputs|Visualising outputs]]
   * [[Getting started fast with docker | Getting started fast with docker ]]
 
