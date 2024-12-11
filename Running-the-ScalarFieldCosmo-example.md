@@ -1,6 +1,6 @@
 ## Physical scenario
 
-This page describes running the Cosmo example using the parameters found in [this parameter file](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/params_cheap.txt).
+This page describes running the Cosmo example using the parameters found in [this parameter file](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/ScalarFieldCosmo/params_cheap.txt).
 
 The example is not very physically motivated but provides a good starting point for developing cosmological examples with some useful examples of how to implement diagnostics. It simulates an expanding spacetime with a scalar field that has a sinusoidal dependence in the x direction and a quadratic potential. The mass of scalar field is chosen to be equal to the wave number such that the constraints are satisfied initially (in a more general case one would need to solve the constraints numerically). 
 
@@ -42,13 +42,13 @@ Note that with the default parameters regriding should not happen, but an exampl
 
 ## Running the example
 
-Go to `Examples/Cosmo` and type:
+Go to `Examples/ScalarFieldCosmo` and type:
 
 `make all`
 
 If the example compiles with no errors, there should be an executable will have been produced with a name which depends on your compiler options but will look something like:
 
-`Main_Cosmo3d_ch.Linux.64.mpiicpc.ifort.OPTHIGH.MPI.OPENMPCC.COSMA8.Intel2022.ex`
+`Main_ScalarFieldCosmo3d_ch.Linux.64.mpiicpc.ifort.OPTHIGH.MPI.OPENMPCC.COSMA8.Intel2022.ex`
 
 Normally you will not want to output the resulting hdf5 files to your home directory (where you would normally store the code), so you should uncomment and amend the following line in the params.txt file to give the (full, not relative) path to your data directory, where large output files are stored, e.g.
 
@@ -105,7 +105,7 @@ numtasks=$SLURM_NTASKS
 np=$[${numnodes}*${mpi_tasks_per_node}]
 
 #! Full path to application executable:
-application="Main_Cosmo3d_ch.Linux.64.mpiicpc.ifort.OPTHIGH.MPI.OPENMPCC.COSMA8.Intel2022.ex"
+application="Main_ScalarFieldCosmo3d_ch.Linux.64.mpiicpc.ifort.OPTHIGH.MPI.OPENMPCC.COSMA8.Intel2022.ex"
 #! Run options for the application:
 options="params_cheap.txt"
 
@@ -137,17 +137,17 @@ Some simple plots can also be generated using Python script provided in the dire
 
 If one runs the example with `parmas_cheap.txt`, the resulting plots should be as shown below.
 
-The first graph ([plot_efold.pdf](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/plot_efold.pdf)) is a plot of the e-folding number over time in the code unit. The plot shows that the example simulates a decelerated expanding universe.
+The first graph ([plot_efold.pdf](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/ScalarFieldCosmo/plot_efold.pdf)) is a plot of the e-folding number over time in the code unit. The plot shows that the example simulates a decelerated expanding universe.
 
-![plot_efold](https://github.com/user-attachments/assets/75d92531-88cc-4822-b513-4dac23f0e9b5)
+![plot_efold](https://github.com/user-attachments/assets/b49d27e4-5403-40ba-a558-15d31139bbd7)
 
-The second plot ([plot_rho_mean.pdf](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/plot_rho_mean.pdf)) is the mean energy density across the grid as a function of e-folding number.
+The second plot ([plot_rho_mean.pdf](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/ScalarFieldCosmo/plot_rho_mean.pdf)) is the mean energy density across the grid as a function of e-folding number.
 
-![plot_rho_mean](https://github.com/user-attachments/assets/03623699-e20f-47f0-8c57-b14c572951ff)
+![plot_rho_mean](https://github.com/user-attachments/assets/4973281f-4b70-4238-a767-cdae01622473)
 
-The last figure ([plot_lineout.pdf](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/Cosmo/plot_lineout.pdf)) is a lineout extraction of energy density along x-axis of the simulation grid. The plot extracts 10 data points using AMRInterpolator to interpolate the data. 
+The last figure ([plot_lineout.pdf](https://github.com/GRTLCollaboration/GRChombo/blob/feature/cosmo_example/Examples/ScalarFieldCosmo/plot_lineout.pdf)) is a lineout extraction of energy density along x-axis of the simulation grid. The plot extracts 10 data points using AMRInterpolator to interpolate the data. 
 
-![plot_lineout](https://github.com/user-attachments/assets/1ac4f048-3d21-4e2e-8d7a-32b83553f00b)
+![plot_lineout](https://github.com/user-attachments/assets/9f1a382e-7b57-4dfa-9547-faa15a6ff5fd)
 
 ## Load balancing
 Note that your job will output files like pout.0 for each processor. Looking at these files during the run allows you to see how fast it is going. More output can be produced by setting
@@ -172,3 +172,5 @@ This params file specifies the grid size as $`16^3`$ with `max_` and `min_box_si
 This params file specifies the grid size as $`128^3`$ with `max_` and `min_box_size = 16`. Therefore, the grid is divided into $`(128/16)^3 = 512 `$ boxes. Running this on 512 processes will assign one box to each rank. If we check `pout.0`, we should find a running speed of around 100 M/hr. With this speed, the job will finish within an hour. Using half the number of processes would mean there would be twice as many boxes per rank, and so we would expect the speed to roughly halve too (although this is only approximate). 
 
 It is well worth checking that you can get these expected speeds on any new system in order to check that things are working properly. Cosma8 is a very fast system, but most systems should give the same order of magnitude. If you are getting speeds of 1-10M/hr with a similar number of processes, something is wrong (probably a memory bottleneck, or a bad compiler option).
+
+***
