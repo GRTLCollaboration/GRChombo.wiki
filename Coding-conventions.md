@@ -55,7 +55,9 @@ Here are some things that you should do when using the code in terms of Git[Hub]
 * Please use `enhancement/your_branch_name` for any general code improvements and modifications of existing features, `feature/your_branch_name` for any new features  and `simulation/your_branch_name` for any edits to the code for the purpose of simulations. `bugfix/ISSUE_NUMBER` can be used for bug fixes, and should be linked to an issue.
 * When writing commit messages, please try to follow [this style
   guide](https://cbea.ms/git-commit/). 
+
   ![](https://imgs.xkcd.com/comics/git_commit.png)
+
   In particular,
   * Rather than writing one long message using a command such as
     ```bash
