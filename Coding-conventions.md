@@ -86,4 +86,7 @@ Here are some things that you should do when using the code in terms of Git[Hub]
   ```bash
   git rebase -i
   ```
+
+![](https://imgs.xkcd.com/comics/git_commit.png)
+
 * For small pull requests the policy is to squash the commits into one, but for larger amendments (of more than say 1-2 files) commits should be left intact.
