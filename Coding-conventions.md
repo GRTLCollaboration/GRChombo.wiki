@@ -54,7 +54,9 @@ Here are some things that you should do when using the code in terms of Git[Hub]
 * Any spaces in branch names should be replaced with underscores.
 * Please use `enhancement/your_branch_name` for any general code improvements and modifications of existing features, `feature/your_branch_name` for any new features  and `simulation/your_branch_name` for any edits to the code for the purpose of simulations. `bugfix/ISSUE_NUMBER` can be used for bug fixes, and should be linked to an issue.
 * When writing commit messages, please try to follow [this style
-  guide](https://cbea.ms/git-commit/). In particular,
+  guide](https://cbea.ms/git-commit/). 
+  ![](https://imgs.xkcd.com/comics/git_commit.png)
+  In particular,
   * Rather than writing one long message using a command such as
     ```bash
     git commit -m "My really really really long single-line commit message that goes on for far too long"
@@ -86,7 +88,5 @@ Here are some things that you should do when using the code in terms of Git[Hub]
   ```bash
   git rebase -i
   ```
-
-![](https://imgs.xkcd.com/comics/git_commit.png)
 
 * For small pull requests the policy is to squash the commits into one, but for larger amendments (of more than say 1-2 files) commits should be left intact.
