@@ -14,12 +14,8 @@ The evolution seen initially is simply the gauge evolution as the analytic initi
 
 The example is very minimal and is a good starting point for single black hole vacuum spacetimes.
 
-# Scalar Field example
+# Scalar Field examples
 
-This example takes the KerrBH example and adds in a scalar field as matter content in the evolution.
+The ScalarFieldBH example takes the KerrBH example and adds in a scalar field as matter content in the evolution. The initial conditions are a single Kerr black hole immersed in a scalar field background which has a constant density value (allowing an easy solution of the constraints). The goal is to show how matter can be included in the evolution of a black hole.
 
-The initial conditions are a single Kerr black hole immersed in a scalar field background which asymptotes to a constant density value. The goal is to show how matter can be included in the evolution.
-
-This example temporarily turns off the coupling between matter and the metric (setting G_Newton = 0.0) since the initial conditions do not satisfy the Hamiltonian and Momentum constraints. One can instead set G_Newton = 1.0 to reinstate the coupling, and use CCZ4 damping to reduce the violation of the constraints over time, but we would recommend instead using the [[Initial Condition Solver | Initial Condition Solver]] to generate sensible initial data.
-
-We plan to update this to provide an Oscillaton as an example in due course, in which case numerical data for the constraint satisfying profile will be included.
+A second example is the [ScalarFieldCosmo](https://github.com/GRTLCollaboration/GRChombo/wiki/Running-the-ScalarFieldCosmo-example) example, that provides a starting point for a cosmological simulation.
