@@ -14,8 +14,6 @@ Again it is probably easiest to look at an example to see how it is used.
 
 Further details can be found at the [[Apparent horizon finder | Apparent horizon finder]] page.
 
-## Initial condition solver (in development)
-
-This tool is currently located in [Experimental Tools](https://github.com/GRChombo/Experimental_tools).
+## Initial condition solver
 
 Further details can be found on the [[Initial Condition Solver|Initial Condition Solver]] page.
