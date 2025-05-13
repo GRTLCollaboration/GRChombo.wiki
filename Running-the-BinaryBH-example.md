@@ -8,7 +8,7 @@ Note that finding the right momenta for an initial circular trajectory is in gen
 
 Note that this is a realistic example but not production quality for generating BBH waveforms (one should probably have a larger wave zone, and better resolution at the horizon).
 
-The initial data solves the Momentum constraint exactly but uses an approximation for low boosts to solve the Hamiltonian constraint (see [Baumgarte and Shapiro](https://doi.org/10.1017/CBO9781139193344), pg 73-74) which is accurate up to order P⁴, where P is the momentum of the BH. One could also use the [[Initial Condition Solver | Initial Condition Solver]] to solve the Hamiltonian constraint if higher accuracy is required.
+The initial data solves the Momentum constraint exactly but uses an approximation for low boosts to solve the Hamiltonian constraint (see [Baumgarte and Shapiro](https://doi.org/10.1017/CBO9781139193344), pg 73-74) which is accurate up to order P⁴, where P is the momentum of the BH. One could also use our [TwoPunctures](https://github.com/GRTLCollaboration/TwoPunctures) extension (best for vacuum binaries) or [GRTresna](https://github.com/GRTLCollaboration/GRTresna) (for binaries with additional field content) to solve the Hamiltonian constraint if higher accuracy is required.
 
 ## Computational set up
 
