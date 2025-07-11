@@ -2,6 +2,28 @@ In general you should start with an example hybrid MPI/OpenMP jobscript from you
 
 However, some example jobs for systems we use are collected here - to be copied at your own risk!
 
+### LUMI-C
+
+#!/bin/bash -l
+#SBATCH --job-name=scalingtest   # Job name
+#SBATCH --output=scalingtest.o%j # Name of stdout output file
+#SBATCH --error=scalingtest.e%j  # Name of stderr error file
+#SBATCH --partition=standard    # partition name
+#SBATCH --nodes=1               # Total number of nodes 
+#SBATCH --ntasks-per-node=64    # Number of mpi tasks per node
+#SBATCH --cpus-per-task=2       # Number of cores (threads) per task
+#SBATCH --time=0-1:00:00       # Run time (d-hh:mm:ss)
+#SBATCH --account=project_xxxxxxx  # Project for billing
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=xxxx@email.ac.uk
+
+# Set the number of threads based on --cpus-per-task
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+# Launch MPI code 
+srun ./Main_BinaryBH3d.Linux.64.mpicxx.gfortran.OPT.MPI.ex params_very_cheap.txt
+
+
 ### Archer2
 ```bash
 #!/bin/bash --login
