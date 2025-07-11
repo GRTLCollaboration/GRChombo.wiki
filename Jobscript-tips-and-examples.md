@@ -4,6 +4,7 @@ However, some example jobs for systems we use are collected here - to be copied 
 
 ### LUMI-C
 
+```bash
 #!/bin/bash -l
 #SBATCH --job-name=scalingtest   # Job name
 #SBATCH --output=scalingtest.o%j # Name of stdout output file
@@ -23,6 +24,7 @@ export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 # Launch MPI code 
 srun ./Main_BinaryBH3d.Linux.64.mpicxx.gfortran.OPT.MPI.ex params_very_cheap.txt
 
+```
 
 ### Archer2
 ```bash
