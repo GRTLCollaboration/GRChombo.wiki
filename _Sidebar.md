@@ -1,53 +1,32 @@
-# Contents
+[Home](Home)
 
-* [[Home|Home]]
-  * [[Capabilities | Capabilities]]
-  * [[License | License]]
-  * [[Citation | Citation]]
-  * [[Doxygen documentation | Doxygen documentation]]
+## Overview
+[Capabilities](Capabilities)  
+[Existing tools](Existing-tools)  
+[Updating your branches](Updating-your-branches)  
+[License](License)  
+[Citation](Citation)  
+[Contact us](Contact-us)
 
-* [[Getting started|Getting started]]
-  * [[Prerequisites | Prerequisites]]
-  * [[Compiling Chombo | Compiling Chombo]]
-  * [[Compiling GRChombo | Compiling GRChombo]]
-  * [[Running examples | Running examples]]
-  * [[Running the BinaryBH example | Running the BinaryBH example]]
-  * [[Running the ScalarFieldCosmo example | Running the ScalarFieldCosmo example]]
-  * [[Visualising outputs|Visualising outputs]]
-  * [[Getting started fast with docker | Getting started fast with docker ]]
+## Getting started
+[Getting started](Getting-started)  
+[Compiling the code](Compiling-the-code)  
+[Running examples](Running-examples)  
+[Code structure overview](Code-structure-overview)  
 
-* [[Doing physics with GRChombo | Doing physics with GRChombo]]
-  * [[Existing examples | Existing examples]]
-  * [[Guide to parameters | Guide to parameters]]
-  * [[AMR and tagging | AMR and tagging]]
-  * [[Existing tools | Existing tools]]
-      * [[Initial Condition Solver | Initial Condition Solver]]
-      * [[Apparent horizon finder | Apparent horizon finder]]
-      * [[Extraction and integration | Extraction and integration]]
-  * [[Adding an example|Adding an example]]
-      * [[Structure of the code (aka where is everything?) | Structure of the code (aka where is everything?)]]
-      * [[A new Example folder | A new Example folder]]
-      * [[Additions to Source code | Additions to Source code]]
-      * [[Hands on example with domain walls|Hands on example with domain walls]]
-      * [[Hands on example with Brill waves|Hands on example with Brill waves]]
-  * [[Using Clang Format | Using Clang Format]]
-  * [[Updating your branches | Updating your branches]]
-  * [[Performance optimisation | Performance optimisation]]
-  * [[Convergence testing | Convergence testing]]
+## Doing physics with GRTeclyn
+[Binary black hole mergers](Binary-black-hole-mergers)  
+[Adding a new matter model](Adding-a-new-matter-model)  
+[Setting up initial conditions](Initial-conditions)  
+[AMR and tagging criteria](AMR-and-tagging)  
+[Diagnostics and outputs](Diagnostics-and-outputs)  
+[Post-processing](Post-processing)
 
-* [[Tips and tricks|Tips and tricks]]
-  * [[Compilation FAQ|Compilation FAQ]]
-  * [[Debugging tools|Debugging tools]]
-  * [[Jobscript tips and examples | Jobscript tips and examples]]
-  * [[Visualisation tips|Visualisation tips]]
-  * [[Useful resources|Useful resources]]
-
-* [[Contributing to GRChombo | Contributing to GRChombo]]
-  * [[Updating the code | Updating the code]]
-  * [[Pull requests | Pull requests]]
-  * [[Updating the wiki | Updating the wiki]]
-  * [[Coding conventions | Coding conventions]]
-
-* [[Contact us | Contact us]]
+## Developer notes
+[Contributing to GRTeclyn](Contributing-to-GRTeclyn)  
+[Development roadmap](Development-roadmap)  
+[Testing and validation](Testing-and-validation)  
+[Performance and profiling](Performance-and-profiling)  
+[GPU and AMReX tips](GPU-and-AMReX-tips)
 
 
