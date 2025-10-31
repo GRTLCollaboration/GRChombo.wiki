@@ -407,10 +407,10 @@ mpirun -ppn $mpi_tasks_per_node -np $SLURM_NTASKS $application $options
 #SBATCH --mail-user=your_email
 
 module purge
-module load gnu_comp/7.3.0
-module load intel_comp/2022.1.2
-module load compiler/2022.0.2 mkl/2022.0.2 mpi/2021.5.1
-module load parallel_hdf5/1.12.0
+module load gnu_comp
+module load intel_comp
+module load compiler-rt tbb compiler mpi mkl
+module load parallel_hdf5
 
 #!Print info
 module list
