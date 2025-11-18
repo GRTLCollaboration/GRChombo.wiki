@@ -4,9 +4,7 @@ A useful pdf guide on this topic from the latest GRChombo training day can be fo
 
 ## Using Visit
 
-Download Visit to your local machine from:
-
-https://wci.llnl.gov/simulation/computer-codes/visit/executables
+Download Visit to your local machine from their [current releases](https://visit-dav.github.io/visit-website/releases-as-tables/).
 
 For Mac and Windows there are installers, for Linux you should download the tar file, plus the "Visit Install Script" (in the bullets above the executable) and follow the instructions in "Visit Install Notes". The tar file for Ubuntu 14.04 seems to work on Ubuntu 16.04 too.
 
