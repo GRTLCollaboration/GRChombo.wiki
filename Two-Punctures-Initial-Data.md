@@ -1,6 +1,6 @@
 ## TwoPunctures (GRChombo)
 
-This repository originates from the
+[The TwoPunctures repository](https://github.com/GRTLCollaboration/TwoPunctures) originates from the
 [standalone TwoPunctures](https://bitbucket.org/relastro/twopunctures-standalone)
 code which in turn comes from the original Einstein Toolkit thorn
 [TwoPunctures](https://bitbucket.org/einsteintoolkit/einsteininitialdata/).
