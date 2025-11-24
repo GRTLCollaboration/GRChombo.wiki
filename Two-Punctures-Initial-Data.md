@@ -1,4 +1,4 @@
-# Using TwoPunctures initial data with the BBH example
+## Using TwoPunctures initial data with the BBH example
 
 To build this example with [TwoPunctures](https://github.com/GRChombo/TwoPunctures)
 initial data, set the environment variable `TWOPUNCTURES_SOURCE` to the Source
