@@ -22,7 +22,7 @@
   * [[AMR and tagging | AMR and tagging]]
   * [[Existing tools | Existing tools]]
       * [[Initial Condition Solver | Initial Condition Solver]]
-      * [[Two Punctures Initial Data | Two Punctures Initial Data]]
+      * [[TwoPunctures Initial Data | TwoPunctures Initial Data]]
       * [[Apparent horizon finder | Apparent horizon finder]]
       * [[Extraction and integration | Extraction and integration]]
   * [[Adding an example|Adding an example]]
