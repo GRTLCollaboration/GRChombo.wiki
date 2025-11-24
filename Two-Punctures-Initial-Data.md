@@ -1,4 +1,23 @@
-## Using TwoPunctures initial data with the BBH example
+## TwoPunctures (GRChombo)
+
+This repository originates from the
+[standalone TwoPunctures](https://bitbucket.org/relastro/twopunctures-standalone)
+code which in turn comes from the original Einstein Toolkit thorn
+[TwoPunctures](https://bitbucket.org/einsteintoolkit/einsteininitialdata/).
+
+It has been modified to allow integration with GRChombo.
+
+###  Physics
+
+The code creates Bowen-York initial data for two puncture black holes using a
+single domain spectral method. The method is described in _Marcus Ansorg,
+Bernd Brügmann, Wolfgang Tichy_, "A single-domain spectral method for black hole
+puncture data"
+[PRD 70, 064011 (2004)](https://doi.org/10.1103/PhysRevD.70.064011)
+([arXiv:gr-qc/0404056](https://arxiv.org/abs/gr-qc/0404056)).
+
+
+### Using TwoPunctures initial data with the BBH example
 
 To build this example with [TwoPunctures](https://github.com/GRChombo/TwoPunctures)
 initial data, set the environment variable `TWOPUNCTURES_SOURCE` to the Source
